@@ -5,7 +5,7 @@ import { AlertTriangle, Check, Clock, FilePen, History, RotateCcw, Send, X } fro
 import { GenreSwitcher } from "@/components/writing/genre-switcher";
 import { Loading, PageHead } from "@/components/writing/page-head";
 import { Button } from "@/components/ui/button";
-import { fetchMany, GENRE_ORDER, countWords, splitParagraphs } from "@/lib/writing";
+import { fetchMany, GENRE_ORDER, countWords, dataUrl, splitParagraphs } from "@/lib/writing";
 import { STORAGE_KEYS, usePersistentState } from "@/lib/storage";
 import type { GenreData, GenreId, PracticePrompt } from "@/lib/writing";
 import { cn } from "@/lib/utils";
@@ -350,7 +350,7 @@ function ReviewView({ record, onChange, onClose }: { record: MockRecord; onChang
 function EssayForPrompt({ record }: { record: MockRecord }) {
     const [essay, setEssay] = useState<{ en: string; zh: string }[] | null>(null);
     useEffect(() => {
-        fetch(`/data/${record.genreId}.json`).then((r) => r.json()).then((g) => {
+        fetch(dataUrl(record.genreId)).then((r) => r.json()).then((g) => {
             setEssay(g.essays.find((e: { promptId: string }) => e.promptId === record.promptId)?.paragraphs ?? []);
         });
     }, [record.genreId, record.promptId]);

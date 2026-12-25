@@ -16,10 +16,17 @@ export const ARGUMENT_IDS = GENRE_ORDER.slice(10) as GenreId[];
 
 const cache = new Map<string, Promise<GenreData>>();
 
+/** Base path for client-side fetches: Next's basePath does not apply to manual fetch() calls. */
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+export function dataUrl(id: string): string {
+  return `${BASE_PATH}/data/${id}.json`;
+}
+
 export function fetchGenre(id: string): Promise<GenreData> {
   const hit = cache.get(id);
   if (hit) return hit;
-  const p = fetch(`/data/${id}.json`)
+  const p = fetch(dataUrl(id))
     .then((r) => {
       if (!r.ok) throw new Error(`无法加载 ${id}`);
       return r.json() as Promise<GenreData>;
