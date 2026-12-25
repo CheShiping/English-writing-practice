@@ -83,13 +83,14 @@ function GlideRow({
 
   useEffect(() => {
     const el = rail.current;
-    if (!el) return;
+    if (!el || !items.length || cycle <= 0) return;
     // Start in the middle copy so both directions have room before wrapping.
     el.scrollLeft = cycle;
-  }, [cycle]);
+  }, [cycle, items.length]);
 
   useEffect(() => {
-    if (!active || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Never run the loop before data arrives: cycle would be 0 and modulo/wrapping would spin forever.
+    if (!active || !items.length || cycle <= 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     let last = performance.now();
 
@@ -98,12 +99,8 @@ function GlideRow({
       const dt = Math.min(now - last, 64);
       last = now;
       if (el && !interactive.current && !document.hidden) {
-        // Bring a user-dragged position back into the safe [cycle, 2*cycle) window;
-        // because the copies are identical this is visually seamless.
-        let pos = el.scrollLeft;
-        while (pos < cycle) pos += cycle;
-        while (pos >= 2 * cycle) pos -= cycle;
-
+        // Bring a user-dragged position back into [cycle, 2*cycle) with plain modulo — no while loops.
+        const pos = cycle + (((el.scrollLeft % cycle) + cycle) % cycle);
         let next = pos + direction * SPEED * (dt / 16.67);
         if (next >= 2 * cycle) next -= cycle;
         else if (next < cycle) next += cycle;
@@ -113,7 +110,7 @@ function GlideRow({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [active, cycle]);
+  }, [active, cycle, items.length]);
 
   const repeated = Array.from({ length: COPIES }, () => items).flat();
 
