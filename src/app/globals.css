@@ -381,11 +381,51 @@
   animation: nudge 220ms ease-in-out;
 }
 
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.reveal-in {
+  animation: reveal-up 200ms var(--ease-out-strong) both;
+}
+
+/* Horizontal snap rail for the genre cards on phones / tablets */
+.genre-rail {
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.genre-rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .genre-rail {
+    scroll-snap-type: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-enter,
   .fade-in,
   .pop-in,
-  .nudge {
+  .nudge,
+  .reveal-in {
     animation: none;
+  }
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+  .genre-rail {
+    scroll-behavior: auto;
   }
 }

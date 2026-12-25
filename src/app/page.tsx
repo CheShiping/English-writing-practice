@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, BookOpenCheck, ClipboardList, PenLine, Sparkles, Target, Timer } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { GenreRail } from "@/components/writing/genre-rail";
+import { Reveal } from "@/components/writing/reveal";
 import { fetchMany, PRACTICAL_IDS } from "@/lib/writing";
 import { readStorage, STORAGE_KEYS } from "@/lib/storage";
 import type { GenreData } from "@/lib/writing";
@@ -76,6 +78,7 @@ export default function HomePage() {
   return (
     <main className="relative z-10 mx-auto w-full max-w-[1180px] px-3 pb-24 pt-8 sm:px-6 sm:pt-14">
       {/* hero */}
+      <Reveal>
       <section className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <span className="chip bg-secondary text-secondary-foreground">
@@ -131,6 +134,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {error ? (
         <div className="surface mt-8 flex items-center justify-between px-4 py-3 text-sm">
@@ -140,7 +144,8 @@ export default function HomePage() {
       ) : null}
 
       {/* 3 steps */}
-      <section className="mt-10 sm:mt-12">
+      <Reveal className="mt-10 sm:mt-12">
+      <section>
         <SectionTitle kicker="怎么练" title="三步循环，每一步都能动手" />
         <div className="grid gap-4 md:grid-cols-3">
           {STEPS.map((s) => {
@@ -152,7 +157,7 @@ export default function HomePage() {
                 key={s.href}
                 type="button"
                 onClick={() => router.push(s.href)}
-                className="surface group p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
+                className="surface group p-5 text-left transition-all duration-150 ease-out hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
               >
                 <div className="flex items-center justify-between">
                   <span className={cnBox(s.color)}>
@@ -171,36 +176,19 @@ export default function HomePage() {
           })}
         </div>
       </section>
+      </Reveal>
 
       {/* genres */}
-      <section className="mt-10 sm:mt-12">
-        <SectionTitle kicker="练什么" title="10 种应用文，按四川考频排序" />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {genres.map((g) => (
-            <button
-              key={g.meta.id}
-              type="button"
-              onClick={() => router.push(`/memorize?genre=${g.meta.id}`)}
-              className="surface-flat p-4 text-left transition-all duration-200 hover:border-primary/50 hover:bg-secondary/40"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-2xl">{g.meta.emoji}</span>
-                {g.meta.priority >= 9 ? (
-                  <span className="chip bg-primary/15 text-primary">高频</span>
-                ) : null}
-              </div>
-              <div className="mt-2 text-[15px] font-extrabold">{g.meta.name}</div>
-              <div className="mt-0.5 text-xs text-muted-foreground">{g.templates.length} 个模板 · {g.prompts.length} 道题</div>
-            </button>
-          ))}
-        </div>
+      <Reveal className="mt-10 sm:mt-12">
+        <GenreRail genres={genres} />
         <p className="mt-3 text-xs text-muted-foreground">
           另有 6 种议论文（利弊 / 原因 / 问题解决 / 观点选择 / 图表 / 谚语）可在「背模板」里切换查看。共 {totalTemplates} 个应用文模板。
         </p>
-      </section>
+      </Reveal>
 
       {/* sichuan history */}
-      <section className="mt-10 grid gap-4 lg:grid-cols-[1fr_1fr] sm:mt-12">
+      <Reveal className="mt-10 sm:mt-12">
+      <section className="grid gap-4 lg:grid-cols-[1fr_1fr]">
         <div className="surface p-5">
           <h3 className="text-base font-black">四川历年作文真题</h3>
           <ol className="mt-3 space-y-2">
@@ -230,6 +218,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       <footer className="mt-14 border-t border-border pt-5 text-xs text-muted-foreground">
         模板、范文与话题词均整理自课程讲义（docx）；考情与分值来自四川专升本英语试卷结构及 2024 年考纲。练习记录仅保存在本机浏览器。
