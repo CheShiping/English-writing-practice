@@ -1,0 +1,530 @@
+{
+  "meta": {
+    "id": "complaint",
+    "name": "投诉信",
+    "englishName": "Letter of Complaint",
+    "emoji": "💢",
+    "group": "letter",
+    "cue": "题目出现 complaint / dissatisfied / 投诉（产品质量或服务态度）",
+    "priority": 6,
+    "structure": [
+      {
+        "label": "第一段",
+        "desc": "自我介绍 + 表明写信目的：投诉"
+      },
+      {
+        "label": "第二段",
+        "desc": "投诉理由 / 事情经过"
+      },
+      {
+        "label": "第三段",
+        "desc": "期望的补偿方式（全额退款 / 换新的 / 当事人道歉）"
+      },
+      {
+        "label": "第四段",
+        "desc": "希望收到道歉 / 受到重视"
+      }
+    ],
+    "tips": [
+      "一定要在第一段说明信件类型",
+      "开头必须有顶格的称呼，结尾必须有署名",
+      "投诉对象通常是产品质量或服务态度/质量",
+      "语气要坚定但不失礼：demand 可以用，但不要人身攻击"
+    ],
+    "examHistory": [
+      "广东 2017：投诉旅行（酒店、饮食、交通及费用）",
+      "黑龙江 2020：投诉酒店（床单不干净、无线网不通畅、热水不太热）",
+      "山东 2011：投诉邻居（公寓内的邻居太吵了）"
+    ]
+  },
+  "templates": [
+    {
+      "name": "产品质量 · 模板一",
+      "when": "购买了有质量问题的产品，要求换货或退款",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear Sir/Madam,",
+              "zh": "尊敬的先生 / 女士："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "自我介绍 + 表明投诉",
+          "lines": [
+            {
+              "en": "I am ______（姓名）, a customer who recently purchased a ______（产品）from your store. I am writing to express my deep disappointment and frustration.",
+              "zh": "我是 ______（姓名），一位近期从贵店购买了 ______（产品）的顾客。我写信是为了表达我深深的失望与懊恼。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "产品问题 1/2 + 已尝试解决",
+          "lines": [
+            {
+              "en": "Upon receiving the product and unpacking it, I noticed ______（产品问题1）. Additionally, one of the key functions, ________（产品问题2）, doesn't work properly at all. I have followed the instruction manual meticulously, but to no avail. This has not only wasted my money but also caused me great inconvenience.",
+              "zh": "收到产品并打开包装后，我发现了______（产品问题1）。此外，一个关键功能，即 ________（产品问题2），完全无法正常运作。我已仔细按照使用手册操作，却毫无效果。这不仅浪费了我的钱，还给我造成极大不便。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "要求的补偿方式 + 期限",
+          "lines": [
+            {
+              "en": "I sincerely hope you will take immediate action. I demand either a replacement with a flawless product or a full refund. Please respond within _____ （几个工作日）business days.",
+              "zh": "我真诚希望您能立即采取行动。我要求要么更换一个无瑕疵的产品，要么全额退款。_____ （几个工作日）请在个工作日内回复。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "结束语 + 落款",
+          "lines": [
+            {
+              "en": "Thank you.",
+              "zh": "感谢您。"
+            },
+            {
+              "en": "Yours sincerely,",
+              "zh": "衷心地，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "id": "complaint-1"
+    },
+    {
+      "name": "产品质量 · 模板二",
+      "when": "强调自己一直是品牌老顾客，表达失望",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear Sir/Madam,",
+              "zh": "尊敬的先生 / 女士："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "自我介绍 + 表明投诉",
+          "lines": [
+            {
+              "en": "I am ______（姓名）, and I recently bought a ______（产品）from your store on ______（日期）. Unfortunately, the quality of the product I received is far from satisfactory, and I am compelled to lodge a complaint.",
+              "zh": "我是______（姓名），近期于______（日期）从贵店购买了一个______（产品）。很不幸，我收到的产品质量远不能令人满意，因此我不得不提出投诉。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "产品问题 1/2 + 已尝试解决",
+          "lines": [
+            {
+              "en": "When I opened the package, I was dismayed to find several issues. ______（产品问题1）. What’s more, ________（产品问题2）. I have always trusted your brand and have recommended it to many friends. However, this experience has shaken my confidence.",
+              "zh": "当我打开包装时，沮丧地发现了几个问题。______（产品问题1）。此外，________（产品问题2）。我一直信任贵品牌，并且向很多朋友推荐过。然而，这次经历动摇了我的信心。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "要求的补偿方式 + 期限",
+          "lines": [
+            {
+              "en": "I demand that you take responsibility for this defective product. I would like a full refund of the purchase price and a sincere apology.",
+              "zh": "我要求您对这个有缺陷的产品负责。我希望能得到全额退款以及诚挚的道歉。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "结束语 + 落款",
+          "lines": [
+            {
+              "en": "Thank you.",
+              "zh": "谢谢。"
+            },
+            {
+              "en": "Yours sincerely,",
+              "zh": "此致"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "id": "complaint-2"
+    },
+    {
+      "name": "服务投诉 · 模板一",
+      "when": "在某个场所遭遇糟糕服务，当场投诉未果",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear _____,",
+              "zh": "亲爱的_____，"
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "自我介绍 + 表明投诉",
+          "lines": [
+            {
+              "en": "I am ______（姓名）, and I had an extremely unpleasant experience in ______（地点）on______（时间）. I am writing this letter to make a complaint.",
+              "zh": "我是______（姓名），在______（时间）于______（地点）有着极其不愉快的经历。我写这封信是为了进行投诉。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "投诉理由 1/2 + 当场未获回应",
+          "lines": [
+            {
+              "en": "On that day, ______（投诉理由1）. Besides, _______（投诉理由2）. I expressed my displeasure on the spot, but I didn’t receive any explanation or apology.",
+              "zh": "那天，______（投诉理由1）。此外，_______（投诉理由2）。我当场就表达了自己的不满，但没有得到任何解释或道歉。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "要求的补偿 + 希望改进",
+          "lines": [
+            {
+              "en": "I would like to receive a full refund for the service I received, as well as an apology for the inconvenience. I hope that you will take steps to ensure that this does not happen again in the future.",
+              "zh": "我希望能收到我所接受服务的全额退款，以及对给我造成不便的道歉。我期望你们采取措施确保此类事情未来不再发生。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "感谢关注 + 落款",
+          "lines": [
+            {
+              "en": "Thank you for your attention to this matter.",
+              "zh": "感谢您对此事的关注。"
+            },
+            {
+              "en": "Yours sincerely,",
+              "zh": "真诚地，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "id": "complaint-3"
+    },
+    {
+      "name": "服务投诉 · 模板二",
+      "when": "对服务不满，希望对方认真处理并给出补偿",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear Sir/Madam,",
+              "zh": "尊敬的先生/女士："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "说明来意 + 表达不满",
+          "lines": [
+            {
+              "en": "I am ______（姓名）, Last Sunday, I came to ______（地点）for ______（目的）. However, I am discontented with the service you provided, therefore, I’m writing to express my dissatisfaction and expectation for a pleased solution.",
+              "zh": "我是______（姓名）。上周日，我来到______（地点）是为了______（目的）。然而，我对你们提供的服务不满意，因此，我写信来表达我的不满，并期望能得到一个令人满意的解决方案。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "事件经过 + 第二个投诉理由",
+          "lines": [
+            {
+              "en": "_______（事件过程）, which cause great inconvenience on me. In addition, ______（投诉理由2）also ruined my day. I felt your perfunctory to customers, which left an ill impression on me.",
+              "zh": "_______（事件过程），这给我造成了极大的不便。此外，______（投诉理由 2）也毁了我的这一天。我感受到了你们对顾客的敷衍，这给我留下了糟糕的印象。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "希望认真处理 + 培训员工 + 补偿",
+          "lines": [
+            {
+              "en": "I expected a much better experience from your establishment. I would like you to take this complaint seriously and train your staff to provide better service. I also believe I deserve some form of compensation, such as a partial refund.",
+              "zh": "我原本期望从你们这里能有更好的体验。我希望你们能认真对待我的投诉，并培训你们的员工以提供更好的服务。我也认为我理应得到某种形式的补偿，比如部分退款。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "结束语 + 落款",
+          "lines": [
+            {
+              "en": "Thank you.",
+              "zh": "谢谢。"
+            },
+            {
+              "en": "Yours sincerely,",
+              "zh": "您真诚的，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "id": "complaint-4"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "complaint-t1",
+      "templateId": "complaint-1",
+      "paragraphs": [
+        {
+          "en": "Dear Sir/Madam,",
+          "zh": "尊敬的客服先生/女士："
+        },
+        {
+          "en": "I am Li Hua, a customer who recently purchased a mobile phone from your online store one week ago. I am writing to express my deep disappointment and frustration.",
+          "zh": "我是李华，一周前从贵品牌线上店铺购买了一部手机。我写这封信，是为了表达我的极度失望与不满。"
+        },
+        {
+          "en": "Upon receiving the product and unpacking it, I noticed the phone shuts down frequently without any warning. Additionally, one of the key functions, the battery life, doesn't work properly at all—it runs out of power within just two hours of light use. I have followed the instruction manual meticulously, but to no avail. This has not only wasted my money but also caused me great inconvenience.",
+          "zh": "收到产品并拆开包装后，我发现手机频繁无预警死机。此外，作为核心功能之一的电池续航完全无法正常使用——仅轻度使用两小时就会耗尽电量。我已严格按照说明书操作，但问题仍未解决。这不仅浪费了我的金钱，还给我带来了极大的不便。"
+        },
+        {
+          "en": "I sincerely hope you will take immediate action. I demand either a replacement with a flawless product or a full refund. Please respond within three business days.",
+          "zh": "我恳切希望贵方立即采取行动。我要求要么更换一部完好无损的新机，要么全额退款。请在三个工作日内给予回复。"
+        },
+        {
+          "en": "Thank you.",
+          "zh": "感谢您！"
+        },
+        {
+          "en": "Yours sincerely,",
+          "zh": "衷心地，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
+    },
+    {
+      "promptId": "complaint-t2",
+      "templateId": "complaint-3",
+      "paragraphs": [
+        {
+          "en": "Dear Manager,",
+          "zh": "尊敬的经理，"
+        },
+        {
+          "en": "I am Li Hua, and I had an extremely unpleasant experience in your chain restaurant yesterday. I am writing this letter to make a complaint.",
+          "zh": "我是李华。昨天在贵连锁餐厅就餐时，我遭遇了一次极其糟糕的体验，特此致信投诉。"
+        },
+        {
+          "en": "On that day, the waiter served us with a cold and unresponsive attitude, ignoring our repeated requests for water and tableware. Besides, he made a big mistake with our order, bringing dishes we never ordered and missing our main courses for nearly an hour. I expressed my displeasure on the spot, but I didn’t receive any explanation or apology.",
+          "zh": "就餐当天，服务员态度冷漠、反应迟缓，对我们多次索要饮用水和餐具的请求置之不理。此外，他还严重搞错了我们的订单，不仅送上了我们根本没点的菜品，还导致我们点的主菜延误了近一个小时才上。我当时就表达了不满，但对方既没有给出任何解释，也没有一句道歉。"
+        },
+        {
+          "en": "I would like to receive a full refund for the service I received, as well as an apology for the inconvenience. I hope that you will take steps to train your staff properly and improve service quality to ensure that this does not happen again in the future.",
+          "zh": "我要求餐厅退还此次消费的全款，并就此事给我带来的不便作出正式道歉。同时，我希望贵方能采取措施，对员工进行规范培训，提升服务质量，杜绝此类问题再次发生。"
+        },
+        {
+          "en": "Thank you for your attention to this matter.",
+          "zh": "感谢您对此事的关注。"
+        },
+        {
+          "en": "Yours sincerely,",
+          "zh": "真诚地，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [
+    {
+      "title": "产品质量问题",
+      "items": [
+        {
+          "en": "slow operation",
+          "zh": "运行速度慢"
+        },
+        {
+          "en": "appearance problems",
+          "zh": "外观问题"
+        },
+        {
+          "en": "scratches",
+          "zh": "划痕"
+        },
+        {
+          "en": "bumps",
+          "zh": "磕碰"
+        },
+        {
+          "en": "screen cracks",
+          "zh": "屏幕裂缝"
+        },
+        {
+          "en": "the camera fails to take pictures",
+          "zh": "相机无法拍照"
+        },
+        {
+          "en": "Bluetooth cannot be connected",
+          "zh": "蓝牙无法连接"
+        },
+        {
+          "en": "buttons don't work",
+          "zh": "按键失灵"
+        },
+        {
+          "en": "poor/weak/inferior/terrible/awful signal",
+          "zh": "信号不好"
+        },
+        {
+          "en": "cannot open",
+          "zh": "无法开机"
+        },
+        {
+          "en": "cannot be charged",
+          "zh": "无法充电"
+        },
+        {
+          "en": "high-delay/slow respond /the touch screen is unresponsive at times",
+          "zh": "延迟"
+        },
+        {
+          "en": "can’t identify my face",
+          "zh": "无法识别面孔"
+        },
+        {
+          "en": "fingerprint identification",
+          "zh": "指纹识别"
+        },
+        {
+          "en": "remote control",
+          "zh": "遥控器"
+        },
+        {
+          "en": "engine overheating",
+          "zh": "发动机过热"
+        },
+        {
+          "en": "brake failure",
+          "zh": "刹车失灵"
+        },
+        {
+          "en": "headlight malfunctions",
+          "zh": "头灯故障"
+        }
+      ]
+    },
+    {
+      "title": "服务态度 / 质量问题",
+      "items": [
+        {
+          "en": "ignorance",
+          "zh": "忽视"
+        },
+        {
+          "en": "indifferent",
+          "zh": "冷漠"
+        },
+        {
+          "en": "impatient",
+          "zh": "不耐烦"
+        },
+        {
+          "en": "impolite",
+          "zh": "不礼貌"
+        },
+        {
+          "en": "arrogant",
+          "zh": "傲慢"
+        },
+        {
+          "en": "a blunt tone",
+          "zh": "生硬的语气"
+        },
+        {
+          "en": "annoyance",
+          "zh": "厌烦"
+        },
+        {
+          "en": "outdated facilities",
+          "zh": "陈旧的设施"
+        },
+        {
+          "en": "have the trot",
+          "zh": "拉肚子"
+        },
+        {
+          "en": "vomit",
+          "zh": "呕吐"
+        },
+        {
+          "en": "allergic/allergy",
+          "zh": "过敏"
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "complaint-t1",
+      "source": "专项题型突破 P147",
+      "isSichuanReal": false,
+      "title": "投诉手机质量问题",
+      "scenario": "一周前你在网上购买了一部某品牌手机，使用几天后发现手机频繁死机、电池续航短等问题。请你给该品牌客服写一封投诉信。",
+      "requirements": [
+        "说明购买情况",
+        "描述产品问题",
+        "要求对方尽快给出解决方案，如换货、退款等"
+      ],
+      "wordLimit": "100 词左右",
+      "hasEssay": true
+    },
+    {
+      "id": "complaint-t2",
+      "source": "模拟题",
+      "isSichuanReal": false,
+      "title": "投诉餐厅服务态度",
+      "scenario": "昨天你和朋友去一家连锁餐厅就餐，遭遇服务员态度冷漠、点餐失误且拒不道歉的问题。请你给餐厅经理写一封投诉信。",
+      "requirements": [
+        "说明情况",
+        "表达不满",
+        "要求对方道歉及给出合理改进方案"
+      ],
+      "wordLimit": "100 词左右，格式规范",
+      "hasEssay": true
+    }
+  ]
+}

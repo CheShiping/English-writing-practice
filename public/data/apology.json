@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "id": "apology",
+    "name": "道歉信",
+    "englishName": "Letter of Apology",
+    "emoji": "🐣",
+    "group": "letter",
+    "cue": "题目出现 apologize / sorry / 道歉（失约、犯错、损坏物品、误会）",
+    "priority": 6,
+    "structure": [
+      {
+        "label": "第一段",
+        "desc": "开门见山致歉 + 点明道歉事由"
+      },
+      {
+        "label": "第二段",
+        "desc": "解释原因（适度委婉，不找借口）+ 表达愧疚 + 说明补救意愿"
+      },
+      {
+        "label": "第三段",
+        "desc": "再次致歉 + 请求原谅 + 表达期许"
+      }
+    ],
+    "tips": [
+      "一定要在第一段说明信件类型",
+      "开头必须有顶格的称呼，结尾必须有署名",
+      "道歉信常见于失约、犯错、疏忽、误会"
+    ],
+    "examHistory": [
+      "山西 2023：借了好友 Jack 的笔记本电脑，不慎在图书馆丢失，写道歉信"
+    ]
+  },
+  "templates": [
+    {
+      "name": "模板一",
+      "when": "通用道歉：失约、迟到、疏忽、误会",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear XXX,",
+              "zh": "尊敬的XXX："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "开门见山致歉 + 点明事由",
+          "lines": [
+            {
+              "en": "I am writing this to make an apology to you sincerely for ________（具体事由，如 my mistake in the meeting / being late for our appointment / misunderstanding you last week / forgetting your important day）. I feel extremely sorry for my carelessness/thoughtlessness.",
+              "zh": "我写这封信，是为了就________（具体事由，如：我在会议中犯的错误 / 赴约迟到 / 上周误解了你 / 忘记了你的重要日子），向你致以诚挚的歉意。我为自己的粗心大意/考虑不周感到万分抱歉。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "解释原因 + 表达愧疚 + 希望弥补",
+          "lines": [
+            {
+              "en": "At that time, I ______（简要解释原因，如 was in a hurry due to unexpected work / failed to understand your real intention / forgot the time accidentally）, which is no excuse for my behavior. I know my action has brought you inconvenience/disappointment, and I deeply regret it. I hope you can give me a chance to make up for it.",
+              "zh": "当时，我________（简要解释原因，如：因突发工作事务十分匆忙 / 未能领会你的真实想法 / 不小心忘记了时间），但这绝不能成为我行为的借口。我知道我的举动给你带来了不便/失望，对此我深感懊悔。希望你能给我一个弥补的机会。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "再次致歉 + 请求原谅",
+          "lines": [
+            {
+              "en": "Again, I apologize to you for what I did. I sincerely hope you can forgive me. May our relationship remain as good as before. If you have any complaints, please feel free to tell me.",
+              "zh": "再次为我的所作所为向你道歉。我衷心希望你能原谅我，愿我们的关系依旧如从前那般要好。如果你有任何不满，欢迎随时告诉我。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Yours sincerely,",
+              "zh": "此致"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "敬礼！"
+            }
+          ]
+        }
+      ],
+      "id": "apology-1"
+    },
+    {
+      "name": "模板二",
+      "when": "因犯错/损坏物品道歉，需要说明经过并提出补救",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear XXX,",
+              "zh": "亲爱的XXX："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "表明道歉 + 点明事由",
+          "lines": [
+            {
+              "en": "I am writing this letter to apologize for ____________（具体错误或不当行为）. I am truly sorry for what I have done/said.",
+              "zh": "我写这封信是为了就__________（具体错误或不当行为）向你道歉。我对自己的所作所为/所言真的感到非常抱歉。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "事情经过 + 认识到错误",
+          "lines": [
+            {
+              "en": "The fact is that _________（详细描述事情的经过）. I realize now that I made a big mistake. I should have been more careful. My behavior was inappropriate, and I understand how it might have affected you. I feel really bad about it.",
+              "zh": "事实上，_________（详细描述事情的经过）。我现在意识到自己犯了一个严重的错误。我本应该更加小心的。我的行为是不恰当的，我也明白这可能给你带来了影响。对此我真的感到很难过。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "具体的弥补措施 + 请求原谅",
+          "lines": [
+            {
+              "en": "To make up for my mistake, I will ________（具体的弥补措施）. I hope you can accept my apology and give me a chance to make it up to you. Once again, I am very sorry for the trouble I have brought to you. I sincerely hope that you will forgive me.",
+              "zh": "为了弥补我的过错，我会________（具体的弥补措施）。我希望你能接受我的道歉，并给我一个机会来弥补这一切。再次为给你带来的麻烦深表歉意。我真诚地希望你能原谅我。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Yours sincerely,",
+              "zh": "你诚挚的，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "id": "apology-2"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "apology-t1",
+      "templateId": "apology-1",
+      "paragraphs": [
+        {
+          "en": "Dear Jim,",
+          "zh": "亲爱的吉姆："
+        },
+        {
+          "en": "I am writing this to make an apology to you sincerely for being unable to go out with you this weekend as we planned. I feel extremely sorry for my helplessness and the disappointment it may bring to you.",
+          "zh": "我写这封信，是为了就无法按原定计划本周末和你外出一事，向你致以诚挚的歉意。对于我的身不由己，以及这可能给你带来的失望，我感到万分抱歉。"
+        },
+        {
+          "en": "At that time, I have to take care of my little sister who suddenly fell ill and has a high fever, which is no excuse for my behavior. My parents are on business trips, so I’m the only one who can look after her. I know my action has brought you disappointment, and I deeply regret it. I hope you can give me a chance to make up for it by rescheduling our plan to next weekend.",
+          "zh": "届时我必须照顾突然生病发高烧的妹妹，不过这绝不能成为我失约的借口。我父母正在出差，所以我是唯一能照顾她的人。我知道我的举动让你失望了，对此我深感懊悔。希望你能给我一个弥补的机会，我们把计划改到下周末。"
+        },
+        {
+          "en": "Again, I apologize to you for what I did. I sincerely hope you can forgive me. May our relationship remain as good as before. If you have any complaints, please feel free to tell me.",
+          "zh": "再次为我的所作所为向你道歉。我衷心希望你能原谅我，愿我们的关系依旧如从前那般要好。如果你有任何不满，欢迎随时告诉我。"
+        },
+        {
+          "en": "Yours sincerely,",
+          "zh": "此致"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "敬礼！"
+        }
+      ]
+    },
+    {
+      "promptId": "apology-t2",
+      "templateId": "apology-2",
+      "paragraphs": [
+        {
+          "en": "Dear Mark,",
+          "zh": "亲爱的马克："
+        },
+        {
+          "en": "I am writing this letter to apologize for damaging your precious English original novel. I am truly sorry for what I have done.",
+          "zh": "我写这封信，是为了就弄坏你珍藏的英文原版小说一事向你道歉。对于我的所作所为，我深感愧疚。"
+        },
+        {
+          "en": "The fact is that when I was packing the book to return it yesterday, I accidentally spilled some water on it, which made the pages dirty. Worse still, I tore the corner while trying to wipe the water off in a hurry. I realize now that I made a big mistake. I should have been more careful. My behavior was inappropriate, and I understand how it might have affected you. I feel really bad about it.",
+          "zh": "事情是这样的：昨天我收拾这本书准备还给你时，不小心洒了些水在上面，导致书页被弄脏了。更糟糕的是，我匆忙擦拭水渍时，还把书角撕破了。我现在意识到自己犯了个大错，当初本该更小心才对。我的行为很不妥当，我也明白这可能会让你难过，对此我心里十分不安。"
+        },
+        {
+          "en": "To make up for my mistake, I will buy you a brand-new copy of the same novel. I’ve checked online and found the exact edition, so it can replace your damaged one. I hope you can accept my apology and give me a chance to make it up to you. Once again, I am very sorry for the trouble I have brought to you. I sincerely hope that you will forgive me.",
+          "zh": "为了弥补我的过错，我会给你买一本一模一样的全新小说。我已经在网上查过了，找到了完全相同的版本，可以替换你这本受损的书。希望你能接受我的道歉，给我一个弥补的机会。再次为给你带来的麻烦表示深深的歉意，衷心希望你能原谅我。"
+        },
+        {
+          "en": "Yours sincerely,",
+          "zh": "你诚挚的，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [
+    {
+      "title": "工作错误的弥补方式",
+      "items": [
+        {
+          "en": "take measures to fix the mistake",
+          "zh": ""
+        },
+        {
+          "en": "take the responsibility",
+          "zh": ""
+        },
+        {
+          "en": "full refund",
+          "zh": "全额退款"
+        },
+        {
+          "en": "cover extra costs",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "title": "物件损失的弥补方式",
+      "items": [
+        {
+          "en": "I insist on compensating you for the loss.",
+          "zh": ""
+        },
+        {
+          "en": "replace it with a new one immediately.",
+          "zh": ""
+        },
+        {
+          "en": "get fixed",
+          "zh": ""
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "apology-t1",
+      "source": "专项题型突破 P138",
+      "isSichuanReal": false,
+      "title": "因失约向英国好友 Jim 道歉",
+      "scenario": "你和英国好友 Jim 原定本周末一起外出，你因故不能赴约。请你用英文给他写一封电子邮件。",
+      "requirements": [
+        "表达歉意并说明原因",
+        "提出建议并给出理由"
+      ],
+      "wordLimit": "100 词左右（开头和结尾已给出，不计入总词数）",
+      "hasEssay": true
+    },
+    {
+      "id": "apology-t2",
+      "source": "模拟题",
+      "isSichuanReal": false,
+      "title": "因损坏借来的小说向 Mark 道歉",
+      "scenario": "你借了英国好友 Mark 珍藏的英文原版小说，归还前不小心弄脏了书页并弄破了书角。请你用英文给他写一封电子邮件。",
+      "requirements": [
+        "表达歉意并说明原因",
+        "提出建议并给出理由"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hasEssay": true
+    }
+  ]
+}

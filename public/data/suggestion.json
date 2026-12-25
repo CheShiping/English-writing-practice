@@ -1,0 +1,378 @@
+{
+  "meta": {
+    "id": "suggestion",
+    "name": "建议信",
+    "englishName": "Letter of Suggestion",
+    "emoji": "💡",
+    "group": "letter",
+    "cue": "题目出现 suggestion / advice / 建议（就某个问题提建议，或回复他人求助）",
+    "priority": 7,
+    "structure": [
+      {
+        "label": "第一段",
+        "desc": "说明来意：就______提出建议（一定要点明是建议信）"
+      },
+      {
+        "label": "第二段",
+        "desc": "针对问题类：问题 + 不良影响；回复求助类：表达理解 + 给出实质建议"
+      },
+      {
+        "label": "第三段",
+        "desc": "解决办法 1/2/3 + 每条建议带来的好处"
+      },
+      {
+        "label": "第四段",
+        "desc": "总结 + 期待对方考虑 / 期待来信"
+      }
+    ],
+    "tips": [
+      "第一段一定要说明信件类型：I'm writing to offer some suggestions on...",
+      "每条建议后面跟一句“好处”，句子立刻变长且有逻辑",
+      "针对问题提建议和回复他人求助是两个模板，审题时先判断是哪一种"
+    ],
+    "examHistory": [
+      "四川近年未单独考查；与 2026 年“给大一新生的一封信”同属劝告/建议语气，可迁移",
+      "建议信是各省高频应用文，务必准备"
+    ]
+  },
+  "templates": [
+    {
+      "name": "模板一 · 针对问题提建议",
+      "when": "向机构/负责人指出问题并提出改进方案",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear XXX,",
+              "zh": "亲爱的XXX："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "目的：就某事提建议",
+          "lines": [
+            {
+              "en": "Hope this letter finds you well. I'm writing to offer some suggestions on _______（具体问题）.",
+              "zh": "希望这封信能让你一切安好。我写信是想就_______（具体问题）提出一些建议。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "问题 + 不良影响",
+          "lines": [
+            {
+              "en": "The main issue, as I see it, is ______（问题一）. Additionally, _______（问题二）. These situations have caused _________（不良后果）, which also affect ________（不良影响）.",
+              "zh": "在我看来，主要问题是______（问题一）。此外，还有_______（问题二）。这些情况已经导致了_________（不良后果），这也对________（不良影响）方面造成了影响 。"
+            }
+          ]
+        },
+        {
+          "role": "detail",
+          "label": "建议 1/2/3 + 各自的好处",
+          "lines": [
+            {
+              "en": "To address this, I have a few suggestions. First, _______（建议1） would be a great start. By taking this measure, we can ________（好处1）. Second, _______（建议2） could also be beneficial. It would _______（好处2）. Last, _______（建议3） might solve the problem from another angle.",
+              "zh": "为解决这个问题，我有几点建议。首先，_______（建议1）会是个很好的开端。通过采取这一措施，我们能够________（好处1）。其次，_______（建议2）也会有所助益，它能_______（好处2）。最后，_______（建议3）或许能从另一个角度解决问题。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "总结 + 期待采纳",
+          "lines": [
+            {
+              "en": "I sincerely hope you'll take my suggestions into consideration. Let's work together to make _______（主题） better.",
+              "zh": "我衷心希望你能考虑我的建议。让我们共同努力，把_______（主题）做得更好。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "id": "suggestion-1"
+    },
+    {
+      "name": "模板二 · 回复他人求助",
+      "when": "朋友/同学来信求助，你给出建议",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear XXX,",
+              "zh": "亲爱的XXX："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "理解对方 + 表明给建议",
+          "lines": [
+            {
+              "en": "I’m glad you turned to me for advice on ______（具体事情）. It’s totally normal to feel confused about this, and I’d like to share some practical suggestions with you based on my experience.",
+              "zh": "很高兴你就______一事来向我征求建议。对此感到困惑十分正常，我想结合自己的经验，给你分享一些实用建议。"
+            }
+          ]
+        },
+        {
+          "role": "detail",
+          "label": "建议的具体做法 1/2/3",
+          "lines": [
+            {
+              "en": "First and foremost, you’d better ________. Besides, it is a good idea to ______. If possible, you could also _______.",
+              "zh": "首先，你最好________。此外，_______也是个好办法。如果条件允许，你还可以_______。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "相信建议有用 + 随时联系",
+          "lines": [
+            {
+              "en": "I believe these suggestions will be useful for you. If you have any other questions, feel free to contact me anytime.",
+              "zh": "我相信这些建议会对你有所帮助。要是你还有其他问题，随时都能联系我。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "祝福 + 落款",
+          "lines": [
+            {
+              "en": "Wish you all the best soon!",
+              "zh": "祝你早日一切顺利！"
+            },
+            {
+              "en": "Best regards,",
+              "zh": "祝好！"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "id": "suggestion-2"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "suggestion-t1",
+      "templateId": "suggestion-2",
+      "paragraphs": [
+        {
+          "en": "Dear Rebecca,",
+          "zh": "亲爱的瑞贝卡："
+        },
+        {
+          "en": "I’m glad you turned to me for advice on dealing with anxiety from the troubles in your high school study and life. It’s totally normal to feel confused about this, and I’d like to share some practical suggestions with you based on my experience.",
+          "zh": "很高兴你就高中学习生活中遇到不顺而焦虑一事来向我征求建议。对此感到困惑是完全正常的，我想结合自身经验，给你分享一些实用建议。"
+        },
+        {
+          "en": "First and foremost, you’d better talk to your parents or teachers about your feelings, as they can offer you warm comfort and valuable guidance. Besides, it is a good idea to balance study and rest properly—taking a short walk or listening to music can help relieve your stress. If possible, you could also make some new friends to share joys and sorrows.",
+          "zh": "首先，你最好和父母或老师聊聊，他们能给你安慰和指引。此外，平衡好学习与休息是个好办法——散会儿步或听听音乐都能缓解压力。如果可以，你还可以交些新朋友分享心情。"
+        },
+        {
+          "en": "I believe these suggestions will be useful for you. If you have any other questions, feel free to contact me anytime.",
+          "zh": "我相信这些建议会对你有帮助。如果你还有其他问题，随时都能联系我。"
+        },
+        {
+          "en": "Wish you all the best soon!",
+          "zh": "祝你早日一切顺利！"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "祝好！"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
+    },
+    {
+      "promptId": "suggestion-t2",
+      "templateId": "suggestion-1",
+      "paragraphs": [
+        {
+          "en": "Dear International Olympic Committee,",
+          "zh": "尊敬的国际奥委会："
+        },
+        {
+          "en": "Hope this letter finds you well. I'm writing to offer some suggestions on spreading the host country’s culture and promoting cultural exchange during the Olympics.",
+          "zh": "谨以此信向您致意。我写这封信，是想就奥运会期间传播主办国文化、促进文化交流事宜，提出一些建议。"
+        },
+        {
+          "en": "The main issue, as I see it, is the lack of immersive cultural activities. Additionally, there’s not enough interaction between athletes and local people. These situations have caused limited cultural communication, which also affect the Olympic spirit of mutual understanding.",
+          "zh": "在我看来，核心问题在于缺乏沉浸式文化活动，此外，运动员与当地民众之间的互动也不够充分。这些情况导致文化交流受限，也影响了奥运会倡导相互理解的精神。"
+        },
+        {
+          "en": "To address this, I have a few suggestions. First, holding traditional cultural exhibitions near venues would be a great start. By taking this measure, we can let people feel the local culture closely. Second, organizing cultural workshops could also be beneficial. It would encourage athletes to experience local customs. Last, launching online cultural sharing activities might solve the problem from another angle.",
+          "zh": "为改善这一状况，我有几点建议。首先，在场馆附近举办传统文化展览会是良好的开端，通过这一举措，能让大家近距离感受本土文化。其次，组织文化工作坊也大有裨益，可鼓励运动员亲身体验当地习俗。最后，开展线上文化分享活动，或许能从另一个角度解决这一问题。"
+        },
+        {
+          "en": "I sincerely hope you'll take my suggestions into consideration. Let's work together to make the Olympics a better cultural bridge.",
+          "zh": "我衷心希望您能考虑我的建议，让我们携手将奥运会打造成更优质的文化桥梁。"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [
+    {
+      "title": "对方求助的方面",
+      "items": [
+        {
+          "en": "oral English / grammar / writing skills",
+          "zh": "学习（英语）"
+        },
+        {
+          "en": "stress / can’t balance life and study / sleep problem",
+          "zh": "生活"
+        },
+        {
+          "en": "experience / practical skills",
+          "zh": "工作"
+        }
+      ]
+    },
+    {
+      "title": "解决方式",
+      "items": [
+        {
+          "en": "talk to parents and teachers",
+          "zh": "和父母/老师交流"
+        },
+        {
+          "en": "share feelings with friends",
+          "zh": "和朋友分享"
+        },
+        {
+          "en": "online search",
+          "zh": "网络搜索"
+        },
+        {
+          "en": "relax——take a walk, listen to music",
+          "zh": "放松"
+        },
+        {
+          "en": "strengthen practice",
+          "zh": "加强练习"
+        },
+        {
+          "en": "look for a counselor",
+          "zh": "找心理医生"
+        },
+        {
+          "en": "find proper materials",
+          "zh": "寻找合适的材料"
+        }
+      ]
+    },
+    {
+      "title": "国际赛事/会议 · 常见问题",
+      "items": [
+        {
+          "en": "lack of activities to promote cultural exchange",
+          "zh": "缺乏文化交流的活动"
+        },
+        {
+          "en": "poor public facilities",
+          "zh": "设施不完善"
+        },
+        {
+          "en": "insufficient publicity / limited reach / lack of exposure",
+          "zh": "传播力度不够"
+        },
+        {
+          "en": "environment sustainability: ecological damage / waste of resources",
+          "zh": "环境保护与可持续性"
+        },
+        {
+          "en": "security risks",
+          "zh": "安全隐患"
+        }
+      ]
+    },
+    {
+      "title": "国际赛事/会议 · 解决方式",
+      "items": [
+        {
+          "en": "seminar/exhibition/activity/forum",
+          "zh": "举办一些线上/线下的分享/交流活动"
+        },
+        {
+          "en": "infrastructure：subway   facility",
+          "zh": "提升基础设施，保障安全/舒适度"
+        },
+        {
+          "en": "advertise/advertisement   spread     launch social media campaigns",
+          "zh": "加大宣传"
+        },
+        {
+          "en": "use eco-friendly materials/sustainable use/waste management",
+          "zh": "使用环保材料/可持续利用/垃圾管理"
+        },
+        {
+          "en": "enhance security",
+          "zh": "加强安保"
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "suggestion-t1",
+      "source": "专项题型突破 P130",
+      "isSichuanReal": false,
+      "title": "回复笔友 Rebecca 的焦虑求助",
+      "scenario": "你的笔友 Rebecca 在来信中表示，自从进入高中以来一直在为学习生活中遇到很多不顺心的事情十分焦虑、烦恼不已。请你给她写一封 E-mail。",
+      "requirements": [
+        "表示理解和安慰",
+        "提出建议",
+        "表达希望"
+      ],
+      "wordLimit": "100 词左右",
+      "hasEssay": true
+    },
+    {
+      "id": "suggestion-t2",
+      "source": "模拟题",
+      "isSichuanReal": false,
+      "title": "向国际奥委会建议奥运文化传播方案",
+      "scenario": "为更好地通过奥运会传播主办国文化、促进各国运动员与观众的文化交流，国际奥委会面向全球征集建议。请你以李华身份写一封建议信。",
+      "requirements": [
+        "说明写信目的",
+        "指出当前问题",
+        "提出具体的文化传播与交流方案"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hasEssay": true
+    }
+  ]
+}

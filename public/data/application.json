@@ -1,0 +1,307 @@
+{
+  "meta": {
+    "id": "application",
+    "name": "申请信",
+    "englishName": "Letter of Application",
+    "emoji": "📄",
+    "group": "letter",
+    "cue": "题目出现 apply for / 申请（求职、社团、志愿者）",
+    "priority": 6,
+    "structure": [
+      {
+        "label": "第一段",
+        "desc": "自我介绍 + 表明申请意向"
+      },
+      {
+        "label": "第二段",
+        "desc": "阐述个人优势 + 适配理由"
+      },
+      {
+        "label": "第三段",
+        "desc": "表达期许 + 感谢考虑"
+      }
+    ],
+    "tips": [
+      "一定要在第一段说明信件类型",
+      "开头必须有顶格的称呼，结尾必须有署名",
+      "申请信常见于求职、社团成员、活动志愿者"
+    ],
+    "examHistory": [
+      "山东 2025：李华申请加入国际文旅创新团队",
+      "山东 2015：申请经理助理职位 / 求职信",
+      "江西 2021：李华申请中外学生交流活动的志愿者",
+      "广东 2013：大学新生申请社团",
+      "广东 2016：申请教师职业"
+    ]
+  },
+  "templates": [
+    {
+      "name": "模板一 · 社团/俱乐部/公司",
+      "when": "申请加入某个组织或成为成员",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear XXX,",
+              "zh": "尊敬的XXX："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "自我介绍 + 表明申请意向",
+          "lines": [
+            {
+              "en": "I am Li Hua. I hope this letter finds you well. I am writing to apply for membership in your ______（社团/俱乐部/公司）. I have long been interested in ________（相关领域） and hope to join your team/get this job.",
+              "zh": "我是李华。愿你一切安好。我写这封信，是为了申请加入贵________（社团/俱乐部/公司）。我长期以来一直对________（相关领域）抱有浓厚兴趣，希望能加入你们的团队/得到这份工作。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "个人优势 + 相关经历",
+          "lines": [
+            {
+              "en": "I have a solid foundation in ________（相关能力）. I once participated in _______（相关经历）, which helped me develop teamwork spirit and practical skills. I believe I can make positive contributions to the club’s activities/company.",
+              "zh": "我在________（相关能力）方面有着扎实的基础。我曾参与过________（相关经历），这段经历帮助我培养了团队合作精神和实践能力。我相信，我能为贵社团/公司的活动贡献自己的力量。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "感谢考虑 + 期待机会",
+          "lines": [
+            {
+              "en": "I would greatly appreciate it if you could consider my application. I am looking forward to having the chance to grow with the club/company. Please feel free to contact me if you need more information.",
+              "zh": "若你能考虑我的申请，我将不胜感激。我期待能有机会与贵社团/公司共同成长。如需更多相关信息，欢迎随时与我联系。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Yours sincerely,",
+              "zh": "此致"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "敬礼！"
+            }
+          ]
+        }
+      ],
+      "id": "application-1"
+    },
+    {
+      "name": "模板二 · 志愿者/求职",
+      "when": "申请某个岗位或志愿者职位",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear XXX,",
+              "zh": "亲爱的XXX："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "自我介绍 + 申请岗位 + 自信胜任",
+          "lines": [
+            {
+              "en": "I am Li Hua. I hope you are having a pleasant day. I am writing to apply for the position of ______（岗位名称）. After learning about the requirements of this position, I am confident that I am qualified for this role.",
+              "zh": "我是李华。祝您工作顺利、心情愉快。我写这封信，是为了申请________（岗位名称）一职。在了解了该岗位的任职要求后，我有信心自己能够胜任这份工作。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "个人能力 + 相关经验",
+          "lines": [
+            {
+              "en": "I am a responsible and organized person who is good at ______（具体能力）. I have experience in _______（相关经历）, which enables me to handle the work of this position well. I am willing to devote my spare time to the job.",
+              "zh": "我是一个负责任、有条理的人，擅长________（具体能力）。我有过________（相关经历）的经验，这些经验让我能够妥善处理该岗位的各项工作。我愿意将自己的业余时间投入到这份工作中。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "承诺履职 + 请求机会",
+          "lines": [
+            {
+              "en": "If I am accepted, I will try my best to fulfill my duties and live up to your expectations. I sincerely hope you can give me this opportunity. Thank you for your time and consideration.",
+              "zh": "若能有幸入职，我定会竭尽全力履行岗位职责，不辜负您的期望。我衷心希望您能给予我这个机会。感谢您抽出时间审阅我的申请。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Yours sincerely,",
+              "zh": "你诚挚的，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "id": "application-2"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "application-t1",
+      "templateId": "application-1",
+      "paragraphs": [
+        {
+          "en": "Dear Mr. Smith,",
+          "zh": "尊敬的史密斯先生："
+        },
+        {
+          "en": "I am Li Hua. I hope this letter finds you well. I am writing to apply for the position of Chinese tutor for your daughter. I have long been interested in Chinese teaching and hope to get this job to help her learn Chinese well.",
+          "zh": "我是李华。愿你一切安好。我写这封信，是为了应聘你女儿的中文家教一职。我长期以来对中文教学抱有浓厚兴趣，希望能获得这份工作，帮助她学好中文。"
+        },
+        {
+          "en": "I have a solid foundation in Chinese, as it is my native language. I once helped a foreign classmate improve his Chinese speaking and writing skills after school, which helped me develop patience and practical teaching skills. I believe I can tailor suitable learning methods for your daughter and make her progress steadily.",
+          "zh": "中文是我的母语，因此我有着扎实的中文基础。我曾在课后帮助过一位外国同学提升中文听说读写能力，这段经历也让我培养了耐心和实用的教学技巧。我相信，我能为你女儿定制合适的学习方法，让她稳步进步。"
+        },
+        {
+          "en": "I would greatly appreciate it if you could consider my application. I am looking forward to having the chance to work with your daughter. Please feel free to contact me if you need more information about my teaching experience.",
+          "zh": "若你能考虑我的申请，我将不胜感激。我期待能有机会与你女儿合作教学。如需了解更多关于我的教学经历，欢迎随时与我联系。"
+        },
+        {
+          "en": "Yours sincerely,",
+          "zh": "此致"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "敬礼！"
+        }
+      ]
+    },
+    {
+      "promptId": "application-t2",
+      "templateId": "application-2",
+      "paragraphs": [
+        {
+          "en": "Dear Sir/Madam,",
+          "zh": "尊敬的先生/女士："
+        },
+        {
+          "en": "I am Li Hua. I hope you are having a pleasant day. I am writing to apply for the position of volunteer for the school’s annual English Culture Festival. After learning about the requirements of this position, I am confident that I am qualified for this role.",
+          "zh": "我是李华。祝您工作顺利、心情愉快。我写这封信，是为了申请学校年度英语文化节的志愿者岗位。在了解了该岗位的要求后，我有信心自己能够胜任这份工作。"
+        },
+        {
+          "en": "I am a responsible and organized person who is good at spoken English and communication. I have experience in assisting teachers with organizing English speech contests, which enables me to handle the work of this position well. I am willing to devote my spare time to the job.",
+          "zh": "我是一个负责任、有条理的人，擅长英语口语与沟通交流。我曾协助老师组织过英语演讲比赛，这段经历让我能够妥善处理该岗位的各项工作。我愿意将自己的业余时间投入到这份工作中。"
+        },
+        {
+          "en": "If I am accepted, I will try my best to fulfill my duties and live up to your expectations. I sincerely hope you can give me this opportunity to contribute to the wonderful festival. Thank you for your time and consideration.",
+          "zh": "若能有幸入选，我定会竭尽全力履行职责，不辜负您的期望。我衷心希望您能给予我这个机会，为这场精彩的文化节贡献自己的一份力量。感谢您抽出时间审阅我的申请。"
+        },
+        {
+          "en": "Yours sincerely,",
+          "zh": "你诚挚的，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [
+    {
+      "title": "描述个人优点的词",
+      "items": [
+        {
+          "en": "studious / industrious / diligent / assiduous",
+          "zh": "勤奋的"
+        },
+        {
+          "en": "insistent / adamant / persistent",
+          "zh": "坚持不懈的"
+        },
+        {
+          "en": "wise / intelligent / clever / smart",
+          "zh": "聪明的"
+        },
+        {
+          "en": "experience / experienced",
+          "zh": "有经验"
+        },
+        {
+          "en": "get along well with others",
+          "zh": "与他人相处融洽"
+        },
+        {
+          "en": "proactive/enthusiastic/passionate",
+          "zh": "主动热情"
+        },
+        {
+          "en": "confident\t\t\t\t\t\t\t创新的：innovative",
+          "zh": "自信的"
+        },
+        {
+          "en": "cooperation\t\t\t\t\t\t\t乐观：optimistic",
+          "zh": "合作"
+        },
+        {
+          "en": "social skills\t\t\t\t\t\t诚信：honesty",
+          "zh": "社交技能"
+        },
+        {
+          "en": "patience \t\t\t\t\t\t\t\t学习能力强：fast learner",
+          "zh": "耐心"
+        },
+        {
+          "en": "responsible",
+          "zh": "责任心强"
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "application-t1",
+      "source": "专项题型突破 P141",
+      "isSichuanReal": false,
+      "title": "应聘中文家教",
+      "scenario": "Mr. Smith 要帮他女儿找一个中文家教，请你发邮件应聘。",
+      "requirements": [
+        "自我介绍",
+        "自荐理由",
+        "希望得到这份工作"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hints": [
+        "tutor 家教"
+      ],
+      "hasEssay": true
+    },
+    {
+      "id": "application-t2",
+      "source": "模拟题",
+      "isSichuanReal": false,
+      "title": "申请英语文化节志愿者",
+      "scenario": "学校将举办年度英语文化节，现招募志愿者协助组织活动。请你给活动负责人写一封申请信。",
+      "requirements": [
+        "表达申请意愿及对活动的期待",
+        "说明个人优势（如英语能力、沟通能力等）",
+        "承诺履职尽责"
+      ],
+      "wordLimit": "100 词左右（开头和结尾已给出，不计入总词数）",
+      "hasEssay": true
+    }
+  ]
+}

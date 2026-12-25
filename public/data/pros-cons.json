@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "id": "pros-cons",
+    "name": "利弊型议论文",
+    "englishName": "Pros and Cons",
+    "emoji": "⚖️",
+    "group": "argument",
+    "cue": "题目出现 advantage / disadvantage / 利弊 / merit / demerit",
+    "priority": 8,
+    "structure": [
+      {
+        "label": "第一段",
+        "desc": "引出现象 + 不同人看法不同"
+      },
+      {
+        "label": "第二段",
+        "desc": "优点 1/2 + 举例"
+      },
+      {
+        "label": "第三段",
+        "desc": "However + 缺点 1/2 + 举例"
+      },
+      {
+        "label": "第四段",
+        "desc": "总结：扬长避短"
+      }
+    ],
+    "tips": [],
+    "examHistory": []
+  },
+  "templates": [
+    {
+      "name": "范文结构 · 利弊型议论文",
+      "when": "议论文通用结构（英文原文）",
+      "paragraphs": [
+        {
+          "role": "purpose",
+          "label": "引出现象 + 不同看法",
+          "lines": [
+            {
+              "en": "In recent years, ______（主题） has become a subject of widespread discussion. People's opinions towards it vary from person to person. In this essay, we will explore both the advantages and disadvantages of this issue/topic.",
+              "zh": ""
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "优点 1/2 + 举例",
+          "lines": [
+            {
+              "en": "There are several remarkable benefits of _____（主题）. Firstly, we all know that _____（优势1）. For instance, _______（举例1）, which can clearly demonstrates this advantage. Secondly, everyone must admit that ______（优势2）. Therefore, it gives us much/many _____（好处2）",
+              "zh": ""
+            }
+          ]
+        },
+        {
+          "role": "detail",
+          "label": "However + 缺点 1/2 + 举例",
+          "lines": [
+            {
+              "en": "However, it's undeniable that _____（主题） also brings some drawbacks. To begin with, ______（劣势1）. Moreover, _______（劣势2）. This may lead to _______（不良后果）.",
+              "zh": ""
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "总结：扬长避短",
+          "lines": [
+            {
+              "en": "In conclusion, We need to take a balanced approach and find ways to maximize the advantages and minimize the disadvantages. Only in this way can we make the best use of _____（主题）.",
+              "zh": ""
+            }
+          ]
+        }
+      ],
+      "id": "pros-cons-1"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "pros-cons-t1",
+      "templateId": "pros-cons-1",
+      "paragraphs": [
+        {
+          "en": "In recent years, part-time work for college students has become a subject of widespread discussion. People's opinions towards it vary from person to person. In this essay, we will explore both the advantages and disadvantages of this topic.",
+          "zh": "近年来，大学生兼职已经成为一个广受热议的话题。人们对此看法不一。在本文中，我们将探讨这一现象的利弊两面。"
+        },
+        {
+          "en": "There are several remarkable benefits of part-time work for college students. Firstly, we all know that it cultivates practical skills. For instance, a part-time tutor learns to explain knowledge clearly, which can clearly demonstrate this advantage. Secondly, everyone must admit that it earns extra money. Therefore, it gives us much financial flexibility/relieve some financial pressure.",
+          "zh": "大学生兼职有着诸多显著益处。首先，兼职能培养学生的实践技能。例如，做兼职家教的学生能学会清晰地讲解知识，这一点就很能体现该益处。其次，兼职无疑可以帮助学生赚取额外收入，进而为他们带来更多经济上的灵活度。"
+        },
+        {
+          "en": "However, it's undeniable that part-time work for college students also brings some drawbacks. To begin with, it may cut into study time. Moreover, inexperienced students might face fraud risks. This may lead to poor grades or financial losses.",
+          "zh": "然而，不可否认的是，大学生兼职也存在一些弊端。一方面，兼职可能会挤占学习时间。另一方面，缺乏社会经验的学生还有可能遭遇诈骗风险，这会导致他们成绩下滑或蒙受经济损失。"
+        },
+        {
+          "en": "In conclusion, we need to take a balanced approach and find ways to maximize the advantages and minimize the disadvantages. Only in this way can we make the best use of part-time work for college students.",
+          "zh": "总而言之，我们需要采取一种平衡的态度，扬长避短。只有这样，才能让大学生兼职的价值得到充分发挥。"
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [],
+  "prompts": [
+    {
+      "id": "pros-cons-t1",
+      "source": "专项题型突破 P113",
+      "isSichuanReal": false,
+      "title": "Part-time Work for College Students",
+      "scenario": "分析大学生做兼职的利弊，并给出你的看法。",
+      "requirements": [
+        "大学生做兼职的益处",
+        "大学生做兼职的弊端",
+        "你的看法"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hasEssay": true
+    },
+    {
+      "id": "pros-cons-t2",
+      "source": "陕西 2022 真题",
+      "isSichuanReal": false,
+      "title": "Keeping Pets on Campus",
+      "scenario": "如今越来越多的大学生喜欢养宠物。请分析大学生校园内养宠物的利弊，并给出你的看法。",
+      "requirements": [
+        "如今越来越多的大学生喜欢养宠物",
+        "大学生校园内养宠物的利弊",
+        "你的看法"
+      ],
+      "wordLimit": "120-180 词",
+      "hasEssay": false
+    }
+  ]
+}

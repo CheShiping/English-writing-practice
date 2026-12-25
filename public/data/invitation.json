@@ -1,0 +1,335 @@
+{
+  "meta": {
+    "id": "invitation",
+    "name": "邀请信",
+    "englishName": "Letter of Invitation",
+    "emoji": "💌",
+    "group": "letter",
+    "cue": "题目出现 invite / 邀请（外教、朋友、教授参加活动）",
+    "priority": 10,
+    "structure": [
+      {
+        "label": "第一段",
+        "desc": "打招呼 + 写信目的：邀请对方参加某活动（点明活动名称、时间、地点）"
+      },
+      {
+        "label": "第二段",
+        "desc": "活动目的 + 活动内容（写全题目给出的要点）"
+      },
+      {
+        "label": "第三段",
+        "desc": "注意事项（穿着、携带物品、安全、准时）"
+      },
+      {
+        "label": "第四段",
+        "desc": "表达期待 + 请对方在某个日期前回复"
+      }
+    ],
+    "tips": [
+      "第一段必须点明这是邀请信，并写清活动名称、时间、地点三要素",
+      "活动目的、活动内容、注意事项三类要点要逐条对应题目要求",
+      "结尾给出“回复截止日期”是邀请信的加分细节"
+    ],
+    "examHistory": [
+      "四川 2023：邀请外教参加“世界地球日”登山活动",
+      "四川 2024：邀请信 · 国际交流会活动",
+      "湖南 2024：介绍龙舟队并邀请参加",
+      "辽宁 2023：参加中国文化日",
+      "黑龙江 2023：去敬老院过国庆节",
+      "安徽 2020：家乡旅行",
+      "广东 2022：端午活动邀请邮件"
+    ]
+  },
+  "templates": [
+    {
+      "name": "模板一 · 万能邀请",
+      "when": "大多数邀请活动题目；需要写注意事项时尤其好用",
+      "paragraphs": [
+        {
+          "role": "purpose",
+          "label": "目的：邀请 + 时间地点",
+          "lines": [
+            {
+              "en": "I am writing to invite you to a wonderful event - ______（活动名称）. It will be held on _______（日期）at _______（时间）in _______（地点）.",
+              "zh": "我写信是为了邀请你参加一场精彩的活动 ——______（活动名称）。它将于______（日期）在_______（时间）于_______（地点）举行。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "活动目的 + 活动内容 + 注意事项",
+          "lines": [
+            {
+              "en": "This event is going to be a great opportunity to _________（活动目的）. There will be ______（活动1）. what’s more, we ________（活动2）. Please note that for the safety and order of the event, all participants are required to follow the instructions of the on-site staff.",
+              "zh": "这个活动将是一个绝佳的机会去_________（活动目的）。届时会有______（活动1）。此外，我们还会_______（活动2）。请注意，为了活动的安全和秩序，所有参与者都需要听从现场工作人员的指示。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "期待 + 回复日期",
+          "lines": [
+            {
+              "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by ________（回复日期）.",
+              "zh": "如果您能加入我们，我们将倍感荣幸。请在________（回复日期）前告知我您是否能够参加。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "id": "invitation-1"
+    },
+    {
+      "name": "模板二 · 登山/出游类",
+      "when": "有集合地点、行程安排的活动（登山、郊游、志愿服务）",
+      "paragraphs": [
+        {
+          "role": "purpose",
+          "label": "目的：邀请 + 活动主旨",
+          "lines": [
+            {
+              "en": "I am writing to extend a warm invitation to you to join us in a meaningful activity. We are about to ______（活动） on ________（日期）. This event aims to _______（活动目的）.",
+              "zh": "我写信是为了向你发出热情的邀请，邀请你加入我们一项有意义的活动。我们即将在________（日期）进行 ______（活动）。此次活动旨在_______（活动目的）。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "集合 + 行程",
+          "lines": [
+            {
+              "en": "We will assemble at ______（集合地点） at _______（集合时间）. Once we arrive at the destination, we plan to ________（活动1）, which is expected to _______（活动1的目的/好处）. Then, we will also ________（活动2） to _______（活动2的目的/好处）.",
+              "zh": "我们将在______（集合地点）于 [集合时间] 集合。一旦到达目的地，我们计划 ________（活动1），这有望 _______（活动1的目的/好处）。然后，我们还将 ________（活动2）以（活动2的目的/好处）。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "期待 + 尽快回复",
+          "lines": [
+            {
+              "en": "This is a great chance for us to ________（重申活动目的）. I sincerely hope you can spare the time and come along. Please let me know your response as soon as possible.",
+              "zh": "这对我们来说是一个很好的机会去 ________（重申活动目的）。我真诚地希望你能抽出时间一起来。请尽快告知我你的回复。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Yours truly,",
+              "zh": "你真诚的，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "id": "invitation-2"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "invitation-sc-2023",
+      "templateId": "invitation-1",
+      "paragraphs": [
+        {
+          "en": "Dear prof. Smith",
+          "zh": "亲爱的史密斯教授："
+        },
+        {
+          "en": "How are you? I am writing to invite you to a wonderful event - the World Earth Day mountain climbing. It will be held on April 22nd at 8:00 a.m. at the foot of Green Mountain.",
+          "zh": "您好！我写这封信是想邀请您参加一项精彩的活动——世界地球日登山活动。活动将于4月22日上午8点，在青山山脚举行。"
+        },
+        {
+          "en": "This event is going to be a great opportunity to/This event aims to raise awareness of environmental protection and celebrate the World Earth Day. We will pick up litter along the way to keep the mountain clean. What’s more, we will share small ideas for protecting the environment after reaching the top. Please note that for safety and order, all participants are required to follow the instructions of the on-site staff. For the convenience of mountain climbing, it’s best to wear comfortable sports shoes and bring a raincoat or umbrella with you.",
+          "zh": "这个活动将是一个绝佳的机会去提升环保意识、庆祝世界地球日。我们会沿途捡拾垃圾，维护山体清洁。此外，登顶后大家还将分享环保小妙招。请注意，为保障活动的安全与秩序，所有参与者需听从现场工作人员的指引。为方便登山，建议您穿舒适的运动鞋，并随身携带雨衣或雨伞。"
+        },
+        {
+          "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by April 18th.",
+          "zh": "若您能拨冗出席，我们将不胜荣幸。烦请于4月18日前告知是否能参加。"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "此致"
+        },
+        {
+          "en": "Li Xia",
+          "zh": "敬礼！"
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [
+    {
+      "title": "篇首 · 发出邀请",
+      "items": [
+        {
+          "en": "I am delighted to invite you to...",
+          "zh": "我很高兴邀请你参加……"
+        },
+        {
+          "en": "We are thrilled to extend an invitation to you for...",
+          "zh": "我们非常激动地邀请你参加……"
+        },
+        {
+          "en": "It is with great pleasure that I invite you to join us for...",
+          "zh": "我非常愉快地邀请你加入我们，共同……"
+        },
+        {
+          "en": "I hope this letter finds you well, and I am writing to invite you to...",
+          "zh": "希望你一切安好，我写这封信是为了邀请你……"
+        },
+        {
+          "en": "It's my pleasure/a great honor to invite you to join us.",
+          "zh": "非常荣幸地邀请你加入我们。"
+        },
+        {
+          "en": "I'd like to invite you to join us for a visit to the nearby nursing home next Saturday for the Double Ninth Festival.",
+          "zh": "我想邀请您下周六重阳节一起去探访附近的养老院。"
+        }
+      ]
+    },
+    {
+      "title": "篇中 · 时间地点与安排",
+      "items": [
+        {
+          "en": "The event will take place on [date] at [time] at [location].",
+          "zh": "活动将于[日期]在[时间]于[地点]举行。"
+        },
+        {
+          "en": "We have planned a range of activities including...",
+          "zh": "我们计划了一系列活动，包括……"
+        },
+        {
+          "en": "Your presence would be a great honor and would add to the enjoyment of the event.",
+          "zh": "你的出席将是我们莫大的荣幸，也会为活动增添欢乐。"
+        },
+        {
+          "en": "Please let us know if you will be able to attend by [RSVP date].",
+          "zh": "请在[回复截止日期]前告知我们你是否能出席。"
+        }
+      ]
+    },
+    {
+      "title": "篇尾 · 期待出席",
+      "items": [
+        {
+          "en": "We look forward to celebrating with you.",
+          "zh": "我们期待与你一起庆祝。"
+        },
+        {
+          "en": "Your attendance would be greatly appreciated.",
+          "zh": "你的出席将非常受欢迎。"
+        },
+        {
+          "en": "Please feel free to contact me if you have any questions or need further information.",
+          "zh": "如果你有任何问题或需要更多信息，请随时联系我。"
+        },
+        {
+          "en": "Thank you for considering our invitation, and we hope to see you there.",
+          "zh": "感谢你考虑我们的邀请，我们期待在那里见到你。"
+        }
+      ]
+    },
+    {
+      "title": "活动内容",
+      "items": [
+        {
+          "en": "Interactive activities: Group discussions, team games, or hands-on experiences",
+          "zh": "互动环节：小组讨论、团队游戏或实践体验"
+        },
+        {
+          "en": "Core highlights: Theme sharing, guest lectures, performance shows, or scenic appreciation",
+          "zh": "核心亮点：主题分享、嘉宾讲座、文艺表演或风景观赏"
+        },
+        {
+          "en": "Closing part: Group photo, souvenir distribution, or mutual exchanges",
+          "zh": "首位环节：集体合影、纪念品发放或自由交流"
+        }
+      ]
+    },
+    {
+      "title": "注意事项",
+      "items": [
+        {
+          "en": "Safety first: Please follow the on-site staff’s instructions and avoid risky behaviors",
+          "zh": "安全第一：请遵守现场工作人员的指引，避免危险行为"
+        },
+        {
+          "en": "Dress code: Wear appropriate clothing",
+          "zh": "着装要求：穿着适宜的衣物"
+        },
+        {
+          "en": "Essential items: Bring necessary items such as a raincoat/umbrella, water bottle, or personal medications if needed",
+          "zh": "必备物品：携带雨具、水壶等必需品，如需用药请自备个人药品"
+        },
+        {
+          "en": "Punctuality: Please arrive 10-15 minutes in advance for registration to ensure the event starts on time.",
+          "zh": "准时到场：请提前 10-15 分钟签到，确保活动准时开始"
+        },
+        {
+          "en": "Formal event: Please turn off your mobile phone or set it to silent mode during the event.",
+          "zh": "正式场合：活动期间请将手机关机或调至静音模式"
+        },
+        {
+          "en": "Outdoors activities: Please pay attention to weather forecasts and bring sunscreen or insect repellent. Do not pick flowers or damage the natural environment.",
+          "zh": "户外活动：请关注天气预报，备好防晒霜或驱蚊液。请勿攀折花木或破坏自然环境"
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "invitation-sc-2023",
+      "source": "四川 2023 真题",
+      "isSichuanReal": true,
+      "title": "邀请外教参加世界地球日登山活动",
+      "scenario": "你叫李夏，你要邀请你的外教史密斯教授参加你们班 4 月 22 日以“世界地球日”为主题的登山活动。请给他写一封邀请信。",
+      "requirements": [
+        "活动目的",
+        "活动时间和地点",
+        "注意事项"
+      ],
+      "wordLimit": "100 词左右（开头已给出，不计入总词数）",
+      "hints": [
+        "the World Earth Day",
+        "mountain climbing",
+        "environment"
+      ],
+      "givenOpening": "Dear Prof. Smith,",
+      "hasEssay": true
+    },
+    {
+      "id": "invitation-sc-2024",
+      "source": "四川 2024 真题",
+      "isSichuanReal": true,
+      "title": "邀请参加国际交流会活动",
+      "scenario": "学校将举办国际交流会活动，请你写一封邀请信，邀请对方参加。",
+      "requirements": [
+        "自我介绍",
+        "活动时间与地点",
+        "活动内容",
+        "期待对方参加"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hasEssay": false
+    }
+  ]
+}

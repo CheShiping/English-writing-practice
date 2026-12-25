@@ -1,0 +1,413 @@
+{
+  "meta": {
+    "id": "notice",
+    "name": "通知",
+    "englishName": "Notice",
+    "emoji": "📌",
+    "group": "notice",
+    "cue": "题目出现 notice / 通知（代表社团、公司、学校发布活动或会议通知）",
+    "priority": 6,
+    "structure": [
+      {
+        "label": "标题",
+        "desc": "第一行居中写 Notice"
+      },
+      {
+        "label": "称呼",
+        "desc": "Dear club members / Dear students / Dear all colleagues"
+      },
+      {
+        "label": "第一段",
+        "desc": "告知活动 + 活动目的"
+      },
+      {
+        "label": "第二段",
+        "desc": "时间地点 + 内容/议程 + 注意事项"
+      },
+      {
+        "label": "第三段",
+        "desc": "联系方式 + 期待参与"
+      },
+      {
+        "label": "落款",
+        "desc": "发布单位 + 日期"
+      }
+    ],
+    "tips": [
+      "通知的落款是“发布单位 + 日期”，不是 Li Hua",
+      "时间、地点、目的、内容、注意事项五要素写全"
+    ],
+    "examHistory": [
+      "湖北 2022：通知 · 讲座",
+      "广东 2020：通知 · 讲座",
+      "广东 2019：外资互联网企业在我校大礼堂举办招聘会",
+      "广东 2015：举办英语演讲比赛"
+    ]
+  },
+  "templates": [
+    {
+      "name": "模板一 · 万能通知",
+      "when": "活动/演练类通知：时间地点 + 目的内容 + 注意事项",
+      "paragraphs": [
+        {
+          "role": "purpose",
+          "label": "告知活动 + 目的",
+          "lines": [
+            {
+              "en": "We are pleased to inform you that _______（活动） is going to be held/organized by ______（举办方）. This event/meeting aims to ________（活动目的）.",
+              "zh": "署名（发布单位名称）"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "时间地点 + 内容 + 注意事项",
+          "lines": [
+            {
+              "en": "The details are as follows. First of all, _______（活动） will take place on/in _______ （地点）at ______ （时间）on ______（日期）. Secondly, it will include ________（活动内容）. What’s more/Additionally, all students/members are welcome/required to participate. Please _______（注意事项）.",
+              "zh": "月 日，年"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "联系方式 + 期待参与",
+          "lines": [
+            {
+              "en": "If you have any questions or need further information, please feel free to contact me/us at ______（邮箱lihua@126.com）. We look forward to your active participation.",
+              "zh": "作文要求："
+            }
+          ]
+        }
+      ],
+      "id": "notice-1"
+    },
+    {
+      "name": "模板二 · 活动通知",
+      "when": "突出活动亮点（三个亮点并列）",
+      "paragraphs": [
+        {
+          "role": "purpose",
+          "label": "宣布活动 + 目的",
+          "lines": [
+            {
+              "en": "We are excited to announce that an _______ （活动名称） is scheduled to take place. The activity/event is designed to _________（活动目的）.",
+              "zh": "署名（发布单位名称）"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "时间地点 + 三大亮点 + 注意事项",
+          "lines": [
+            {
+              "en": "The specific details are as follows. It will be held on ______ （日期）at _______ （时间）in _______（地点）. The highlights of the activity involve _________ （活动亮点或主要内容 1）, ________ （活动亮点或主要内容 2）, and _________（活动亮点或主要内容 3）. Moreover, participants are advised to _______（注意事项）.",
+              "zh": "月 日，年"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "联系人 + 期待参与",
+          "lines": [
+            {
+              "en": "If you have any questions or concerns, please don't hesitate to reach out to _____（联系人） at_______ （邮件）. We look forward to your enthusiastic participation and hope you have a great time.",
+              "zh": "作文要求："
+            }
+          ]
+        }
+      ],
+      "id": "notice-2"
+    },
+    {
+      "name": "模板三 · 会议通知",
+      "when": "会议通知：起止时间 + 议程 + 参会要求",
+      "paragraphs": [
+        {
+          "role": "purpose",
+          "label": "告知会议 + 目的",
+          "lines": [
+            {
+              "en": "This is to notify you that a _______（会议名称）will be held. The main objective of this meeting is to _______（会议目的）.",
+              "zh": "通知"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "时间地点 + 议程 + 要求",
+          "lines": [
+            {
+              "en": "The meeting details are as follows. It will be held on _______（具体日期）starting from ______（开始时间）and is expected to end at _________（结束时间）in _______（会议地点）. The key agenda items include __________（主要议程内容1）, __________（主要议程内容2）, and __________（主要议程内容3）. Additionally, all participants are required to _________（要求/注意事项）.",
+              "zh": "亲爱的各位同事："
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "联系人 + 感谢出席",
+          "lines": [
+            {
+              "en": "Should you have any queries or need further clarification, please contact______（联系人） at _______（邮箱）. We highly appreciate your punctual attendance and active contribution to the meeting.",
+              "zh": "特此通知大家将举行一场季度业务回顾会议。此次会议的主要目的是总结过去一个季度的工作成果与挑战，并制定下一阶段的计划。"
+            }
+          ]
+        }
+      ],
+      "id": "notice-3"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "notice-t1",
+      "templateId": "notice-1",
+      "paragraphs": [
+        {
+          "en": "Dear club members,",
+          "zh": "通知"
+        },
+        {
+          "en": "We are delighted to inform you that a fire practice is going to be organized by our school English club. This event aims to enhance our awareness and skills of fire prevention and emergency response.",
+          "zh": "亲爱的俱乐部成员们："
+        },
+        {
+          "en": "The details are as follows. First of all, the fire practice will take place on the playground at 3:00 p.m. on June 10th. Secondly, it will include a demonstration of fire extinguishing equipment usage and a simulation of evacuating from a building. What's more, all members are required to participate and should listen carefully to the instructions during the practice. Please wear comfortable shoes and clothing as you may need to move quickly.",
+          "zh": "我们很高兴地通知大家，我校英语俱乐部将组织一场消防演练。此次活动旨在提升我们的防火及应急响应意识与技能。"
+        },
+        {
+          "en": "If you have any questions or need further information, please feel free to contact me at lihua@126.com. We look forward to your active participation.",
+          "zh": "具体细节如下。首先，消防演练将于 6 月 10 日下午 3 点在操场举行。其次，演练将包括灭火设备使用演示以及建筑物疏散模拟。此外，所有成员都必须参加，并且在演练期间要仔细聆听指示。请穿着舒适的鞋子和衣物，因为可能需要快速行动。"
+        },
+        {
+          "en": "The School English Club",
+          "zh": "如果您有任何问题或需要进一步的信息，请随时发邮件至 lihua@126.com 与我联系。我们期待您的积极参与。"
+        },
+        {
+          "en": "June 5th, 2024",
+          "zh": "学校英语俱乐部"
+        }
+      ]
+    },
+    {
+      "promptId": "notice-t2",
+      "templateId": "notice-2",
+      "paragraphs": [
+        {
+          "en": "Dear students,",
+          "zh": "通知"
+        },
+        {
+          "en": "We are excited to announce that a cultural exchange activity is scheduled to take place. The activity is designed to promote cultural understanding and friendship among students from different backgrounds.",
+          "zh": "亲爱的同学们："
+        },
+        {
+          "en": "The specific details are as follows. It will be held on May 20th at 2:00 p.m. in the school's multi-functional hall. The highlights of the activity involve cultural exhibitions presenting various traditions and customs, interactive games to experience different cultures firsthand, and wonderful cultural performances. Moreover, participants are advised to bring an open mind and a willingness to share their own cultural insights.",
+          "zh": "我们兴奋地宣布一场文化交流活动即将举行。该活动旨在促进不同背景学生之间的文化理解与友谊。"
+        },
+        {
+          "en": "If you have any questions or concerns, please don't hesitate to reach out to Mr. Liu at liuxiaoming@school.edu. We look forward to your enthusiastic participation and hope you have a great time.",
+          "zh": "具体细节如下。活动将于 5 月 20 日下午 2 点在学校多功能厅举行。活动亮点包括展示各种传统与习俗的文化展览、能亲身体验不同文化的互动游戏以及精彩的文化表演。此外，建议参与者带着开放的心态以及分享自身文化见解的意愿前来。"
+        },
+        {
+          "en": "The School's Cultural Exchange Club",
+          "zh": "如果您有任何问题或疑虑，请毫不犹豫地发邮件至 liuxiaoming@school.edu 联系刘老师。我们期待您的热情参与并希望您度过愉快的时光。"
+        },
+        {
+          "en": "May 15th, 2024",
+          "zh": "学校文化交流俱乐部"
+        }
+      ]
+    },
+    {
+      "promptId": "notice-t3",
+      "templateId": "notice-3",
+      "paragraphs": [
+        {
+          "en": "Dear all colleagues,",
+          "zh": "通知"
+        },
+        {
+          "en": "This is to notify you that a quarterly business review meeting will be held. The main objective of this meeting is to summarize the work achievements and challenges in the past quarter and make plans for the next stage.",
+          "zh": "亲爱的各位同事："
+        },
+        {
+          "en": "The meeting details are as follows. It will be held on July 15th starting from 9:00 a.m. and is expected to end at 12:00 p.m. in the company's conference room. The key agenda items include the sales department's report on quarterly performance, the R & D department's presentation of new product progress, and a discussion on improving operational efficiency. Additionally, all participants are required to bring relevant work reports and data.",
+          "zh": "特此通知大家将举行一场季度业务回顾会议。此次会议的主要目的是总结过去一个季度的工作成果与挑战，并制定下一阶段的计划。"
+        },
+        {
+          "en": "Should you have any queries or need further clarification, please contact Ms. Wang at wangxiaojing@abc.com. We highly appreciate your punctual attendance and active contribution to the meeting.",
+          "zh": "会议详情如下。会议将于 7 月 15 日上午 9 点开始，预计 12 点结束，地点在公司会议室。主要议程包括销售部门汇报季度业绩，研发部门介绍新产品进展以及关于提高运营效率的讨论。此外，所有参会者需携带相关工作报告和数据。"
+        },
+        {
+          "en": "The Company's Management",
+          "zh": "如果您有任何疑问或需要进一步说明，请发邮件至 wangxiaojing@abc.com 联系王女士。我们非常感谢您准时出席并积极为会议做贡献。"
+        },
+        {
+          "en": "July 1st, 2024",
+          "zh": "公司管理层"
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [
+    {
+      "title": "活动目的常见表达",
+      "items": [
+        {
+          "en": "increase/raise/enhance awareness of xxxx",
+          "zh": "①提升意识"
+        },
+        {
+          "en": "promote/foster/enhance/strengthen/boost unity",
+          "zh": "②促进团结"
+        },
+        {
+          "en": "stimulate/enhance communication",
+          "zh": "③促进交流"
+        },
+        {
+          "en": "develop/build up/cultivate/sharpen abilities and skills",
+          "zh": "④锻炼能力/技能"
+        },
+        {
+          "en": "",
+          "zh": "注意事项可以包括："
+        }
+      ]
+    },
+    {
+      "title": "注意事项",
+      "items": [
+        {
+          "en": "dress code：正式着装formal dress、sportswear运动服、舒适的衣服comfortable clothes、保暖的衣服warm clothes",
+          "zh": "①如穿着要求"
+        },
+        {
+          "en": "relevant documents、保温杯thermos",
+          "zh": "②携带物品：相关的文件"
+        },
+        {
+          "en": "keep quite during the activity",
+          "zh": "③保持安静"
+        },
+        {
+          "en": "keep clean and tidy",
+          "zh": "④保持整洁"
+        },
+        {
+          "en": "take away the garbage/rubbish/trash",
+          "zh": "⑤带走垃圾"
+        },
+        {
+          "en": "be punctual、observe the time、keep to the time",
+          "zh": "⑥遵守时间"
+        },
+        {
+          "en": "",
+          "zh": "活动的单位常见："
+        }
+      ]
+    },
+    {
+      "title": "发布单位",
+      "items": [
+        {
+          "en": "",
+          "zh": "学校相关部门："
+        },
+        {
+          "en": "the School English Club",
+          "zh": "学校英语俱乐部"
+        },
+        {
+          "en": "Students’ Union",
+          "zh": "学生会"
+        },
+        {
+          "en": "Dean’s Office",
+          "zh": "教务处"
+        },
+        {
+          "en": "",
+          "zh": "公司相关部门："
+        },
+        {
+          "en": "Human Resources Department / HR Department",
+          "zh": "人力资源部"
+        },
+        {
+          "en": "Marketing Department",
+          "zh": "市场部"
+        },
+        {
+          "en": "Administration Department",
+          "zh": "行政部"
+        },
+        {
+          "en": "",
+          "zh": "社区相关部门："
+        },
+        {
+          "en": "Residents' Committee of the Community",
+          "zh": "社区居委会"
+        },
+        {
+          "en": "Property Management Office",
+          "zh": "物业管理处"
+        },
+        {
+          "en": "Street Office",
+          "zh": "街道办"
+        },
+        {
+          "en": "",
+          "zh": "湖北 2022年——通知 讲座"
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "notice-t1",
+      "source": "模拟题",
+      "isSichuanReal": false,
+      "title": "消防演练通知",
+      "scenario": "你校英语俱乐部计划组织一场消防演练（fire practice），请你代表俱乐部用英文写一则通知。",
+      "requirements": [
+        "时间和地点",
+        "目的和内容",
+        "注意事项"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hasEssay": true
+    },
+    {
+      "id": "notice-t2",
+      "source": "模拟题",
+      "isSichuanReal": false,
+      "title": "跨文化交流活动通知",
+      "scenario": "你校文化交流俱乐部计划组织一场跨文化交流活动，请你代表俱乐部用英文写一则通知。",
+      "requirements": [
+        "时间和地点",
+        "目的和内容",
+        "注意事项"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hasEssay": true
+    },
+    {
+      "id": "notice-t3",
+      "source": "模拟题",
+      "isSichuanReal": false,
+      "title": "季度业务回顾会议通知",
+      "scenario": "以公司管理层名义写一则季度业务回顾会议通知。",
+      "requirements": [
+        "会议时间、地点",
+        "主要议程",
+        "参会要求"
+      ],
+      "wordLimit": "100 词左右",
+      "hasEssay": true
+    }
+  ]
+}

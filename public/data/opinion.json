@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "id": "opinion",
+    "name": "观点选择型议论文",
+    "englishName": "Opinion Choice",
+    "emoji": "🤔",
+    "group": "argument",
+    "cue": "题目出现 some… others… / 你的看法 / 你支持哪一方",
+    "priority": 7,
+    "structure": [
+      {
+        "label": "第一段",
+        "desc": "背景 + 双方观点 + 我的选择"
+      },
+      {
+        "label": "第二段",
+        "desc": "支持我方的理由 1/2/3 + 论据"
+      },
+      {
+        "label": "第三段",
+        "desc": "重申观点 + 万能结尾"
+      }
+    ],
+    "tips": [],
+    "examHistory": []
+  },
+  "templates": [
+    {
+      "name": "范文结构 · 观点选择型议论文",
+      "when": "议论文通用结构（英文原文）",
+      "paragraphs": [
+        {
+          "role": "purpose",
+          "label": "背景 + 双方观点 + 我的选择",
+          "lines": [
+            {
+              "en": "In recent times, many college students are addicted to playing cyber games, thus the topic of online games has sparked intense debate. Our parents and schools firmly believe that playing games does harm to us, and they worried about that. While others argue in favor of online games. After careful consideration, I am inclined to support the latter.",
+              "zh": ""
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "理由 1/2 + 论据",
+          "lines": [
+            {
+              "en": "First and foremost, online games can contribute to personal health, especially in mental health. Playing games largely relives our stress, which is caused by high-intensity study. Furthermore, some online games even spread our traditional culture to the world. For instance, black myth: Wukong, this games make an increasing number of foreigners fall in love with traditional Chinese stories.",
+              "zh": ""
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "重申观点 + 万能结尾",
+          "lines": [
+            {
+              "en": "In a word, I support online games also have many advantages. The whole society should pay attention to the problem of online games. Only in this way can we have a bright and promising future.",
+              "zh": ""
+            }
+          ]
+        }
+      ],
+      "id": "opinion-1"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "opinion-t1",
+      "templateId": "opinion-1",
+      "paragraphs": [
+        {
+          "en": "In recent times, many college students are addicted to playing cyber games, thus the topic of online games has sparked intense debate. Our parents and schools firmly believe that playing games does harm to us, and they worried about that. While others argue in favor of online games. After careful consideration, I am inclined to support the latter.",
+          "zh": ""
+        },
+        {
+          "en": "First and foremost, online games can contribute to personal health, especially in mental health. Playing games largely relives our stress, which is caused by high-intensity study. Furthermore, some online games even spread our traditional culture to the world. For instance, black myth: Wukong, this games make an increasing number of foreigners fall in love with traditional Chinese stories.",
+          "zh": ""
+        },
+        {
+          "en": "In a word, I support online games also have many advantages. The whole society should pay attention to the problem of online games. Only in this way can we have a bright and promising future.",
+          "zh": ""
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [],
+  "prompts": [
+    {
+      "id": "opinion-t1",
+      "source": "模拟题",
+      "isSichuanReal": false,
+      "title": "Online Games",
+      "scenario": "现在有一些大学生沉迷于网络游戏，家长和学校对此忧心忡忡；但有人认为网络游戏并不是一无是处。谈谈你的看法。",
+      "requirements": [
+        "一些大学生沉迷于网络游戏，家长和学校忧心忡忡",
+        "有人认为网络游戏并不是一无是处",
+        "你对此的看法"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hasEssay": true
+    }
+  ]
+}

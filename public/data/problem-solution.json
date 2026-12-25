@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "id": "problem-solution",
+    "name": "问题解决型议论文",
+    "englishName": "Problem and Solution",
+    "emoji": "🛠️",
+    "group": "argument",
+    "cue": "题目出现 how to / measures / solutions / 怎么做 / 怎么解决",
+    "priority": 8,
+    "structure": [
+      {
+        "label": "第一段",
+        "desc": "背景 + 问题已引起关注"
+      },
+      {
+        "label": "第二段",
+        "desc": "分析原因 1/2"
+      },
+      {
+        "label": "第三段",
+        "desc": "解决措施：政府 / 个人 / 机构"
+      },
+      {
+        "label": "第四段",
+        "desc": "总结 + 克服困难的信心"
+      }
+    ],
+    "tips": [],
+    "examHistory": []
+  },
+  "templates": [
+    {
+      "name": "范文结构 · 问题解决型议论文",
+      "when": "议论文通用结构（英文原文）",
+      "paragraphs": [
+        {
+          "role": "purpose",
+          "label": "背景 + 问题已引起关注",
+          "lines": [
+            {
+              "en": "In recent years, ______ （现象）has aroused widespread concern among the public. This issue ______（负面影响）. Given the seriousness of the problem, it is essential for all sectors of society to work together to find effective solutions.",
+              "zh": ""
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "分析原因 1/2",
+          "lines": [
+            {
+              "en": "The occurrence of the problem is caused by multiple factors. To begin with, _____（原因1）is the primary driver. In addition, _____（原因2）. (The adverse effects of this problem are far-reaching, which strongly calls for immediate action.)",
+              "zh": ""
+            }
+          ]
+        },
+        {
+          "role": "detail",
+          "label": "解决措施：政府 / 个人 / 机构",
+          "lines": [
+            {
+              "en": "So, what measures can we take? First and foremost, governments should ______. Second, individuals ought to _____. For instance, ______（举例说明）. Finally, relevant institutions should ______.",
+              "zh": ""
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "总结 + 信心",
+          "lines": [
+            {
+              "en": "In conclusion, this is a complex issue caused by various factors, which requires the joint efforts of everyone to solve. Although the process may be challenging, as long as we take continuous action, we will eventually overcome this difficulty.",
+              "zh": ""
+            }
+          ]
+        }
+      ],
+      "id": "problem-solution-1"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "problem-solution-t1",
+      "templateId": "problem-solution-1",
+      "paragraphs": [
+        {
+          "en": "In recent years, many wild animals are in the danger of extinction has aroused widespread concern among the public. This issue destroys the ecological balance and makes our planet less lively. Given the seriousness of the problem, it is essential for all sectors of society to work together to find effective solutions.",
+          "zh": "近年来，许多野生动物濒临灭绝的问题已引起公众的广泛关注。这一问题破坏了生态平衡，也让我们的地球变得不再生机勃勃。鉴于该问题的严重性，社会各界必须携手合作，寻找切实可行的解决方案。"
+        },
+        {
+          "en": "The occurrence of the problem is caused by multiple factors. To begin with, the destruction of forests is the primary driver. In addition, human over-hunting and environmental pollution also play a big role. The adverse effects of this problem are far-reaching, which strongly calls for immediate action.",
+          "zh": "这一问题的出现源于多方面因素。首先，森林遭到破坏是主要诱因。此外，人类的过度捕猎和环境污染也起到了重要作用。该问题的负面影响十分深远，亟需我们立即采取行动。"
+        },
+        {
+          "en": "So, what measures can we take? First and foremost, governments should carry out strict laws to stop over-hunting. Second, individuals ought to raise awareness of protecting wild animals. For instance, we can refuse to buy products made from wild animals. Finally, relevant institutions should build more protected areas for wild animals.",
+          "zh": "那么，我们可以采取哪些措施呢？首先，政府应实施严格的法律，制止过度捕猎行为。其次，个人应提高保护野生动物的意识。例如，我们可以拒绝购买野生动物制品。最后，相关机构应为野生动物建立更多保护区。"
+        },
+        {
+          "en": "In conclusion, this is a complex issue caused by various factors, which requires the joint efforts of everyone to solve. Although the process may be challenging, as long as we take continuous action, we will eventually overcome this difficulty.",
+          "zh": "综上所述，这是一个由多种因素引发的复杂问题，需要每个人共同努力才能解决。尽管这一过程可能充满挑战，但只要我们坚持不懈地采取行动，终将克服这一难题。"
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [],
+  "prompts": [
+    {
+      "id": "problem-solution-t1",
+      "source": "专项题型突破 P122",
+      "isSichuanReal": false,
+      "title": "Protecting the Wildlife",
+      "scenario": "许多野生动物濒临灭绝，保护野生动物势在必行。分析原因并提出至少两条保护措施。",
+      "requirements": [
+        "许多野生动物濒临灭绝，保护野生动物势在必行",
+        "分析造成野生动物濒临灭绝的原因",
+        "至少提出两条保护野生动物的措施"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hasEssay": true
+    },
+    {
+      "id": "problem-solution-t2",
+      "source": "专项题型突破 P121",
+      "isSichuanReal": false,
+      "title": "Global Warming",
+      "scenario": "全球变暖给人类带来了灾难。提出阻止全球变暖的建议措施，并给出你的看法。",
+      "requirements": [
+        "全球变暖给人类带来了灾难，如干旱、洪水和冰川融化等",
+        "阻止全球变暖的建议措施",
+        "你的看法"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hasEssay": false
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "id": "speech",
+    "name": "演讲稿",
+    "englishName": "Speech",
+    "emoji": "🎤",
+    "group": "speech",
+    "cue": "题目出现 speech / 演讲（或要求以演讲形式分享某个话题）",
+    "priority": 9,
+    "structure": [
+      {
+        "label": "称呼",
+        "desc": "Ladies and gentlemen / dear students"
+      },
+      {
+        "label": "第一段",
+        "desc": "开场白 + 点出主题"
+      },
+      {
+        "label": "第二段",
+        "desc": "分点论述：Firstly… Secondly… Thirdly…"
+      },
+      {
+        "label": "第三段",
+        "desc": "总结 + 发出号召"
+      },
+      {
+        "label": "结束语",
+        "desc": "Thank you for listening!"
+      }
+    ],
+    "tips": [
+      "开头有称呼，结尾必须有 Thank you for listening",
+      "第二段一定要分点（Firstly / Secondly / Thirdly）",
+      "结尾发出号召：I sincerely hope that each and every one of you will take action"
+    ],
+    "examHistory": [
+      "四川 2025：One Day without a Mobile Phone（没手机度过一天）",
+      "江西 2024：关爱老人演讲稿",
+      "福建 2024：AI 科技的演讲稿",
+      "山西 2022：以主人身份写朋友聚会结束前的演讲词"
+    ]
+  },
+  "templates": [
+    {
+      "name": "模板一",
+      "when": "面向听众分享某个话题（含设问引入）",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Good morning, ladies and gentlemen,",
+              "zh": "早上好，女士们、先生们："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "开场白 + 点出主题",
+          "lines": [
+            {
+              "en": "My name is ______（名字）, and it’s my great honor to stand here today to share with you something about ______（主题）. In our daily lives, we are constantly faced with situations related to this issue, therefore, ______（主题）is an essential part of our existence. What’s the reason? / What can we do to solve such a serious problem?",
+              "zh": "我叫______（名字），非常荣幸今天能站在这里，与大家分享关于______（主题）的一些内容。在日常生活中，我们不断面临与这个问题相关的情况，因此，______（主题）是我们生活中不可或缺的一部分。原因是什么呢？/ 我们能做些什么来解决如此严峻的问题呢？"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "分点论述 First / Second / Third",
+          "lines": [
+            {
+              "en": "Firstly…Secondly…Thirdly…",
+              "zh": "第一……第二……第三……"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "总结 + 发出号召",
+          "lines": [
+            {
+              "en": "In conclusion, _____（主题）is not only relevant but crucial to our lives. I sincerely hope that each and every one of you will take action and take it seriously.",
+              "zh": "总之，______（主题）不仅与我们的生活息息相关，而且至关重要。我真诚地希望在座的每一位都能采取行动，认真对待它。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "结束语",
+          "lines": [
+            {
+              "en": "Thank you for your attention! / That’s all. Thak you.",
+              "zh": "感谢大家的关注！"
+            }
+          ]
+        }
+      ],
+      "id": "speech-1"
+    },
+    {
+      "name": "模板二",
+      "when": "面向同学发表演讲（话题备受关注）",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Good morning, dear students,",
+              "zh": "早上好，亲爱的同学们："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "开场白 + 点出主题",
+          "lines": [
+            {
+              "en": "My name is ______（名字）, and it's my great honor to stand here and deliver a speech. Recently, the topic of _____（主题）has been brought into focus. It has become a vital issue that concerns each and every one of us.",
+              "zh": "我叫______（名字），非常荣幸能站在这里发表演讲。最近，______（主题）这个话题备受关注。它已成为一个关乎我们每个人的重要议题。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "分点论述 First / Second / Third",
+          "lines": [
+            {
+              "en": "Firstly…Secondly…Thirdly…",
+              "zh": "首先……其次……第三……"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "总结 + 发出号召",
+          "lines": [
+            {
+              "en": "In conclusion, _____（主题） is not just a simple matter. It reflects our values and choices. Let's strive to create a more harmonious and prosperous world.",
+              "zh": "总之，______（主题）绝非小事。它反映了我们的价值观与选择。让我们努力创造一个更加和谐、繁荣的世界吧。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "结束语",
+          "lines": [
+            {
+              "en": "Thank you for listening!",
+              "zh": "感谢大家的聆听！"
+            }
+          ]
+        }
+      ],
+      "id": "speech-2"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "speech-sc-2025",
+      "templateId": "speech-1",
+      "paragraphs": [
+        {
+          "en": "Good morning, ladies and gentlemen,",
+          "zh": "尊敬的女士们、先生们，上午好！"
+        },
+        {
+          "en": "My name is Li Hua, and it’s my great honor to stand here today to share with you something about One Day without a Mobile Phone. In our daily lives, we are constantly faced with situations related to this issue, therefore, using mobile phones properly is an essential part of our existence. What will life be like if we put down our phones for a day?",
+          "zh": "我是李华，非常荣幸今天能站在这里，和大家分享关于 “无手机的一天” 的感悟。在日常生活中，我们无时无刻不与手机打交道，因此，合理使用手机是我们生活中不可或缺的一部分。如果放下手机一天，生活将会是什么样子呢？"
+        },
+        {
+          "en": "Firstly, I spent the morning reading paper books quietly, which made me focus more on the stories. Secondly, I cooked lunch with my family and chatted happily, strengthening our bond. Thirdly, I took a walk in the park in the afternoon, enjoying the beauty of nature.",
+          "zh": "首先，我上午安静地阅读纸质书，这让我能更专注地沉浸在故事里。其次，我和家人一起做了午餐，愉快地聊天，拉近了彼此的感情。最后，下午我去公园散步，尽情欣赏大自然的美景。"
+        },
+        {
+          "en": "In conclusion, a day without a mobile phone is not only relevant but crucial to our lives. I sincerely hope that each and every one of you will take action and take it seriously.",
+          "zh": "总之，无手机的一天不仅与我们息息相关，更对我们的生活至关重要。我真诚地希望大家都能行动起来，认真对待这件事。"
+        },
+        {
+          "en": "Thank you for your attention!",
+          "zh": "感谢大家的聆听！"
+        }
+      ]
+    },
+    {
+      "promptId": "speech-t2",
+      "templateId": "speech-2",
+      "paragraphs": [
+        {
+          "en": "Good afternoon everyone.",
+          "zh": "各位下午好。"
+        },
+        {
+          "en": "I’d like to share with you my opinion about future life. Recently, the topic of future life has been brought into focus. It has become a vital issue that concerns each and every one of us. If I were to imagine the future life, these are the things that come to my mind.",
+          "zh": "我想和大家分享一下我对未来生活的看法。近来，“未来生活” 这一话题备受关注，它已成为与我们每个人息息相关的重要议题。如果让我来畅想未来的生活，这些便是我脑海中浮现的画面。"
+        },
+        {
+          "en": "Firstly, work will be more flexible. With advanced technology, many people can work remotely instead of going to offices daily. Secondly, transportation will be greener and faster, with driverless cars and high-speed trains widely used. Thirdly, the environment will improve greatly as more eco-friendly measures are taken worldwide.",
+          "zh": "首先，工作将变得更加灵活。借助先进的技术，许多人可以远程办公，无需每天前往办公室。其次，出行将更环保、更快捷，无人驾驶汽车和高速列车将得到广泛应用。最后，随着全球采取更多环保举措，环境状况将得到极大改善。"
+        },
+        {
+          "en": "In conclusion, future life is not just a simple matter. It reflects our values and choices. Let's strive to create a more harmonious and prosperous world.",
+          "zh": "总之，未来生活绝非一件小事，它折射出我们的价值观与选择。让我们共同努力，创造一个更和谐、更繁荣的世界。"
+        },
+        {
+          "en": "Thank you for listening!",
+          "zh": "感谢大家的聆听！"
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [],
+  "prompts": [
+    {
+      "id": "speech-sc-2025",
+      "source": "四川 2025 真题",
+      "isSichuanReal": true,
+      "title": "One Day without a Mobile Phone",
+      "scenario": "学校英语协会举办写作比赛，请以“One Day without a Mobile Phone”为题写一篇参赛作文，描述你没有手机的一天生活。",
+      "requirements": [
+        "描述没有手机的一天生活",
+        "可以适当增加细节，使行文连贯"
+      ],
+      "wordLimit": "约 100 词",
+      "hasEssay": true
+    },
+    {
+      "id": "speech-t2",
+      "source": "山西 2020 真题",
+      "isSichuanReal": false,
+      "title": "未来生活",
+      "scenario": "以“未来生活”为主题的英语演讲。",
+      "requirements": [
+        "工作",
+        "出行",
+        "环境"
+      ],
+      "wordLimit": "100-120 词",
+      "hasEssay": true
+    }
+  ]
+}

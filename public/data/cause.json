@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "id": "cause",
+    "name": "原因分析型议论文",
+    "englishName": "Cause Analysis",
+    "emoji": "🔍",
+    "group": "argument",
+    "cue": "题目出现 cause / reason / why / 原因",
+    "priority": 5,
+    "structure": [
+      {
+        "label": "第一段",
+        "desc": "背景 + 引出现象 + 指出有几点原因"
+      },
+      {
+        "label": "第二段",
+        "desc": "原因 1/2/3 + 各自论据"
+      },
+      {
+        "label": "第三段",
+        "desc": "总结：现象是这些原因共同作用的结果"
+      }
+    ],
+    "tips": [],
+    "examHistory": []
+  },
+  "templates": [
+    {
+      "name": "范文结构 · 原因分析型议论文",
+      "when": "议论文通用结构（英文原文）",
+      "paragraphs": [
+        {
+          "role": "purpose",
+          "label": "引出现象 + 有几点原因",
+          "lines": [
+            {
+              "en": "In recent years, ______ （现象）has become an increasingly noticeable trend in modern society. People are curious about what factors have contributed to its appearance. As far as I am concerned, there are _____（几个原因） main reasons accounting for this situation.",
+              "zh": ""
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "原因 1/2/3 + 论据",
+          "lines": [
+            {
+              "en": "First and foremost, _______ （原因1）plays a crucial role.   论据1   . Furthermore, _____ （原因2）contribute a lot.   论据2   . Last but not least, ________ （原因3）cannot be ignored.   论据3   .",
+              "zh": ""
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "总结",
+          "lines": [
+            {
+              "en": "To sum up, the emergence and development of ______ （现象）are the combined result of ______（以上所提到的原因）. Only by understanding these causes can we better adapt to the changes brought by it.",
+              "zh": ""
+            }
+          ]
+        }
+      ],
+      "id": "cause-1"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "cause-t1",
+      "templateId": "cause-1",
+      "paragraphs": [
+        {
+          "en": "In recent years, excessive spending among college students has become an increasingly noticeable trend in modern society. People are curious about what factors have contributed to its appearance. As far as I am concerned, there are three main reasons accounting for this situation.",
+          "zh": "近年来，大学生过度消费已成为现代社会中一个日益显著的趋势。人们纷纷好奇，究竟是哪些因素促成了这一现象的出现。在我看来，造成这一情况的主要原因有三点。"
+        },
+        {
+          "en": "First and foremost, the influence of peer pressure plays a crucial role. Many students follow others to buy luxury items to avoid being left out. Furthermore, improper consumption concepts contribute a lot. They often pursue instant pleasure without considering their families’ financial situation. Last but not least, the convenience of online shopping cannot be ignored. Easy payment makes it hard for them to control spending.",
+          "zh": "首先且最重要的是，同辈压力的影响起着关键作用。许多学生为了不被排挤，会跟风购买奢侈品。此外，不当的消费观念也影响颇大。他们往往追求即时享乐，却不考虑家庭的经济状况。最后但同样重要的是，网络购物的便捷性不容忽视。便捷的支付方式让他们难以控制消费开支。"
+        },
+        {
+          "en": "To sum up, the emergence and development of excessive campus spending are the combined result of peer pressure, wrong consumption ideas and convenient online shopping. Only by understanding these causes can we better adapt to the changes brought by it.",
+          "zh": "总而言之，校园过度消费的出现与发展是同辈压力、错误消费观念以及便捷网络购物共同作用的结果。只有了解这些成因，我们才能更好地适应它所带来的变化。"
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [],
+  "prompts": [
+    {
+      "id": "cause-t1",
+      "source": "江苏 2020 真题",
+      "isSichuanReal": false,
+      "title": "Excessive Spending on Campus",
+      "scenario": "指出大学生过多花费这一普遍的校园现象，并阐述该现象产生的原因，表达自己的观点。",
+      "requirements": [
+        "指出大学生过多花费这一普遍的校园现象",
+        "阐述该现象产生的原因",
+        "表达自己的观点"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hasEssay": true
+    },
+    {
+      "id": "cause-t2",
+      "source": "山西 2017 真题",
+      "isSichuanReal": false,
+      "title": "The Difficulty in Employment for College Graduates",
+      "scenario": "如今大学生毕业了也难找工作。分析出现这种情况的原因。",
+      "requirements": [
+        "如今大学生毕业了也难找工作",
+        "出现这种情况的原因"
+      ],
+      "wordLimit": "100-120 词",
+      "hasEssay": false
+    }
+  ]
+}

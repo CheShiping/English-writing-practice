@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "id": "picture-chart",
+    "name": "图片图表类议论文",
+    "englishName": "Picture and Chart",
+    "emoji": "🖼️",
+    "group": "argument",
+    "cue": "题目给出一幅图片 / 一张图表，要求描述并评论",
+    "priority": 6,
+    "structure": [
+      {
+        "label": "第一段",
+        "desc": "描述图片内容 + 点出隐藏含义 + 总观点"
+      },
+      {
+        "label": "第二段",
+        "desc": "分论点 1/2/3 + 论据"
+      },
+      {
+        "label": "第三段",
+        "desc": "总结 + 是时候行动了"
+      }
+    ],
+    "tips": [],
+    "examHistory": []
+  },
+  "templates": [
+    {
+      "name": "范文结构 · 图片图表类议论文",
+      "when": "议论文通用结构（英文原文）",
+      "paragraphs": [
+        {
+          "role": "purpose",
+          "label": "描述图片 + 隐藏含义 + 总观点",
+          "lines": [
+            {
+              "en": "In the picture provided, we can see ______（描述图片内容）. The scene depicted seems to convey ______（图片隐藏含义）. This image has triggered a series of thoughts, and it is my contention that _______（总观点）.",
+              "zh": ""
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "分论点 1/2/3 + 论据",
+          "lines": [
+            {
+              "en": "Firstly, we must admit that _______（分论点1+论据）. Additionally, It is a fact that ______（分论点2+论据）. Lastly, ________（分论点3+论据）.",
+              "zh": ""
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "总结 + 行动",
+          "lines": [
+            {
+              "en": "In conclusion, based on the analysis of the issue, it is clear that _______（重申总观点）. It is high time that we _____（做出相应的行动）. Only in this way. can we have a rosy and promising future.",
+              "zh": ""
+            }
+          ]
+        }
+      ],
+      "id": "picture-chart-1"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "picture-chart-t1",
+      "templateId": "picture-chart-1",
+      "paragraphs": [
+        {
+          "en": "In the picture provided, we can see there are two persons sitting face to face, however, the communication between them is through telephones instead of talking in reality. This image has triggered a series of thoughts, and it is my contention that this phenomenon is detrimental to us. The following are my reasons.",
+          "zh": "图中我们可以看到，两个人面对面坐着，却没有当面交谈，而是通过手机进行沟通。这幅图引发了我的诸多思考，我认为这种现象对我们是有害的，原因如下。"
+        },
+        {
+          "en": "Firstly, we must admit that overusing smart phones will result in poor eyesight. Additionally, it is a fact that it can make us ignore the relationship in reality. Lastly, chatting online lacks a sense of reality, because people communicate by the screen. Therefore, people fail to truly feel friends' emotions like face-to-face conversations in real life.",
+          "zh": "首先，我们必须承认，过度使用智能手机会导致视力下降。其次，一个不争的事实是，这会让我们忽视现实中的人际关系。最后，线上聊天缺乏真实感，因为人们隔着屏幕交流，无法像现实中面对面交谈那样，真切感受到朋友的情绪。"
+        },
+        {
+          "en": "In conclusion, based on the analysis of the issue, it is clear that being addicted to virtual world has a numerous demerit. It is high time that we should solve this matter as soon as possible. Only in this way, can we have a rosy and promising future.",
+          "zh": "总之，通过对这个问题的分析不难看出，沉迷虚拟世界有诸多弊端。我们迫切需要尽快解决这一问题，只有这样，我们才能拥有美好且充满希望的未来。"
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [],
+  "prompts": [
+    {
+      "id": "picture-chart-t1",
+      "source": "模拟题",
+      "isSichuanReal": false,
+      "title": "The Impact of Cell Phones",
+      "scenario": "图中两个人面对面坐着，却各自通过手机交流，而不是当面交谈。描述图片并评论这一现象。",
+      "requirements": [
+        "描述图片内容",
+        "分析这一现象的影响"
+      ],
+      "wordLimit": "不少于 120 词",
+      "hasEssay": true
+    }
+  ]
+}

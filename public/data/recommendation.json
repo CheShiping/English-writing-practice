@@ -1,0 +1,516 @@
+{
+  "meta": {
+    "id": "recommendation",
+    "name": "推荐信",
+    "englishName": "Letter of Recommendation",
+    "emoji": "🌟",
+    "group": "letter",
+    "cue": "题目出现 recommend / 推荐（推荐某人去某公司/学校，或推荐某本书/某个地方）",
+    "priority": 7,
+    "structure": [
+      {
+        "label": "第一段",
+        "desc": "自我介绍 + 表明写信目的：推荐"
+      },
+      {
+        "label": "第二段",
+        "desc": "推荐理由（优点：表现、技能、品质）"
+      },
+      {
+        "label": "第三段",
+        "desc": "期望对方考虑 + 期待回复"
+      }
+    ],
+    "tips": [
+      "一定要在第一段说明信件类型",
+      "开头必须有顶格的称呼，结尾必须有署名",
+      "推荐“人”和推荐“物”是不同模板，审题先分清",
+      "推荐人时注意 he/she/his/her 全文一致"
+    ],
+    "examHistory": [
+      "江西 2023：好友 Jason 五一来中国玩，推荐光明酒店",
+      "四川 2022：介绍信 · 介绍四川一个知名景点"
+    ]
+  },
+  "templates": [
+    {
+      "name": "模板一 · 推荐人",
+      "when": "推荐某人去某公司/学校（侧重在校/在职表现）",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear XXX,",
+              "zh": "尊敬的XXX："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "表明推荐 + 与被推荐人的关系",
+          "lines": [
+            {
+              "en": "It is my great honor to write this letter of recommendation for _______（推荐人姓名）. I have known her/him since 2 years ago, and have been consistently impressed by his/her outstanding qualities.",
+              "zh": "能为_______（推荐人姓名）写这封推荐信，我深感荣幸。我从两年前就认识他/她，一直以来，其卓越的品质都给我留下了深刻印象。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "推荐理由：表现 + 技能 + 品质",
+          "lines": [
+            {
+              "en": "His / Her performance in the school / company was outstanding. First, he/she had been the student / group leader, showing great talents in _______（技能）. In addition, he/she has a very pleasant personality. He / She has developed a strong sense of responsibility, and working with him/her is always speedy/effective. I can state that he/she has all the qualities of being _______（岗位/职位/身份）.",
+              "zh": "他/她在学校/公司表现出色。首先，他/她曾担任学生干部/团队领导，在_______（技能）方面展现出非凡的天赋。此外，他/她性格非常随和。他/她培养出了很强的责任感，和他/她一起工作效率总是很高 。我可以肯定地说，他/她具备成为_______（岗位/职位/身份）的所有特质。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "郑重推荐 + 期待回复",
+          "lines": [
+            {
+              "en": "Therefore, I here recommend him/her to you with all my heart. Should you favor him/her with a position in your company/Should you accept him/her in your university? I am sure that his/her future conduct/academic work will prove worthy of your confidence. I look forward to hearing from you at the earliest possible moment.",
+              "zh": "因此，我衷心地向您推荐他/她。如果您能为他/她在贵公司提供一个职位 / 如果您能录取他/她进入贵校，我相信，他/她今后的工作表现 / 学业表现将不会辜负您的信任。期待尽早收到您的回复。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Yours sincerely,",
+              "zh": "您真诚的，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "id": "recommendation-1"
+    },
+    {
+      "name": "模板二 · 推荐人",
+      "when": "推荐某人（侧重专业技能与适应能力）",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear XXX,",
+              "zh": "亲爱的XXX："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "表明推荐 + 与被推荐人的关系",
+          "lines": [
+            {
+              "en": "I am _______（姓名）, and I am writing this letter to wholeheartedly recommend _______（推荐人姓名）for _______（职位/身份/岗位）in ______（公司/学校）. I had a pleasant moment with her/him during school years/ in last company.",
+              "zh": "我是_______（姓名），写这封信是为了衷心推荐_______（推荐人姓名）到______（公司/学校）担任_______（职位/身份/岗位）。在学生时代/在上一家公司，我和他/她相处得十分愉快。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "推荐理由：表现 + 技能 + 品质",
+          "lines": [
+            {
+              "en": "_______（推荐人姓名） has excellent professional skills. She/He is proficient in _____（技能）, and she/he is able to apply these skills to solve complex problems in his/her work/studies. His / Her adaptability and quick - learning ability also enable them to master new knowledge and skills rapidly, which is crucial in a fast - paced work environment / serious study environment.",
+              "zh": "_______（推荐人姓名）具备出色的专业技能。他/她精通_____（技能），并且能够将这些技能运用到工作中，解决复杂的问题。他/她的适应能力和快速学习能力，也使他/她能够迅速掌握新知识和技能，这在快节奏的工作环境/严肃的学习环境中至关重要。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "郑重推荐 + 期待回复",
+          "lines": [
+            {
+              "en": "I am convinced that _______（推荐人姓名） has the ability and potential to thrive in your academic environment/workplace. I am certain that they will make important contributions to the academic community/working accomplishment at your university/company.",
+              "zh": "我深信，_______（推荐人姓名）有能力和潜力在贵校的学术环境/贵公司的工作环境中茁壮成长。我确信，他/她将为贵校的学术领域/贵公司的工作成果做出重要贡献 。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "id": "recommendation-2"
+    },
+    {
+      "name": "模板三 · 推荐物",
+      "when": "推荐一本书 / 一个地方 / 一件产品",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear XXX,",
+              "zh": "亲爱的XXX："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "表明推荐某物",
+          "lines": [
+            {
+              "en": "I am writing to recommend ______（物） to you. I believe it is well worth your attention.",
+              "zh": "我写这封信是为了向你推荐______（某物）。我相信它非常值得你关注。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "优点 1/2 + 他人评价 + 特色",
+          "lines": [
+            {
+              "en": "______（物） has many advantages. First of all, it is very _______ (形容词1，如：useful /interesting/convenient /helpful). It can help you _______ (作用，如： improve your English /relax after study /learn more about Chinese culture). Besides, it is _______ (形容词2，如：easy to use /cheap but of high quality /suitable for students). Many people who have tried it think highly of it. What’s more, it offers _______ (特点，如：various functions /beautiful scenery /delicious food), which makes it even more attractive.",
+              "zh": "（某物）有诸多优点。首先，它十分______（形容词 1，例如：实用的 / 有趣的 / 方便的 / 有帮助的）。它能够帮你_______（作用，例如：提升英语水平 / 学习之余放松身心 / 了解更多中国文化）。此外，它还_______（形容词 2，例如：操作简便 / 物美价廉 / 适合学生群体）。许多体验过它的人都对其评价颇高。而且，它还具备_______（特点，例如：多种功能 / 优美的风景 / 可口的美食），这让它变得更加有吸引力。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "相信对方会受益",
+          "lines": [
+            {
+              "en": "I am sure you will benefit a lot from it. I hope you will like it.",
+              "zh": "我相信你定能从中获益良多。希望你会喜欢它。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "id": "recommendation-3"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "recommendation-t1",
+      "templateId": "recommendation-2",
+      "paragraphs": [
+        {
+          "en": "Dear Admissions Committee,",
+          "zh": "尊敬的招生委员会："
+        },
+        {
+          "en": "I am Li Hua, a professor at Sichuan University, and I am writing this letter to wholeheartedly recommend Zhang Wei for the international exchange program at Stanford University. I have been Zhang Wei’s academic advisor for three years and have closely witnessed his academic growth and personal development.",
+          "zh": "我是四川大学教授李华，特此致函，诚挚推荐张伟同学申请斯坦福大学的国际交流项目。过去三年，我一直担任他的学术指导老师，全程见证了他在学术研究与个人成长方面的蜕变与进步。"
+        },
+        {
+          "en": "Zhang Wei has excellent professional skills. He is proficient in academic research and cross-cultural communication, and he is able to apply these skills to solve complex problems in his studies. His adaptability and quick-learning ability also enable him to master new knowledge and skills rapidly, which is crucial in a rigorous academic environment. Additionally, he is a responsible and cooperative team member who often helps peers with research projects.",
+          "zh": "张伟具备扎实过硬的专业素养，不仅精通学术研究与跨文化沟通，还能将这些技能灵活运用到学习中，高效解决各类复杂难题。他拥有出色的适应能力与快速学习能力，能够在严谨的学术环境中迅速掌握新知识与新技能。此外，他责任心强、善于团队协作，常常主动协助同学开展研究项目。"
+        },
+        {
+          "en": "I am convinced that Zhang Wei has the ability and potential to thrive in your academic environment. I am certain that he will make important contributions to the academic community at your university.",
+          "zh": "我坚信，张伟完全有能力和潜力在贵校的学术氛围中脱颖而出，也必然会为贵校的学术社群作出重要贡献。"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "此致"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "敬礼！"
+        }
+      ]
+    },
+    {
+      "promptId": "recommendation-t2",
+      "templateId": "recommendation-1",
+      "paragraphs": [
+        {
+          "en": "Dear Hiring Manager,",
+          "zh": "尊敬的招聘负责人："
+        },
+        {
+          "en": "It is my great honor to write this letter of recommendation for Wang Yue. I have known her for two years as her department supervisor at Huaxin Tech Co., Ltd., and have been consistently impressed by her outstanding qualities.",
+          "zh": "我很荣幸为王玥撰写这封推荐信。我是华信科技有限公司技术部主管，过去两年间一直担任她的直属上级，她身上的诸多优秀特质，始终让我印象深刻。"
+        },
+        {
+          "en": "Her performance in our company was outstanding. First, she had been the core project leader, showing great talents in software development and system optimization. In addition, she has a very pleasant personality. She has developed a strong sense of responsibility, and working with her is always efficient. I can state that she has all the qualities of being a qualified software development engineer.",
+          "zh": "王玥在公司的工作表现十分出色。她曾担任核心项目负责人，在软件开发与系统优化领域展现出过人的天赋。此外，她性格亲和，责任心极强，与她共事总是高效而顺畅。我认为，她完全具备一名合格软件开发工程师所需的全部素养。"
+        },
+        {
+          "en": "Therefore, I here recommend her to you with all my heart. Should you favor her with a position in your company? I am sure that her future work will prove worthy of your confidence. I look forward to hearing from you at the earliest possible moment.",
+          "zh": "因此，我在此诚挚地向贵公司推荐她。若贵公司能给予她这个岗位机会，我确信她未来的工作表现定不会辜负贵公司的信任。期待早日收到您的回复。"
+        },
+        {
+          "en": "Yours sincerely,",
+          "zh": "此致"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "敬礼！"
+        }
+      ]
+    },
+    {
+      "promptId": "recommendation-t3",
+      "templateId": "recommendation-3",
+      "paragraphs": [
+        {
+          "en": "Dear Tom,",
+          "zh": "亲爱的汤姆："
+        },
+        {
+          "en": "I am writing to recommend The Little Prince to you. I believe it is well worth your attention.",
+          "zh": "我写这封信是想向你推荐《小王子》这本书。我相信它非常值得你关注。"
+        },
+        {
+          "en": "The Little Prince has many advantages. First of all, it is very thought-provoking. It can help you understand the true meaning of love and friendship. Besides, it is easy to read and touching, suitable for readers of all ages. Many people who have read it think highly of it. What’s more, it offers charming stories and lovely characters, which makes it even more attractive.",
+          "zh": "《小王子》有诸多优点。首先，它十分引人深思，能帮助你领悟爱与友谊的真正内涵。此外，这本书通俗易懂又感人至深，适合各个年龄段的读者阅读。许多读过它的人都对其评价颇高。而且，书中有着动人的故事和可爱的角色，这让它更具吸引力。"
+        },
+        {
+          "en": "I am sure you will benefit a lot from it. I hope you will like it.",
+          "zh": "我相信你定能从这本书中获益良多。希望你会喜欢它。"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [
+    {
+      "title": "机构相关",
+      "items": [
+        {
+          "en": "Admissions Committee of ______（",
+          "zh": "目标院校）  ______（目标院校）的招生委员会"
+        },
+        {
+          "en": "exchange student program",
+          "zh": "交换生项目"
+        }
+      ]
+    },
+    {
+      "title": "人的优点",
+      "items": [
+        {
+          "en": "leadership",
+          "zh": "领导力；领导才能；领导地位"
+        },
+        {
+          "en": "clear goals",
+          "zh": "清晰的目标"
+        },
+        {
+          "en": "quick response",
+          "zh": "快速反应；迅速回应"
+        },
+        {
+          "en": "responsible",
+          "zh": "有责任的；负责的；尽责的"
+        },
+        {
+          "en": "a strong sense of responsibility",
+          "zh": "强烈的责任感"
+        },
+        {
+          "en": "reliable",
+          "zh": "可靠的；可信赖的"
+        },
+        {
+          "en": "dedicated",
+          "zh": "专注的；敬业的；全心全意的"
+        },
+        {
+          "en": "stand out among peers",
+          "zh": "在同龄人 / 同行中脱颖而出"
+        },
+        {
+          "en": "innovative",
+          "zh": "创新的；革新的；富有创新精神的"
+        },
+        {
+          "en": "outstanding grade",
+          "zh": "优异的成绩；杰出的分数"
+        },
+        {
+          "en": "meticulous work",
+          "zh": "细致的工作；一丝不苟的工作"
+        },
+        {
+          "en": "great problem - solving ability",
+          "zh": "很强的解决问题的能力"
+        },
+        {
+          "en": "promoting a positive working atmosphere",
+          "zh": "营造积极的工作氛围；促进积极的工作氛围"
+        }
+      ]
+    },
+    {
+      "title": "物的优点",
+      "items": [
+        {
+          "en": "relax",
+          "zh": "放松"
+        },
+        {
+          "en": "engaging",
+          "zh": "引人入胜的"
+        },
+        {
+          "en": "convenient/convenience",
+          "zh": "方便"
+        },
+        {
+          "en": "comfortable",
+          "zh": "舒适"
+        },
+        {
+          "en": "cheap but of high quality",
+          "zh": "物美价廉"
+        },
+        {
+          "en": "various functions",
+          "zh": "功能多样"
+        },
+        {
+          "en": "beautiful scenery",
+          "zh": "美景"
+        },
+        {
+          "en": "delicious food",
+          "zh": "美食"
+        },
+        {
+          "en": "practical",
+          "zh": "实用的"
+        },
+        {
+          "en": "user- friendly",
+          "zh": "易用的"
+        },
+        {
+          "en": "durable",
+          "zh": "耐用的"
+        },
+        {
+          "en": "cost- effective",
+          "zh": "性价比高的"
+        },
+        {
+          "en": "entertainment/entertain/entertaining",
+          "zh": "娱乐"
+        },
+        {
+          "en": "portable",
+          "zh": "便携的"
+        },
+        {
+          "en": "charming stories and lovely characters",
+          "zh": "动人的故事和可爱的角色"
+        },
+        {
+          "en": "hospitable",
+          "zh": "热情的"
+        },
+        {
+          "en": "spacious",
+          "zh": "宽敞的"
+        },
+        {
+          "en": "hygienic",
+          "zh": "卫生的"
+        },
+        {
+          "en": "culturally rich",
+          "zh": "文化底蕴深厚的"
+        },
+        {
+          "en": "well- developed infrastructure",
+          "zh": "良好的基础设施"
+        },
+        {
+          "en": "comprehensive transportation network",
+          "zh": "完善的交通"
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "recommendation-t1",
+      "source": "模拟题",
+      "isSichuanReal": false,
+      "title": "推荐学生参加国际交流项目",
+      "scenario": "你是四川大学的一名教授，优秀学生张伟正在申请斯坦福大学的国际交流项目。为他写一封推荐信。",
+      "requirements": [
+        "简要介绍你自己以及你与张伟的关系",
+        "推荐张伟的原因（学业表现、个人品质、相关经历）",
+        "对他能在交流项目中取得成功的信心"
+      ],
+      "wordLimit": "至少 120 词",
+      "hasEssay": true
+    },
+    {
+      "id": "recommendation-t2",
+      "source": "模拟题",
+      "isSichuanReal": false,
+      "title": "推荐下属申请软件开发工程师岗位",
+      "scenario": "你是华信科技有限公司技术部的李主管，下属王玥正在申请创科信息技术有限公司的软件开发工程师岗位，希望你为她写一封推荐信。",
+      "requirements": [
+        "你的身份以及你与王玥的工作关系",
+        "王玥的专业能力、实践经历和个人品质",
+        "对她胜任该岗位的信心及推荐态度"
+      ],
+      "wordLimit": "120 词左右，格式规范，语气正式诚恳",
+      "hasEssay": true
+    },
+    {
+      "id": "recommendation-t3",
+      "source": "模拟题",
+      "isSichuanReal": false,
+      "title": "给朋友推荐一本最喜欢的书",
+      "scenario": "给你的朋友汤姆写一封信，推荐一本你最喜欢的书，并说明推荐理由。",
+      "requirements": [
+        "推荐哪本书",
+        "推荐理由"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hasEssay": true
+    }
+  ]
+}

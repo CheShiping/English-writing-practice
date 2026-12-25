@@ -1,0 +1,391 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-correct: var(--correct);
+  --color-wrong: var(--wrong);
+  --color-peach: var(--peach);
+  --color-mint: var(--mint);
+  --color-butter: var(--butter);
+  --color-sky: var(--sky);
+  --color-lilac: var(--lilac);
+  --font-sans: "Nunito", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-serif: "Nunito", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+  --radius-3xl: 32px;
+  --radius-4xl: 40px;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #fffaf5;
+  --foreground: #3d2c2e;
+  --card: #ffffff;
+  --card-foreground: #3d2c2e;
+  --popover: #ffffff;
+  --popover-foreground: #3d2c2e;
+  --primary: #ff7a85;
+  --primary-foreground: #ffffff;
+  --secondary: #ffe9e3;
+  --secondary-foreground: #b3414f;
+  --muted: #f7f0ea;
+  --muted-foreground: #8a6f70;
+  --accent: #fff1d6;
+  --accent-foreground: #7a5a12;
+  --destructive: #e5484d;
+  --border: #f0e2dc;
+  --input: #f0e2dc;
+  --ring: #ff7a85;
+  --correct: #1f9d7a;
+  --wrong: #e5484d;
+  --peach: #ff7a85;
+  --mint: #4fc3a1;
+  --butter: #ffc94d;
+  --sky: #6cb6ff;
+  --lilac: #b48cf2;
+  --shadow-soft: 0 6px 24px -8px rgba(255, 122, 133, 0.22);
+}
+
+.dark {
+  --background: #1c1719;
+  --foreground: #f3ebe6;
+  --card: #272024;
+  --card-foreground: #f3ebe6;
+  --popover: #272024;
+  --popover-foreground: #f3ebe6;
+  --primary: #ff7a85;
+  --primary-foreground: #ffffff;
+  --secondary: #3d2a2e;
+  --secondary-foreground: #ffb3ba;
+  --muted: #322a2e;
+  --muted-foreground: #bba7a6;
+  --accent: #3b3220;
+  --accent-foreground: #ffd67a;
+  --destructive: #ff6b70;
+  --border: #3a3034;
+  --input: #3a3034;
+  --ring: #ff7a85;
+  --correct: #4fd1a5;
+  --wrong: #ff6b70;
+  --shadow-soft: 0 6px 24px -8px rgba(0, 0, 0, 0.5);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+  button,
+  [role="button"],
+  a,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4 {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  /* Never let a long unbroken string (URLs, English phrases) push the page wider than the screen */
+  html,
+  body {
+    overflow-x: clip;
+  }
+  /*
+   * Grid items default to `min-width: auto`, so one long unbreakable line (a whole English sentence
+   * with inline blanks) silently widens its column past the screen and gets clipped. Letting grid
+   * children shrink keeps every column inside the viewport.
+   */
+  .grid > * {
+    min-width: 0;
+  }
+  p,
+  li {
+    overflow-wrap: anywhere;
+  }
+  /* Pills, chips and nav labels are short: keep them on one line and let flex shrink the gaps instead */
+  .chip,
+  nav button,
+  [role="tab"] {
+    white-space: nowrap;
+  }
+  /* English paragraphs may break between words like normal text */
+  .en-text {
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: none;
+  }
+}
+
+/* ---------- phones: tighter card padding, comfortable tap spacing ---------- */
+
+@media (max-width: 639px) {
+  .surface {
+    border-radius: var(--radius-md);
+  }
+  .surface.p-5,
+  .surface.p-4 {
+    padding: 1rem;
+  }
+  /* 44px minimum touch target on phones for the small round controls */
+  nav button[aria-label],
+  button[aria-label="翻转卡片"] {
+    min-height: 44px;
+  }
+}
+
+/* ---------- soft background blobs (decorative, fixed) ---------- */
+
+.bg-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-blobs::before,
+.bg-blobs::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  opacity: 0.55;
+}
+
+.bg-blobs::before {
+  width: 520px;
+  height: 520px;
+  top: -200px;
+  right: -120px;
+  background: radial-gradient(circle, #ffd3c2 0%, transparent 70%);
+}
+
+.bg-blobs::after {
+  width: 460px;
+  height: 460px;
+  bottom: -200px;
+  left: -140px;
+  background: radial-gradient(circle, #d2ecff 0%, transparent 70%);
+}
+
+.dark .bg-blobs::before {
+  opacity: 0.18;
+}
+
+.dark .bg-blobs::after {
+  opacity: 0.14;
+}
+
+/* ---------- reusable surfaces ---------- */
+
+.surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.surface-flat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.chip-role {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.chip-role[data-role="purpose"] {
+  background: #ffe9e3;
+  color: #b3414f;
+}
+
+.chip-role[data-role="body"] {
+  background: #e0f5ec;
+  color: #15755a;
+}
+
+.chip-role[data-role="detail"] {
+  background: #fff1d6;
+  color: #7a5a12;
+}
+
+.chip-role[data-role="closing"] {
+  background: #e3f0ff;
+  color: #1f5ea8;
+}
+
+.chip-role[data-role="salutation"],
+.chip-role[data-role="sign-off"] {
+  background: #efe6ff;
+  color: #6a3fb5;
+}
+
+.dark .chip-role[data-role="purpose"] {
+  background: #4a2a30;
+  color: #ffb3ba;
+}
+
+.dark .chip-role[data-role="body"] {
+  background: #1f3d33;
+  color: #8fe0c2;
+}
+
+.dark .chip-role[data-role="detail"] {
+  background: #3b3220;
+  color: #ffd67a;
+}
+
+.dark .chip-role[data-role="closing"] {
+  background: #1f3350;
+  color: #a8d0ff;
+}
+
+.dark .chip-role[data-role="salutation"],
+.dark .chip-role[data-role="sign-off"] {
+  background: #332a4a;
+  color: #d2bfff;
+}
+
+/* English text blocks */
+.en-text {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.en-text mark {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border-radius: 6px;
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+/* ---------- scrollbars ---------- */
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- motion (fast, restrained, state-driven) ---------- */
+
+:root {
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-enter {
+  animation: page-enter 180ms var(--ease-out-strong) backwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fade-in 160ms ease-out both;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.pop-in {
+  animation: pop-in 160ms var(--ease-out-strong) backwards;
+}
+
+/* wrong answer: single quick horizontal nudge (no bounce) */
+@keyframes nudge {
+  0% { transform: translateX(0); }
+  30% { transform: translateX(-4px); }
+  60% { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+.nudge {
+  animation: nudge 220ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .fade-in,
+  .pop-in,
+  .nudge {
+    animation: none;
+  }
+}

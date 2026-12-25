@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "id": "help",
+    "name": "求助信",
+    "englishName": "Letter of Request",
+    "emoji": "🆘",
+    "group": "letter",
+    "cue": "题目出现 ask for help / 求助（向老师或专家请教学习、生活、工作上的问题）",
+    "priority": 6,
+    "structure": [
+      {
+        "label": "第一段",
+        "desc": "表明写信目的——寻求帮助"
+      },
+      {
+        "label": "第二段",
+        "desc": "写明有哪方面的问题（困难 + 已尝试的解决办法）"
+      },
+      {
+        "label": "第三段",
+        "desc": "表达感谢 + 期盼得到回复"
+      }
+    ],
+    "tips": [
+      "一定要在第一段说明信件类型",
+      "开头必须有顶格的称呼，结尾必须有署名",
+      "求助内容常见于生活、学习、工作三个方面"
+    ],
+    "examHistory": [
+      "各省常考应用文，近年四川未考"
+    ]
+  },
+  "templates": [
+    {
+      "name": "模板一",
+      "when": "向老师/前辈请求指导（侧重对方经验丰富）",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear XXX,",
+              "zh": "尊敬的XXX："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "自我介绍 + 表明求助",
+          "lines": [
+            {
+              "en": "I am ______（姓名）, a ______（身份：student/employee） from your school/company. I am writing to humbly seek your kind assistance with _______（具体问题）.",
+              "zh": "我是______（姓名），是贵校/贵公司的一名学生/员工。我写这封信，是想诚恳地请求您帮我解决_______（具体问题）。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "遇到的困难 + 已尝试的解决办法",
+          "lines": [
+            {
+              "en": "The reason for my request is that ________（介绍困难）. Unfortunately, I have tried ______（尝试自己解决，如： searching online /consulting classmates）, but it still did not work. Given your rich experience in _______（问题相关的领域）, I wonder if you could  ________（具体的请求，如：provide guidance / share materials / help with the problem）.",
+              "zh": "我提出这一请求的原因是________（介绍困难）。遗憾的是，我已经尝试过_______（自己的解决办法，例如：上网查询 / 咨询同学），但问题依然没有得到解决。考虑到您在_______（与问题相关的领域）有着丰富的经验，我想请问您能否_______（具体的请求，例如：提供指导/分享相关资料/帮忙解决这个问题）。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "表达感谢 + 期盼回复",
+          "lines": [
+            {
+              "en": "I would be extremely grateful if you could spare some time to help me. Please feel free to contact me at anytime if you need further details.",
+              "zh": "如果您能抽出宝贵时间施以援手，我将万分感激。如果您需要了解更多细节，随时可以联系我。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "id": "help-1"
+    },
+    {
+      "name": "模板二",
+      "when": "向专家求助（侧重自己已多方尝试仍未解决）",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear XXX,",
+              "zh": "尊敬的XXX："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "自我介绍 + 表明求助",
+          "lines": [
+            {
+              "en": "I am ______（姓名）, a ______（身份：student/employee） at your school/company. I am writing to turn to you for help regarding _______（具体问题）.",
+              "zh": "我是______（姓名），是贵校/贵公司的一名学生/员工。特此致信，想就_______（具体问题）向您寻求帮助。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "遇到的困难 + 已尝试的解决办法",
+          "lines": [
+            {
+              "en": "Recently, I have been stuck in ________（具体困难）. Despite trying _______（尝试自己解决，如： referring to relevant papers / consulting my colleagues）, I still cannot figure out a solution/ get rid of these troubles. As you are a distinguished expert in _______（问题相关的领域）, I would greatly appreciate it if you could ________（具体的请求，如：offer professional advice / share your practical experience）.",
+              "zh": "近来，我一直被________（具体困难）所困扰。尽管我已尝试过______（自主解决办法，例如：查阅相关论文 / 咨询同事），但依旧没能找到解决之道。您在_______（与问题相关的领域）是公认的专家，若您能_______（具体的请求，例如：提供专业建议 / 分享实践经验），我将不胜感激。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "表达感谢 + 期盼回复",
+          "lines": [
+            {
+              "en": "Your generous help will be of great value to me. Please feel free to reach me if you need more information.",
+              "zh": "您的慷慨相助对我而言意义重大。如果需要了解更多相关细节，欢迎随时与我联系。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Yours sincerely,",
+              "zh": "此致"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "敬礼！"
+            }
+          ]
+        }
+      ],
+      "id": "help-2"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "help-t1",
+      "templateId": "help-1",
+      "paragraphs": [
+        {
+          "en": "Dear Mr. Tom,",
+          "zh": "尊敬的汤姆老师："
+        },
+        {
+          "en": "I am Li Hua, a senior student from your school. I am writing to humbly seek your kind assistance with my English learning.",
+          "zh": "我是贵校的高三学生李华。写这封信是想诚恳地请您帮我解决英语学习上的难题。"
+        },
+        {
+          "en": "The reason for my request is that I always struggle with oral English— I’m too nervous to speak fluently in class discussions and often make grammar mistakes. Unfortunately, I have tried practicing with language apps and reciting dialogues, but it still did not work. Given your rich experience in English teaching, I wonder if you could give me some practical tips on improving oral fluency and recommend some suitable learning materials.",
+          "zh": "我遇到的主要问题是英语口语薄弱 —— 上课时参与讨论，我总是因为紧张无法流利表达，还经常犯语法错误。遗憾的是，我尝试过用英语学习类应用练习、背诵对话等方法，但收效甚微。考虑到您在英语教学方面有着丰富的经验，我想请问您能否给我一些提升口语流利度的实用建议，并推荐一些合适的学习资料。"
+        },
+        {
+          "en": "I would be extremely grateful if you could spare some time to help me. Please feel free to contact me at anytime if you need further details.",
+          "zh": "如果您能抽出宝贵时间给予我指导，我将万分感激。如果您需要了解更多细节，随时可以联系我。"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
+    },
+    {
+      "promptId": "help-t2",
+      "templateId": "help-2",
+      "paragraphs": [
+        {
+          "en": "Dear Ms. Kate,",
+          "zh": "尊敬的凯特老师："
+        },
+        {
+          "en": "I am Li Hua, a senior three student at your school. I am writing to turn to you for help regarding my inability to concentrate on study due to some problems.",
+          "zh": "我是贵校高三学生李华。因近期遇到一些问题，导致无法集中精力学习，特此致信向您寻求帮助。"
+        },
+        {
+          "en": "Recently, I have been stuck in heavy academic pressure. I have too much homework to finish every day, leaving no time for exercise. Besides, the stress makes it hard for me to fall asleep at night. Despite trying to arrange time reasonably and relax before bed, I still cannot get rid of these troubles. As you are a distinguished expert in psychology, I would greatly appreciate it if you could offer professional advice on relieving pressure and balancing study and rest.",
+          "zh": "近来，我深陷沉重的学业压力之中。每天都有大量作业需要完成，根本没有时间运动。此外，压力还让我夜晚难以入睡。尽管我尝试着合理安排时间，睡前也努力放松，但始终无法摆脱这些困扰。您作为心理学领域的资深专家，若能为我提供缓解压力、平衡学习与休息的专业建议，我将不胜感激。"
+        },
+        {
+          "en": "Your generous help will be of great value to me. Please feel free to reach me if you need more information.",
+          "zh": "您的慷慨相助对我而言意义重大。如需了解更多细节，欢迎随时与我联系。"
+        },
+        {
+          "en": "Yours sincerely,",
+          "zh": "此致"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "敬礼！"
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [],
+  "prompts": [
+    {
+      "id": "help-t1",
+      "source": "专项题型突破 P145",
+      "isSichuanReal": false,
+      "title": "向外教求助英语口语",
+      "scenario": "你在英语学习方面遇到了一些问题，于是向你校的外籍老师 Tom 写一封求助信寻求帮助。",
+      "requirements": [
+        "本人简介",
+        "求助内容",
+        "希望得到 Tom 的帮助"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hasEssay": true
+    },
+    {
+      "id": "help-t2",
+      "source": "专项题型突破 P146",
+      "isSichuanReal": false,
+      "title": "向外籍心理老师求助学业压力",
+      "scenario": "你正在为考试紧张复习，但最近遇到了一些问题导致无法集中精力学习。请你给你校的外籍心理老师 Kate 写一封求助信寻求帮助。",
+      "requirements": [
+        "作业多，没有时间运动",
+        "压力大，难以入睡",
+        "希望得到 Kate 的帮助"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hasEssay": true
+    }
+  ]
+}

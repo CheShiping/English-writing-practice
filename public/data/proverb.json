@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "id": "proverb",
+    "name": "谚语类议论文",
+    "englishName": "Proverb Essay",
+    "emoji": "📜",
+    "group": "argument",
+    "cue": "题目给出一句话语 / 名言，要求谈谈理解",
+    "priority": 5,
+    "structure": [
+      {
+        "label": "第一段",
+        "desc": "引出谚语 + 解释含义"
+      },
+      {
+        "label": "第二段",
+        "desc": "分论点 1/2/3 + 论据"
+      },
+      {
+        "label": "第三段",
+        "desc": "总结：谚语的现实意义"
+      }
+    ],
+    "tips": [],
+    "examHistory": []
+  },
+  "templates": [
+    {
+      "name": "范文结构 · 谚语类议论文",
+      "when": "议论文通用结构（英文原文）",
+      "paragraphs": [
+        {
+          "role": "purpose",
+          "label": "引出谚语 + 解释含义",
+          "lines": [
+            {
+              "en": "As the old saying goes, _______（谚语内容）. This proverb has been passed down through generations, carrying profound wisdom. What this proverb means is that ______（自己的理解）. Numerous reasons/examples can be found to illustrate this saying.",
+              "zh": ""
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "分论点 1/2/3 + 论据",
+          "lines": [
+            {
+              "en": "Above all, ______（分论点1+论据1）. Besides, ______（分论点2+论据2）. Last but not least, every should admit that ______（分论点3+论据3）.",
+              "zh": ""
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "总结",
+          "lines": [
+            {
+              "en": "In conclusion, the proverb holds great truth in our daily lives. It reminds us that ______（谚语核心思想）. And before we achieve a _____ （主题相关的）society/person/world, there is still a long way to go.",
+              "zh": ""
+            }
+          ]
+        }
+      ],
+      "id": "proverb-1"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "proverb-t1",
+      "templateId": "proverb-1",
+      "paragraphs": [
+        {
+          "en": "As the old saying goes, pride goes before a fall, and modesty brings benefit. This proverb has been passed down through generations, carrying profound wisdom. What this proverb means is that conceit and arrogance will lead to losses and failures, while being humble and modest helps us gain progress, respect and more opportunities in life. Numerous reasons can be found to illustrate this saying.",
+          "zh": "古语有云：满招损，谦受益。这句谚语代代相传，蕴含着深刻的智慧。它的寓意是，自负与傲慢终将招致损失与失败，而秉持谦逊之心，能帮助我们在人生道路上收获成长、赢得尊重，还能获得更多机遇。有诸多理由可以印证这句谚语的道理。"
+        },
+        {
+          "en": "Above all, arrogance makes people blind to their own shortcomings, so they stop learning and fall behind others gradually. For example, some top students become proud after getting high scores and ignore daily practice, finally failing in important exams. Besides, a proud person often looks down on others, which will push away friends and partners and make them lose support when in trouble. Last but not least, everyone should admit that modesty is the key to continuous growth, because humble people are willing to listen to advice and learn from others, thus becoming better little by little.",
+          "zh": "首先，傲慢会让人无视自身的不足，进而停止学习，渐渐落后于他人。比如一些优等生取得高分后便心生骄傲，忽视日常练习，最终在重要考试中失利。其次，骄傲的人往往轻视他人，这会让朋友和伙伴渐渐疏远，当他们陷入困境时，也会失去他人的帮扶。最后，每个人都应当承认，谦逊是持续成长的关键 —— 谦逊的人愿意听取他人建议、虚心向他人学习，从而一步步变得更优秀。"
+        },
+        {
+          "en": "In conclusion, the proverb holds great truth in our daily lives. It reminds us that we should keep a modest attitude and stay away from arrogance no matter what achievements we have made. And before we achieve a better and more progressive person, there is still a long way to go.",
+          "zh": "总之，这句谚语在我们的日常生活中极具现实意义。它提醒我们，无论取得何种成就，都应保持谦逊态度，摒弃傲慢之心。而想要成为更优秀、更上进的人，我们还有很长的路要走。"
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [],
+  "prompts": [
+    {
+      "id": "proverb-t1",
+      "source": "模拟题",
+      "isSichuanReal": false,
+      "title": "满招损，谦受益",
+      "scenario": "中文有句古话：满招损，谦受益。请你用英文谈谈对这句话的理解。",
+      "requirements": [
+        "解释这句谚语的含义",
+        "用理由或例子阐释这句谚语"
+      ],
+      "wordLimit": "不少于 120 词",
+      "hasEssay": true
+    }
+  ]
+}

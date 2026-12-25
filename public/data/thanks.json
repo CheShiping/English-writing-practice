@@ -1,0 +1,348 @@
+{
+  "meta": {
+    "id": "thanks",
+    "name": "感谢信",
+    "englishName": "Letter of Thanks",
+    "emoji": "🎀",
+    "group": "letter",
+    "cue": "题目出现 thank / gratitude / 感谢（感谢老师、寄宿家庭、朋友的帮助或款待）",
+    "priority": 6,
+    "structure": [
+      {
+        "label": "第一段",
+        "desc": "表明写信目的——表达感谢"
+      },
+      {
+        "label": "第二段",
+        "desc": "① 描述对方给予的具体帮助 ② 此帮助带来的直观好处 + 心理上的好处"
+      },
+      {
+        "label": "第三段",
+        "desc": "再次诚挚地表达感谢 + 期盼得到回复"
+      }
+    ],
+    "tips": [
+      "一定要在第一段说明信件类型",
+      "开头必须有顶格的称呼，结尾必须有署名",
+      "常见感谢对象：寄宿家庭 / 教授老师 / 推荐人",
+      "感谢的内容可从生活上 / 工作上 / 学业上三个方向展开"
+    ],
+    "examHistory": [
+      "各省常考应用文，近年四川未考，属于“隔几年可能出现”的类型"
+    ]
+  },
+  "templates": [
+    {
+      "name": "模板一",
+      "when": "通用感谢：感谢某人的具体帮助或支持",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear XXX,",
+              "zh": "亲爱的XXX："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "目的：表达感谢",
+          "lines": [
+            {
+              "en": "I'm writing to express my heartfelt gratitude for ________（具体的行为或支持）. Your _______（具体帮助） made a significant difference to me.",
+              "zh": "我写信是为了表达我对您________（行为或帮助）的衷心感谢。您的________（具体的行为或支持）对我产生了重大影响。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "对方给予的帮助 + 带来的好处",
+          "lines": [
+            {
+              "en": "During _______（期间）, I was facing ________（挑战/困难/问题）, and your help/care was exactly what I needed. It not only ______（直接的好处） but also gave me the emotional support/confidence/comfort to _______（实现某目标/成就）.",
+              "zh": "在_______（期间），我正面临着________（挑战/困难/问题），而您的帮助/关怀正是我所急需的。它不仅______（直接的好处），还给予了我情感上的支持/信心/安慰，让我能够_______（实现某目标/成就）。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "再次感谢",
+          "lines": [
+            {
+              "en": "Once again, thank you for your kindness/generosity. Your actions won't be forgotten.",
+              "zh": "再次感谢您的善良/慷慨。您的善举我不会忘记。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "id": "thanks-1"
+    },
+    {
+      "name": "模板二",
+      "when": "感谢款待/关心：突出对方的善意与自己的收获",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear XXX,",
+              "zh": "尊敬的XXX："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "目的：表达诚挚感谢",
+          "lines": [
+            {
+              "en": "I am writing to express my sincere gratitude to you for ________（具体事由）. Your kindness and support have brought me great warmth and help.",
+              "zh": "我写这封信，是为了就________（具体事由）向你表达诚挚的谢意。你的善意与支持，给我带来了莫大的温暖和帮助。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "没有对方的帮助就不会有……（具体事例）",
+          "lines": [
+            {
+              "en": "Without your help, I would not have _______（具体结果，如：solved the problem smoothly / made great progress in English learning / enjoyed such a meaningful experience）. You always _______（补充细节，如：补充细节，如 encouraged me when I felt frustrated / shared practical skills with me patiently）, which made me gain not only help but also courage.",
+              "zh": "要是没有你的帮助，我就无法________（具体结果，如：顺利解决这个问题 / 在英语学习上取得显著进步 / 拥有这样一段有意义的经历）。你总是________（补充细节，如：在我失意沮丧时鼓励我 / 耐心地和我分享实用技巧），这让我不仅得到了切实的帮助，更收获了前行的勇气。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "再次感谢 + 回报意愿",
+          "lines": [
+            {
+              "en": "Again, I would like to express my deepest thanks to you. I hope you will be healthy and happy every day. If there is anything I can do for you, please feel free to tell me.",
+              "zh": "再次向你致以最深切的感谢。愿你日日安康、事事顺意。如果有任何我能为你效劳的地方，欢迎随时告知我。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Yours sincerely,",
+              "zh": "此致"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "敬礼！"
+            }
+          ]
+        }
+      ],
+      "id": "thanks-2"
+    }
+  ],
+  "essays": [
+    {
+      "promptId": "thanks-t1",
+      "templateId": "thanks-1",
+      "paragraphs": [
+        {
+          "en": "Dear Mr. Brown,",
+          "zh": "尊敬的布朗先生："
+        },
+        {
+          "en": "I'm writing to express my heartfelt gratitude for your professional guidance for the school English Opera Competition. Your patient revision of my lines, careful correction of my pronunciation and practical advice on stage performance made a significant difference to me.",
+          "zh": "我写这封信，是为了向您表达我由衷的感谢，感谢您在学校英语戏剧大赛中给予我的专业指导。您耐心修改我的台词、细致纠正我的发音，还提供了实用的舞台表演建议，这些对我帮助极大。"
+        },
+        {
+          "en": "During my preparation for the competition, I was facing difficulties in expressing emotions naturally and pronouncing lines accurately, and your help was exactly what I needed. It not only improved my English speaking and performance skills but also gave me the confidence to win the first prize. I’d like to invite you to my home for dinner to show my thanks.",
+          "zh": "在备赛期间，我始终难以自然地传递情感，台词发音也不够准确，而您的帮助正是我迫切需要的。这不仅提升了我的英语口语能力和表演技巧，更给予了我赢得一等奖的信心。我想邀请您来我家吃顿便饭，以表谢意。"
+        },
+        {
+          "en": "Once again, thank you for your kindness. Your actions won't be forgotten.",
+          "zh": "再次感谢您的善意相助，您的付出我会永远铭记。"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
+    },
+    {
+      "promptId": "thanks-t2",
+      "templateId": "thanks-2",
+      "paragraphs": [
+        {
+          "en": "Dear Mr. and Mrs. Johnson,",
+          "zh": "尊敬的约翰逊先生及夫人："
+        },
+        {
+          "en": "I am writing to express my sincere gratitude to you for your warm hospitality during my trip to the UK. Your kindness and care have brought me great warmth and made my journey unforgettable.",
+          "zh": "我写这封信，是想向你们表达诚挚的谢意，感谢我在英国之行期间受到你们的热情款待。你们的友善与关怀给了我莫大的温暖，也让我的这段旅程难以忘怀。"
+        },
+        {
+          "en": "Without your help, I would not have enjoyed such a wonderful and meaningful experience. You always treated me like family: Mrs. Johnson cooked delicious food for me, especially the Chinese dishes that tasted like home, and Mr. Johnson drove me around to visit scenic spots on weekends. This made me gain not only a pleasant trip but also precious friendship.",
+          "zh": "倘若没有你们的帮助，我绝不会拥有如此美好而有意义的经历。你们始终把我当作家人一般对待：约翰逊夫人为我烹制了美味的食物，尤其是那几道充满家的味道的中国菜；约翰逊先生则会在周末开车带我四处游览景点。这不仅让我收获了一段愉快的旅程，更收获了珍贵的友谊。"
+        },
+        {
+          "en": "Again, I would like to express my deepest thanks to you. I sincerely invite you to visit China. If there is anything I can do for you, please feel free to tell me.",
+          "zh": "再次向你们致以最深切的感谢。我诚挚地邀请你们来中国做客。如果有任何我能为你们效劳的地方，欢迎随时告诉我。"
+        },
+        {
+          "en": "Yours sincerely,",
+          "zh": "此致"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "敬礼！"
+        }
+      ]
+    }
+  ],
+  "phraseGroups": [
+    {
+      "title": "生活上的照顾",
+      "items": [
+        {
+          "en": "clothing, supply an accommodation, food, transportation/ discount on rent",
+          "zh": "衣食住行"
+        },
+        {
+          "en": "when I am facing obstacles/in frustration, you give me hope",
+          "zh": ""
+        },
+        {
+          "en": "take me to experience local customs",
+          "zh": ""
+        },
+        {
+          "en": "missing home, you give me much comfort",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "title": "工作上的帮助",
+      "items": [
+        {
+          "en": "promotion on work",
+          "zh": ""
+        },
+        {
+          "en": "help me adapt to this new environment",
+          "zh": ""
+        },
+        {
+          "en": "take me into a new department",
+          "zh": ""
+        },
+        {
+          "en": "solve some problems in working",
+          "zh": ""
+        },
+        {
+          "en": "give me some valuable institutions/guidance",
+          "zh": ""
+        },
+        {
+          "en": "encourage me when I am not motivated",
+          "zh": ""
+        },
+        {
+          "en": "help me bridge other colleagues, boost the communication with other people",
+          "zh": ""
+        },
+        {
+          "en": "interpersonal relationship",
+          "zh": ""
+        },
+        {
+          "en": "amend/alter/modify some project plan",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "title": "学业上的帮助",
+      "items": [
+        {
+          "en": "solve study problems",
+          "zh": ""
+        },
+        {
+          "en": "guide me in some directions/field",
+          "zh": ""
+        },
+        {
+          "en": "advice/suggestions",
+          "zh": ""
+        },
+        {
+          "en": "oral English",
+          "zh": ""
+        },
+        {
+          "en": "relief my stress on study",
+          "zh": ""
+        },
+        {
+          "en": "lend me your notebooks",
+          "zh": ""
+        },
+        {
+          "en": "higher academic record",
+          "zh": ""
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "thanks-t1",
+      "source": "专项题型突破 P134",
+      "isSichuanReal": false,
+      "title": "感谢外教对英语戏剧比赛的指导",
+      "scenario": "在外教 Mr. Brown 的指导下，你在学校组织的英语戏剧大赛（English Opera Competition）中获得了一等奖。请给 Mr. Brown 写一封感谢信。",
+      "requirements": [
+        "对 Mr. Brown 表示感谢",
+        "Mr. Brown 的帮助、你取得的进步及比赛结果",
+        "邀请 Mr. Brown 到家里做客"
+      ],
+      "wordLimit": "100 词左右（开头和结尾已给出，不计入总词数）",
+      "hasEssay": true
+    },
+    {
+      "id": "thanks-t2",
+      "source": "专项题型突破 P135",
+      "isSichuanReal": false,
+      "title": "感谢 Johnson 夫妇的热情款待",
+      "scenario": "你刚从英国回来，在英国受到 Mr. and Mrs. Johnson 的热情款待。请给主人写一封感谢信。",
+      "requirements": [
+        "因主人热情款待，英国之行非常愉快",
+        "称赞 Mrs. Johnson 的厨艺，特别是她为你做的中国菜",
+        "回忆 Mr. Johnson 周末开车带你游玩",
+        "邀请 Johnson 夫妇访问中国"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hasEssay": true
+    }
+  ]
+}
