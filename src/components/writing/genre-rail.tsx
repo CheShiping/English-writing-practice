@@ -1,113 +1,41 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import type { GenreData } from "@/lib/writing";
 
-const AUTO_INTERVAL = 2600;
+/** Continuous scroll speed in CSS px per 16.67ms frame (~54 px/s). */
+const SPEED = 0.9;
+const CARD_W = 240;
+const GAP = 12;
+const COPIES = 4;
 
 /**
- * Full-size genre cards on a horizontally auto-advancing rail (ping-pong left/right).
- * Cards never shrink to fit a grid; the rail keeps moving smoothly and hands control
- * back to the user on hover, touch, keyboard focus, or via the pause button.
+ * Two rows of five full-size genre cards, gliding continuously in opposite directions.
+ * Each row repeats its five cards 4x and wraps scrollLeft by one 5-card cycle, so the
+ * motion never stops and never hits an edge. No snap, no timed pauses.
  */
 export function GenreRail({ genres }: { genres: GenreData[] }) {
   const router = useRouter();
-  const rail = useRef<HTMLDivElement>(null);
-  const dir = useRef<1 | -1>(1);
   const interactive = useRef(false);
   const [auto, setAuto] = useState(true);
-  const [edges, setEdges] = useState({ left: false, right: false });
-
-  const updateEdges = useCallback(() => {
-    const el = rail.current;
-    if (!el) return;
-    const left = el.scrollLeft > 4;
-    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
-    setEdges((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
-  }, []);
-
-  const cardStep = useCallback(() => {
-    const card = rail.current?.querySelector<HTMLElement>("[data-card]");
-    return card ? card.offsetWidth + 12 : 252;
-  }, []);
-
-  const slide = useCallback(
-    (direction: -1 | 1) => {
-      const el = rail.current;
-      if (!el) return;
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollBy({ left: direction * cardStep(), behavior: reduce ? "auto" : "smooth" });
-    },
-    [cardStep]
-  );
-
-  // Auto ping-pong: slide one card at a time, reverse at each end.
-  useEffect(() => {
-    if (!auto || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      const el = rail.current;
-      if (!el || interactive.current || document.hidden) return;
-      const max = el.scrollWidth - el.clientWidth;
-      if (max <= 4) return;
-      if (dir.current === 1 && el.scrollLeft >= max - 4) dir.current = -1;
-      else if (dir.current === -1 && el.scrollLeft <= 4) dir.current = 1;
-      slide(dir.current);
-    }, AUTO_INTERVAL);
-    return () => window.clearInterval(id);
-  }, [auto, slide]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setAuto(false);
-    updateEdges();
-    const el = rail.current;
-    el?.addEventListener("scroll", updateEdges, { passive: true });
-    window.addEventListener("resize", updateEdges);
-    return () => {
-      el?.removeEventListener("scroll", updateEdges);
-      window.removeEventListener("resize", updateEdges);
-    };
-  }, [genres.length, updateEdges]);
+  }, []);
 
-  const nudge = (direction: -1 | 1) => {
-    dir.current = direction;
-    slide(direction);
-  };
+  const firstRow = genres.slice(0, 5);
+  const secondRow = genres.slice(5, 10);
 
   return (
     <>
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <div>
-          <div className="text-xs font-extrabold uppercase tracking-wider text-primary">练什么</div>
-          <h2 className="mt-0.5 text-2xl font-black sm:text-[28px]">10 种应用文，按四川考频排序</h2>
-        </div>
-        <div className="flex shrink-0 items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => nudge(-1)}
-            disabled={!edges.left}
-            aria-label="向左滑动查看应用文类型"
-            className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors duration-150 hover:bg-secondary disabled:opacity-35"
-          >
-            <ChevronLeft className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => nudge(1)}
-            disabled={!edges.right}
-            aria-label="向右滑动查看应用文类型"
-            className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors duration-150 hover:bg-secondary disabled:opacity-35"
-          >
-            <ChevronRight className="size-4" />
-          </button>
-        </div>
+      <div className="mb-3">
+        <div className="text-xs font-extrabold uppercase tracking-wider text-primary">练什么</div>
+        <h2 className="mt-0.5 text-2xl font-black sm:text-[28px]">10 种应用文，按四川考频排序</h2>
       </div>
 
       <div
-        ref={rail}
-        role="region"
-        aria-label="应用文类型，自动左右滑动，也可手动滑动"
         onMouseEnter={() => { interactive.current = true; }}
         onMouseLeave={() => { interactive.current = false; }}
         onPointerDown={() => { interactive.current = true; }}
@@ -115,32 +43,13 @@ export function GenreRail({ genres }: { genres: GenreData[] }) {
         onPointerCancel={() => { interactive.current = false; }}
         onFocusCapture={() => { interactive.current = true; }}
         onBlurCapture={() => { interactive.current = false; }}
-        className="genre-rail -mx-3 flex gap-3 overflow-x-auto px-3 pb-1"
       >
-        {genres.map((g) => (
-          <button
-            key={g.meta.id}
-            data-card
-            type="button"
-            onClick={() => router.push(`/memorize?genre=${g.meta.id}`)}
-            className="surface-flat w-[240px] shrink-0 snap-start p-4 text-left transition-colors duration-150 ease-out hover:border-primary/50 hover:bg-secondary/40"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-2xl">{g.meta.emoji}</span>
-              {g.meta.priority >= 9 ? (
-                <span className="chip bg-primary/15 text-primary">高频</span>
-              ) : null}
-            </div>
-            <div className="mt-2 text-[15px] font-extrabold">{g.meta.name}</div>
-            <div className="mt-0.5 text-xs text-muted-foreground">
-              {g.templates.length} 个模板 · {g.prompts.length} 道题
-            </div>
-          </button>
-        ))}
+        <GlideRow items={firstRow} direction={-1} active={auto} interactive={interactive} onPick={(id) => router.push(`/memorize?genre=${id}`)} />
+        <GlideRow items={secondRow} direction={1} active={auto} interactive={interactive} onPick={(id) => router.push(`/memorize?genre=${id}`)} />
       </div>
 
       <div className="mt-2 flex items-center justify-between gap-3 text-xs text-muted-foreground">
-        <span>↔ {auto ? "自动左右滑动，也可手动滑动或点卡片" : "已暂停自动滑动，可手动滑动或点卡片"}</span>
+        <span>↔ 两排自动左右平滑滑动，点卡片开始练</span>
         <button
           type="button"
           onClick={() => setAuto((v) => !v)}
@@ -153,5 +62,92 @@ export function GenreRail({ genres }: { genres: GenreData[] }) {
         </button>
       </div>
     </>
+  );
+}
+
+function GlideRow({
+  items,
+  direction,
+  active,
+  interactive,
+  onPick,
+}: {
+  items: GenreData[];
+  direction: -1 | 1;
+  active: boolean;
+  interactive: React.RefObject<boolean>;
+  onPick: (id: string) => void;
+}) {
+  const rail = useRef<HTMLDivElement>(null);
+  const cycle = items.length * (CARD_W + GAP);
+
+  useEffect(() => {
+    const el = rail.current;
+    if (!el) return;
+    // Start in the middle copy so both directions have room before wrapping.
+    el.scrollLeft = cycle;
+  }, [cycle]);
+
+  useEffect(() => {
+    if (!active || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    let last = performance.now();
+
+    const tick = (now: number) => {
+      const el = rail.current;
+      const dt = Math.min(now - last, 64);
+      last = now;
+      if (el && !interactive.current && !document.hidden) {
+        // Bring a user-dragged position back into the safe [cycle, 2*cycle) window;
+        // because the copies are identical this is visually seamless.
+        let pos = el.scrollLeft;
+        while (pos < cycle) pos += cycle;
+        while (pos >= 2 * cycle) pos -= cycle;
+
+        let next = pos + direction * SPEED * (dt / 16.67);
+        if (next >= 2 * cycle) next -= cycle;
+        else if (next < cycle) next += cycle;
+        el.scrollLeft = next;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active, cycle]);
+
+  const repeated = Array.from({ length: COPIES }, () => items).flat();
+
+  return (
+    <div
+      ref={rail}
+      role="region"
+      aria-label={direction === -1 ? "应用文类型（上排，自动向左滑动）" : "应用文类型（下排，自动向右滑动）"}
+      className="genre-rail -mx-3 mb-3 flex gap-3 overflow-x-auto px-3 pb-1 last:mb-0"
+    >
+      {repeated.map((g, idx) => {
+        const duplicate = idx >= items.length;
+        return (
+          <button
+            key={`${g.meta.id}-${idx}`}
+            type="button"
+            aria-hidden={duplicate || undefined}
+            tabIndex={duplicate ? -1 : 0}
+            onClick={() => onPick(g.meta.id)}
+            className="surface-flat w-[240px] shrink-0 p-4 text-left transition-colors duration-150 ease-out hover:border-primary/50 hover:bg-secondary/40"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-2xl">{g.meta.emoji}</span>
+              {g.meta.priority >= 9 ? (
+                <span className="chip bg-primary/15 text-primary">高频</span>
+              ) : null}
+            </div>
+            <div className="mt-2 text-[15px] font-extrabold">{g.meta.name}</div>
+            <div className="mt-0.5 text-xs text-muted-foreground">
+              {g.templates.length} 个模板 · {g.prompts.length} 道题
+            </div>
+          </button>
+        );
+      })}
+    </div>
   );
 }
