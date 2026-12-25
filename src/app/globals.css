@@ -407,12 +407,6 @@
   display: none;
 }
 
-@media (min-width: 1024px) {
-  .genre-rail {
-    scroll-snap-type: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .page-enter,
   .fade-in,
