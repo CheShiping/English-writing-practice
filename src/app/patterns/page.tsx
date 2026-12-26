@@ -30,7 +30,10 @@ export default function PatternsPage() {
 
   const practical = useMemo(() => {
     if (!stats) return [];
-    return Object.entries(stats.byGenre).filter(([, s]) => s.kind === "practical");
+    // Always follow the site-wide canonical order, independent of JSON key order.
+    return PRACTICAL_GENRES.filter((id) => stats.byGenre[id]?.kind === "practical").map(
+      (id) => [id, stats.byGenre[id]] as [string, ExamGenreStat],
+    );
   }, [stats]);
   const argument = useMemo(() => {
     if (!stats) return [];

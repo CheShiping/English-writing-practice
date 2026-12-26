@@ -292,6 +292,16 @@
       ],
       "status": "done",
       "evidence": "./init.sh 全绿（audit_data OK / audit_exam_genre OK / tsc 0 / build 18/18 / verify_ui 全项 PASS）；verify_visual_pass 12/12 PASS；截图 .shots/patterns-1280.png（左下边缘确认为淡蓝非紫）与 .shots/home-dark-1280.png 复核（2026-12-26）"
+    },
+    {
+      "id": "feat-030",
+      "name": "AI 实战与考情页按全站统一顺序展示分类",
+      "description": "用户要求其他页面的分类展示顺序与 feat-028 一致：AI 实战体裁按钮不再按题数降序（原推荐信 19 排第一），改为按 PRACTICAL_GENRES 全站统一顺序（邀请信、推荐信（介绍信）、通知、申请信、演讲稿、建议信、感谢信、投诉信、求助信、道歉信，再排议论文）；考情页应用文条形图改为显式按 PRACTICAL_GENRES 排序，不再依赖 JSON 键序；verify_ui 新增 AI 体裁顺序断言。",
+      "dependencies": [
+        "feat-028"
+      ],
+      "status": "done",
+      "evidence": "./init.sh 全绿：tsc 0 / build 18/18 / verify_ui PASS（考情条形图 17 根，高频=invitation/recommendation/notice；新增「AI 体裁顺序」= invitation,recommendation,notice,application,speech,suggestion,thanks,complaint,help,apology）；截图 .shots/ai-1280.png 与 .shots/patterns-1280.png 复核（2026-12-26）"
     }
   ]
 }

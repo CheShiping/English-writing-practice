@@ -14,7 +14,7 @@ import { PageHead } from "@/components/writing/page-head";
 import { AiSettings } from "@/components/writing/ai-settings";
 import { AiPolishPanel } from "@/components/writing/ai-polish-panel";
 import { Button } from "@/components/ui/button";
-import { EXAM_GENRE_LABEL, fetchExamBank, fetchExamStats, type ExamBank, type ExamStats } from "@/lib/writing/exam-bank";
+import { EXAM_GENRE_LABEL, PRACTICAL_GENRES, fetchExamBank, fetchExamStats, isPracticalGenre, type ExamBank, type ExamStats } from "@/lib/writing/exam-bank";
 import { getJson, postJson } from "@/lib/ai/api";
 import { STORAGE_KEYS, readStorage, writeStorage } from "@/lib/storage";
 import { countWords } from "@/lib/writing";
@@ -76,11 +76,17 @@ export default function AiPage() {
 
   const genres = useMemo(() => {
     if (!stats) return [];
-    return Object.entries(stats.byGenre)
+    // Follow the site-wide canonical order (10 practical genres first, then argument types),
+    // never the raw count sort or JSON key order.
+    const keys = [
+      ...PRACTICAL_GENRES,
+      ...Object.keys(stats.byGenre).filter((id) => !isPracticalGenre(id)),
+    ];
+    return keys
+      .filter((id) => id in stats.byGenre)
+      .map((id) => ({ id, ...stats.byGenre[id] }))
       // Essay genres only: a résumé form ("other") is not something to generate.
-      .filter(([, s]) => s.kind !== "other" && (s.kind === "practical" || s.count >= 4))
-      .map(([id, s]) => ({ id, ...s }))
-      .sort((a, b) => b.count - a.count);
+      .filter((s) => s.kind !== "other" && (s.kind === "practical" || s.count >= 4));
   }, [stats]);
 
   const labelOf = useCallback((id: string) => EXAM_GENRE_LABEL[id] ?? id, []);
@@ -173,6 +179,7 @@ export default function AiPage() {
                 {genres.map((g) => (
                   <button
                     key={g.id}
+                    data-genre={g.id}
                     type="button"
                     onClick={() => setGenre(g.id)}
                     aria-pressed={genre === g.id}

@@ -319,6 +319,14 @@ if (consoleErrors.length) examIssues.push(`console errors: ${consoleErrors[0]}`)
 if (examIssues.length) broken += 1;
 console.log(`${examIssues.length ? "FAIL" : "PASS"}  真题练习入口  推荐信=${examList.n} 高频=${examList.hot.length} 兼容=${compat.n} 首页2026=${home.y2026} 深链打开=${deep.writing}${examIssues.length ? "  → " + examIssues.join(" | ") : ""}`);
 
+// AI 实战: genre chips follow the same canonical order as 考情 / 模拟实战 / 首页轨道.
+await send("Page.navigate", { url: `${BASE}/ai` });
+await wait(SETTLE);
+const aiGenres = await evalJson(`(() => JSON.stringify([...document.querySelectorAll('[data-genre]')].map((b) => b.dataset.genre)))()`).then((s) => JSON.parse(s));
+const aiOrderOk = aiGenres.slice(0, 10).join(",") === EXPECTED_ORDER.join(",");
+if (!aiOrderOk) broken += 1;
+console.log(`${aiOrderOk ? "PASS" : "FAIL"}  AI 体裁顺序  ${aiGenres.slice(0, 10).join(",")}${aiOrderOk ? "" : "  → expected " + EXPECTED_ORDER.join(",")}`);
+
 await close();
 if (broken) fail(`${broken} check(s) failed`);
 console.log("\nOK: all routes paint, no overflow, no console errors; 考情 bars list their papers; 真题练习入口 works");
