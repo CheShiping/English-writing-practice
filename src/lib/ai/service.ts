@@ -22,6 +22,7 @@ import {
   buildStructureMessages,
 } from "./prompts";
 import type { ExamGenreStat, ExamPrompt } from "@/lib/writing/exam-bank";
+import type { PolishKind } from "./types";
 
 export type PointStatus = "hit" | "partial" | "miss";
 
@@ -57,18 +58,18 @@ export interface GradeResult {
   suggest: string;
 }
 
-export interface PolishChange {
-  type: "expand" | "simplify" | "naturalize" | "grammar";
+export interface PolishVariant {
   original: string;
   revised: string;
   reason: string;
+  frame?: string;
 }
 
 export interface PolishResult {
+  kind: PolishKind;
   polished: string;
-  changes: PolishChange[];
+  variants: PolishVariant[];
   upgrades: { en: string; zh: string }[];
-  wordCount: number;
   notes: string;
 }
 
@@ -250,18 +251,21 @@ export async function gradeEssay(opts: {
   };
 }
 
-/** 批改：扩展 / 化简 / 地道化 / 语法。 */
+/** 批改：扩展 / 化简 / 地道化 —— 每次只做 learner 选的那一类。 */
 export async function polishEssay(opts: {
   text: string;
   genreLabel?: string;
   wordLimit?: string;
+  kind?: PolishKind;
   override?: ProviderOverride;
 }): Promise<PolishResult> {
   const provider = needProvider(opts.override);
+  const kind: PolishKind = opts.kind ?? "expand";
   const messages = buildPolishMessages({
     text: opts.text,
     genreLabel: opts.genreLabel,
     wordLimit: opts.wordLimit,
+    kind,
   });
 
   const raw = await chatCompletion({
@@ -276,23 +280,20 @@ export async function polishEssay(opts: {
 
   const parsed = extractJson(raw) as {
     polished?: string;
-    changes?: { type?: string; original?: string; revised?: string; reason?: string }[];
+    variants?: { original?: string; revised?: string; reason?: string; frame?: string }[];
     upgrades?: { en?: string; zh?: string }[];
-    wordCount?: number;
     notes?: string;
   };
 
-  const TYPES = ["expand", "simplify", "naturalize", "grammar"] as const;
-  const changes: PolishChange[] = (parsed.changes ?? [])
-    .filter((c) => TYPES.includes(c.type as (typeof TYPES)[number]))
-    .map((c) => ({
-      type: c.type as PolishChange["type"],
-      original: cleanMultiline(c.original ?? ""),
-      revised: cleanMultiline(c.revised ?? ""),
-      reason: clamp(c.reason ?? "", 60),
+  const variants: PolishVariant[] = (parsed.variants ?? [])
+    .map((v) => ({
+      original: cleanMultiline(v.original ?? ""),
+      revised: cleanMultiline(v.revised ?? ""),
+      reason: clamp(v.reason ?? "", 60),
+      frame: clean(v.frame ?? "") || undefined,
     }))
-    .filter((c) => c.original && c.revised)
-    .slice(0, 12);
+    .filter((v) => v.original && v.revised)
+    .slice(0, 8);
 
   const upgrades = (parsed.upgrades ?? [])
     .map((u) => ({ en: clean(u.en ?? ""), zh: clean(u.zh ?? "") }))
@@ -300,10 +301,10 @@ export async function polishEssay(opts: {
     .slice(0, 6);
 
   return {
+    kind,
     polished: cleanMultiline(parsed.polished ?? ""),
-    changes,
+    variants,
     upgrades,
-    wordCount: Number(parsed.wordCount ?? 0) || 0,
     notes: clamp(parsed.notes ?? "", 120),
   };
 }

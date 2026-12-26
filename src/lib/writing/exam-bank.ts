@@ -110,6 +110,7 @@ export function examUrl(file: "exam-prompts" | "exam-stats"): string {
 let bankPromise: Promise<ExamBank> | null = null;
 let statsPromise: Promise<ExamStats> | null = null;
 
+/** Browser-side loader. */
 export function fetchExamBank(): Promise<ExamBank> {
   if (!bankPromise) {
     bankPromise = fetch(examUrl("exam-prompts"))
@@ -125,6 +126,7 @@ export function fetchExamBank(): Promise<ExamBank> {
   return bankPromise;
 }
 
+/** Browser-side loader. */
 export function fetchExamStats(): Promise<ExamStats> {
   if (!statsPromise) {
     statsPromise = fetch(examUrl("exam-stats"))

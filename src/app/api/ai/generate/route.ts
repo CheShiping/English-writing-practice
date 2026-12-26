@@ -1,6 +1,6 @@
 import { allow, clientIp, HttpError, ok, overrideOf, RATE_LIMIT_PER_MIN, toResponse } from "@/lib/ai/http";
 import { generateTask } from "@/lib/ai/service";
-import { fetchExamBank, fetchExamStats } from "@/lib/writing/exam-bank";
+import { loadExamBank, loadExamStats } from "@/lib/writing/exam-bank-server";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     const genre = body.genre?.trim();
     if (!genre) throw new HttpError("缺少体裁", 400);
 
-    const [bank, stats] = await Promise.all([fetchExamBank(), fetchExamStats()]);
+    const [bank, stats] = await Promise.all([loadExamBank(), loadExamStats()]);
     const stat = stats.byGenre[genre];
 
     // Same-genre real papers anchor the new task's shape.

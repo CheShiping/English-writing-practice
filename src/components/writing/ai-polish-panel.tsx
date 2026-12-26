@@ -1,32 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Loader2, Sparkles, Wand2 } from "lucide-react";
+import { ArrowRight, Check, Loader2, Sparkles, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { postJson } from "@/lib/ai/api";
 import { STORAGE_KEYS, readStorage } from "@/lib/storage";
 import { countWords } from "@/lib/writing";
-import type { PolishResult } from "@/lib/ai/service";
+import { POLISH_KINDS, type PolishKind, type PolishResult } from "@/lib/ai/types";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
-const TYPE_LABEL: Record<PolishResult["changes"][number]["type"], string> = {
-  expand: "扩展成好词好句",
-  simplify: "化简复杂句",
-  naturalize: "改地道表达",
-  grammar: "改语法错误",
-};
-
-const TYPE_STYLE: Record<PolishResult["changes"][number]["type"], string> = {
-  expand: "bg-[#e3f0ff] text-[#1f5ea8] dark:bg-[#1f3350] dark:text-[#a8d0ff]",
-  simplify: "bg-[#e0f5ec] text-[#15755a] dark:bg-[#1f3d33] dark:text-[#8fe0c2]",
-  naturalize: "bg-[#fff1d6] text-[#7a5a12] dark:bg-[#3b3220] dark:text-[#ffd67a]",
-  grammar: "bg-[#ffe9e3] text-[#b3414f] dark:bg-[#4a2a30] dark:text-[#ffb3ba]",
-};
-
 /**
- * AI 批改：把学生作文里的平淡句子扩展成好词好句、把读不懂的复杂句化简、
- * 把不地道的表达改成地道说法，并给出可以直接套用的升级句型。
+ * AI 批改 —— 三件事分开做：
+ *   扩展：平淡句 → 有内容的好句
+ *   化简：绕口复杂句 → 读得懂的句子
+ *   地道：中式表达 → 地道的英语
+ *
+ * 每次只做 learner 选的那一类，这样改完能立刻对照「我做的是哪一类」。
  */
 export function AiPolishPanel({
   defaultText = "",
@@ -38,14 +28,16 @@ export function AiPolishPanel({
   wordLimit?: string;
 }) {
   const [text, setText] = useState(defaultText);
+  const [kind, setKind] = useState<PolishKind>("expand");
   const [result, setResult] = useState<PolishResult | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const run = async () => {
+  const run = async (k: PolishKind = kind) => {
     if (!text.trim()) {
       toast.error("先写点东西再批改");
       return;
     }
+    setKind(k);
     setBusy(true);
     try {
       const provider = readStorage<{ baseUrl?: string; model?: string; apiKey?: string }>(
@@ -56,10 +48,11 @@ export function AiPolishPanel({
         text,
         genreLabel,
         wordLimit,
+        kind: k,
         provider: provider.baseUrl || provider.model || provider.apiKey ? provider : undefined,
       });
       setResult(r);
-      toast.success("批改完成");
+      toast.success(`${POLISH_KINDS.find((x) => x.id === k)?.label} 完成`);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "批改失败");
     } finally {
@@ -67,58 +60,96 @@ export function AiPolishPanel({
     }
   };
 
+  const active = POLISH_KINDS.find((x) => x.id === kind);
+
   return (
     <section className="surface p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-base font-black">
-          <Wand2 className="size-4 text-primary" /> AI 批改 · 好词好句
+          <Wand2 className="size-4 text-primary" /> AI 批改
         </h2>
-        <Button onClick={run} disabled={busy} className="h-10 rounded-full px-5">
-          {busy ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
-          批改这段
-        </Button>
+        <span className="text-xs text-muted-foreground">{active?.criterion}</span>
       </div>
+
       <p className="mt-1.5 text-xs text-muted-foreground">
-        扩展平淡句 · 化简复杂句 · 把不地道的说法改成地道表达 · 顺手改语法
+        把一段作文粘进来，选一类让我改。三件事分开做，每一条都能看到原句、改后句和为什么改。
       </p>
+
+      <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="批改类型">
+        {POLISH_KINDS.map((k) => (
+          <button
+            key={k.id}
+            type="button"
+            role="tab"
+            aria-selected={kind === k.id}
+            onClick={() => (result ? run(k.id) : setKind(k.id))}
+            disabled={busy}
+            className={cn(
+              "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-bold transition-colors duration-150 disabled:opacity-60",
+              kind === k.id
+                ? "bg-primary text-white"
+                : "bg-muted text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {k.label}
+            <span className="text-[10px] font-semibold opacity-80">{k.hint}</span>
+          </button>
+        ))}
+      </div>
 
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
         spellCheck={false}
-        placeholder="把你写的一段作文粘进来，AI 会逐句给你改……"
-        className="thin-scroll mt-3 h-[220px] w-full resize-none rounded-2xl border border-input bg-background p-3.5 font-mono text-[15px] leading-[1.9] outline-none transition-colors focus:border-primary"
+        placeholder="把要改的句子或整段粘进来……"
+        className="thin-scroll mt-3 h-[200px] w-full resize-none rounded-2xl border border-input bg-background p-3.5 font-mono text-[15px] leading-[1.9] outline-none transition-colors focus:border-primary"
       />
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <span className="text-xs text-muted-foreground">{countWords(text)} 词</span>
+        <Button onClick={() => run()} disabled={busy} className="h-10 rounded-full px-5">
+          {busy ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
+          {active?.label}这段
+        </Button>
+      </div>
 
       {result ? (
         <div className="fade-in mt-4 space-y-4">
-          <div>
-            <div className="mb-2 flex items-center justify-between">
-              <span className="text-sm font-black">润色后（{result.wordCount || countWords(result.polished)} 词）</span>
-            </div>
-            <pre className="thin-scroll max-h-[280px] overflow-auto whitespace-pre-wrap rounded-2xl bg-[#e0f5ec] p-4 font-mono text-[13px] leading-relaxed text-[#15755a] dark:bg-[#1f3d33] dark:text-[#8fe0c2]">
-              {result.polished}
-            </pre>
-          </div>
-
-          {result.changes.length ? (
+          {result.variants.length ? (
             <div>
-              <div className="mb-2 text-sm font-black">逐句改动（{result.changes.length}）</div>
+              <div className="mb-2 text-sm font-black">
+                改好的句子（{result.variants.length}）
+              </div>
               <ul className="space-y-2">
-                {result.changes.map((c, i) => (
+                {result.variants.map((v, i) => (
                   <li key={i} className="rounded-2xl border border-border p-3">
-                    <span className={cn("chip", TYPE_STYLE[c.type])}>{TYPE_LABEL[c.type]}</span>
-                    <div className="mt-2 space-y-1 text-sm leading-relaxed">
-                      <div className="text-muted-foreground line-through">{c.original}</div>
+                    <div className="space-y-1 text-sm leading-relaxed">
+                      <div className="text-muted-foreground line-through">{v.original}</div>
                       <div className="flex items-start gap-1.5 font-bold">
                         <ArrowRight className="mt-1 size-3.5 shrink-0 text-primary" />
-                        <span>{c.revised}</span>
+                        <span>{v.revised}</span>
                       </div>
                     </div>
-                    {c.reason ? <div className="mt-1.5 text-xs text-muted-foreground">{c.reason}</div> : null}
+                    {v.reason ? (
+                      <div className="mt-1.5 text-xs text-muted-foreground">{v.reason}</div>
+                    ) : null}
+                    {v.frame ? (
+                      <div className="mt-2 rounded-xl bg-accent/60 px-3 py-1.5 text-xs font-bold text-accent-foreground">
+                        可套用：{v.frame}
+                      </div>
+                    ) : null}
                   </li>
                 ))}
               </ul>
+            </div>
+          ) : null}
+
+          {result.polished ? (
+            <div>
+              <div className="mb-2 text-sm font-black">改完的整段</div>
+              <pre className="thin-scroll max-h-[240px] overflow-auto whitespace-pre-wrap rounded-2xl bg-[#e0f5ec] p-4 font-mono text-[13px] leading-relaxed text-[#15755a] dark:bg-[#1f3d33] dark:text-[#8fe0c2]">
+                {result.polished}
+              </pre>
             </div>
           ) : null}
 

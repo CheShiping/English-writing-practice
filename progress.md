@@ -2,9 +2,24 @@
 
 ## 当前状态
 
-**最后更新：** 2026-12-26 15:20
+**最后更新：** 2026-12-26 15:40
 **会话 ID：** 2026-12-26-ai-exam-bank
-**当前功能：** feat-020 首页接入新入口
+**当前功能：** feat-023 完成，feat-019 Vercel 部署待用户执行
+
+## 本轮（15:30–15:40）已完成
+
+- [x] feat-021 逐段套写：按提纲要点把每段绑到对应段落，中段每条要点一个分点句框
+- [x] feat-022 AI 批改三类分开做：扩展 / 化简 / 地道，各带可套用句型
+- [x] feat-023 GitHub Pages 静态导出与新 API 路由共存（Pages 构建移除 src/app/api）
+
+### 问题与修复记录
+
+- 中段在整篇点选里 0 覆盖（邀请信、演讲稿、通知、感谢信、求助信、谚语类议论文）：
+  模板中段文字与范文改写过，`alignLine` 对不上锚点 → 整段被跳过。解法是绕开对齐，
+  直接从提纲建段落骨架（scaffold.ts）。
+- 静态导出失败：`export const dynamic` 报错 —— 静态导出不能含 Route Handler。
+  Pages workflow 构建前 `rm -rf src/app/api`；本地模拟 GITHUB_PAGES=true 构建通过。
+- AI 路由在服务端用相对 URL 取真题数据会失败（Node fetch 无 origin）→ 加 `exam-bank-server.ts` 用 fs 读盘。
 
 ## 状态概览
 

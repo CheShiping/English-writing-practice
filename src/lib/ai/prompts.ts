@@ -189,29 +189,43 @@ export interface PolishContext {
   genreLabel?: string;
   /** 词数要求 */
   wordLimit?: string;
+  /** 只做这一类改动 */
+  kind?: "expand" | "simplify" | "naturalize";
 }
 
+const POLISH_KIND_RULES: Record<string, string> = {
+  expand:
+    "扩展：把平淡、无信息量的句子换成有内容的好句。用升级过的词（更准确的动词、更具体的名词）、加一个细节或一个从句，但**不新增学生没写过的信息**（时间、地点、人名、承诺都不许自己编）。",
+  simplify:
+    "化简：把绕口的复杂句拆成读得懂的句子。去掉不必要的嵌套和从句，长句拆成短句，语序改成英语习惯的顺序。**意思一个字都不能少。**",
+  naturalize:
+    "地道：把中式英语改成地道说法。例如「请你参加我们的活动」→「We would be greatly honored if you could join us」、「我非常希望」→「I would be very grateful to」。语气要符合书信/演讲的得体程度，不要改成口语。",
+};
+
 export function buildPolishMessages(ctx: PolishContext): { role: "system" | "user"; content: string }[] {
+  const kindRule = ctx.kind ? POLISH_KIND_RULES[ctx.kind] : "三类活都要做：扩展、化简、地道化。";
+
   const user = [
     ctx.genreLabel ? `【文体】${ctx.genreLabel}` : "",
     ctx.wordLimit ? `【字数要求】${ctx.wordLimit}` : "",
+    `【本次任务】`,
+    kindRule,
     `【学生作文】`,
     ctx.text || "（空）",
     "",
     "请严格输出下面这个 JSON：",
     JSON.stringify(
       {
-        polished: "润色后的完整英文（保持段落结构）",
-        changes: [
+        polished: "改好的完整段落（保持原段落结构）",
+        variants: [
           {
-            type: "expand|simplify|naturalize|grammar",
             original: "原句片段（照抄作文里出现的文字）",
             revised: "改后的句子",
             reason: "为什么改（20 字以内）",
+            frame: "可以套用的句型（英文）",
           },
         ],
         upgrades: [{ en: "升级后的好词好句", zh: "中文意思" }],
-        wordCount: 0,
         notes: "整体评语（50 字以内）",
       },
       null,
@@ -219,10 +233,10 @@ export function buildPolishMessages(ctx: PolishContext): { role: "system" | "use
     ),
     "",
     "要求：",
-    "1. type 只能是 expand（扩展成好词好句）/ simplify（复杂句化简）/ naturalize（不地道改地道）/ grammar（语法错误改正）；",
-    "2. changes 最多 12 条，每条 original 必须是作文里真实出现的片段，不要编造；",
-    "3. upgrades 给 3-5 条可以直接套进这篇文章的好词好句；",
-    "4. wordCount 是润色后的词数；",
+    "1. variants 最多 8 条，每条 original 必须是作文里真实出现的片段，不要编造；",
+    "2. 每条只改一个点：扩展就是加信息量，化简就是拆长句，地道就是换说法；",
+    "3. frame 给出这个改动背后的可套用句型，学生要能搬到别的题上；",
+    "4. upgrades 给 3-5 条可以直接套进这篇文章的好词好句；",
     "5. 不要增加作文里没有的信息，也不要删掉要点。",
   ]
     .filter(Boolean)

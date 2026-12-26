@@ -84,17 +84,18 @@ const polished = await polishEssay({
   text: "I am writing to invite you to a wonderful event. It is very good. There will be many fun things. We all very happy. Please come.",
   genreLabel: "邀请信",
   wordLimit: "约 100 词",
+  kind: "expand",
 });
 console.log("润色后:\n" + polished.polished);
 console.log("\n逐句改动:");
-for (const c of polished.changes) {
-  console.log(`  [${c.type}] ${c.original}`);
+for (const c of polished.variants) {
+  console.log(`  ${c.original}`);
   console.log(`      → ${c.revised}`);
-  console.log(`      ${c.reason}`);
+  console.log(`      ${c.reason}${c.frame ? " | 可套用: " + c.frame : ""}`);
 }
 console.log("\n可套用句型:");
 for (const u of polished.upgrades) console.log(`  ${u.en}  // ${u.zh}`);
-console.log("词数:", polished.wordCount, "| 评语:", polished.notes);
+console.log("评语:", polished.notes);
 
 line("5. 拆解 · 套写骨架");
 const structured = await structureEssay({

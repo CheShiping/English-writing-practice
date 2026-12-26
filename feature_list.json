@@ -157,8 +157,32 @@
       "name": "首页接入新入口",
       "description": "首页补 AI 实战与考情入口，四步循环文案与实际功能对齐",
       "dependencies": ["feat-015", "feat-017"],
-      "status": "not-started",
-      "evidence": ""
+      "status": "done",
+      "evidence": "src/app/page.tsx 四步循环 + 考情入口；verify_ui 14/14 PASS"
+    },
+    {
+      "id": "feat-021",
+      "name": "逐段套写（中间内容段也要套）",
+      "description": "按提纲要点把每段绑到对应段落，中段每条要点一个分点句框；修掉 buildDraft 中段 0 覆盖的 6 个文体",
+      "dependencies": ["feat-015"],
+      "status": "done",
+      "evidence": "src/lib/writing/scaffold.ts + src/components/writing/paragraph-scaffold.tsx；draft 页加「逐段套写 / 整篇点选」切换；四川 2023 邀请信：要点1→中段 First of all…、要点2→开头 It will be held on…、要点3→中段 Second…；check_scaffold.mjs 27/27 题能拆要点"
+    },
+    {
+      "id": "feat-022",
+      "name": "AI 批改三类分开做（扩展 / 化简 / 地道）",
+      "description": "polish 接口按 kind 分三类，各自产出 variants + 可套用句型；面板改成三个 tab",
+      "dependencies": ["feat-017"],
+      "status": "done",
+      "evidence": "src/lib/ai/types.ts、polish/route.ts 接 kind；prompts 给三类各自的规则；mock + test_ai_e2e 跑通"
+    },
+    {
+      "id": "feat-023",
+      "name": "GitHub Pages 静态导出与新 API 路由共存",
+      "description": "静态导出不支持 Route Handler，Pages 构建前移除 src/app/api，AI 接口只走 Vercel",
+      "dependencies": ["feat-017"],
+      "status": "done",
+      "evidence": ".github/workflows/deploy.yml 增加 Drop server-only API routes 步骤；本地模拟 GITHUB_PAGES=true 构建退出 0"
     }
   ]
 }

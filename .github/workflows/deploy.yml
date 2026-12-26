@@ -27,6 +27,12 @@ jobs:
 
       - run: npm ci
 
+      # A static export cannot contain Route Handlers — they need a server.
+      # The AI endpoints live on the Vercel deployment; the Pages build drops
+      # them so the rest of the site still exports cleanly.
+      - name: Drop server-only API routes before the static export
+        run: rm -rf src/app/api
+
       - name: Build static site
         env:
           GITHUB_PAGES: "true"

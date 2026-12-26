@@ -26,24 +26,24 @@ const GRADE_PAYLOAD = {
 const POLISH_PAYLOAD = {
   polished:
     "Dear Prof. Smith,\n\nI am writing to invite you to a wonderful event, the World Earth Day mountain climbing. It will be held on April 22nd at 8:00 a.m. at the foot of Green Mountain.\n\nThis event is going to be a great opportunity to raise awareness of environmental protection. We will pick up litter along the way to keep the mountain clean. What is more, we will share small ideas for protecting the environment after reaching the top.\n\nWe would be extremely honored if you could join us. Please let me know if you are able to attend by April 18th.\n\nBest regards,\nLi Xia",
-  changes: [
+  variants: [
     {
-      type: "expand",
       original: "It is very good.",
       revised: "It is a great opportunity to raise awareness of environmental protection.",
       reason: "展开成有内容的句子",
+      frame: "It is a great opportunity to…",
     },
     {
-      type: "simplify",
       original: "We will, in the course of which we intend to, undertake the collection of litter.",
       revised: "We will pick up litter along the way.",
       reason: "长句化简",
+      frame: "We will ______ along the way.",
     },
     {
-      type: "naturalize",
       original: "Please come to our activity.",
       revised: "We would be extremely honored if you could join us.",
       reason: "中式表达改地道",
+      frame: "We would be extremely honored if you could…",
     },
   ],
   upgrades: [
@@ -52,7 +52,6 @@ const POLISH_PAYLOAD = {
     { en: "We would be extremely honored if you could…", zh: "如果您能……我们将不胜荣幸" },
     { en: "Please let me know if you are able to attend by…", zh: "请在……前告知我您是否能参加" },
   ],
-  wordCount: 96,
   notes: "整体通顺，主要问题是第二段展开不足。",
 };
 

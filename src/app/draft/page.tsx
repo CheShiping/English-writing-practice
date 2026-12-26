@@ -5,6 +5,7 @@ import { Check, ChevronRight, Eye, Lightbulb, RotateCcw, X } from "lucide-react"
 import { RoleChip } from "@/components/writing/role-chip";
 import { GenreSwitcher } from "@/components/writing/genre-switcher";
 import { Loading, PageHead } from "@/components/writing/page-head";
+import { ParagraphScaffold } from "@/components/writing/paragraph-scaffold";
 import { fetchMany, GENRE_ORDER } from "@/lib/writing";
 import { buildDraft } from "@/lib/writing/draft";
 import { STORAGE_KEYS, usePersistentState } from "@/lib/storage";
@@ -13,12 +14,14 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
 type Stage = "pick" | "draft" | "compare";
+type Mode = "whole" | "paragraph";
 
 export default function DraftPage() {
   const [genres, setGenres] = useState<GenreData[] | null>(null);
   const [genreId, setGenreId] = useState<GenreId>("invitation");
   const [promptId, setPromptId] = useState<string | null>(null);
   const [stage, setStage] = useState<Stage>("pick");
+  const [mode, setMode] = useState<Mode>("paragraph");
   const [done, setDone] = usePersistentState<Record<string, number>>(STORAGE_KEYS.draftDone, {});
 
   useEffect(() => {
@@ -117,6 +120,8 @@ export default function DraftPage() {
           onFinish={finish}
           stage={stage}
           setStage={setStage}
+          mode={mode}
+          setMode={setMode}
         />
       ) : null}
     </main>
@@ -131,6 +136,8 @@ function DraftSession({
   onFinish,
   stage,
   setStage,
+  mode,
+  setMode,
 }: {
   genre: GenreData;
   allGenres: GenreData[];
@@ -139,11 +146,14 @@ function DraftSession({
   onFinish: () => void;
   stage: Stage;
   setStage: (s: Stage) => void;
+  mode: Mode;
+  setMode: (m: Mode) => void;
 }) {
   const essay = genre.essays.find((e) => e.promptId === prompt.id)!;
   const draftable = useMemo(() => genre.templates.filter((t) => buildDraft(genre, t.id, allGenres)), [genre, allGenres]);
   const [tplId, setTplId] = useState<string>(draftable[0]?.id ?? essay.templateId);
   const draft = useMemo(() => buildDraft(genre, tplId, allGenres), [genre, tplId, allGenres]);
+  const template = genre.templates.find((t) => t.id === tplId) ?? genre.templates[0];
 
   const [choices, setChoices] = useState<Record<string, string>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
@@ -218,10 +228,34 @@ function DraftSession({
             </div>
           </div>
 
-          {!draft ? (
-            <p className="mt-4 rounded-2xl bg-muted px-4 py-6 text-center text-sm text-muted-foreground">
-              这个模板和范文差异较大，暂时不能点选套写。直接看范文对照吧。
-            </p>
+          <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="套写方式">
+            {([
+              { id: "paragraph" as const, label: "逐段套写", hint: "按提纲逐条写中段" },
+              { id: "whole" as const, label: "整篇点选", hint: "对着模板点选填空" },
+            ]).map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                role="tab"
+                aria-selected={mode === m.id}
+                onClick={() => setMode(m.id)}
+                className={cn(
+                  "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-bold transition-colors duration-150",
+                  mode === m.id ? "bg-primary text-white" : "bg-muted text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {m.label}
+                <span className="text-[10px] font-semibold opacity-80">{m.hint}</span>
+              </button>
+            ))}
+          </div>
+
+          {mode === "whole" ? (
+            <>
+              {!draft ? (
+                <p className="mt-4 rounded-2xl bg-muted px-4 py-6 text-center text-sm text-muted-foreground">
+                  这个模板和范文差异较大，暂时不能点选套写。直接看范文对照吧。
+                </p>
           ) : (
             <div className="mt-4 space-y-3">
               {draft.lines.map((l, li) => (
@@ -302,7 +336,15 @@ function DraftSession({
               拼好了，对照范文 <ChevronRight className="size-4" />
             </button>
           </div>
+            </>
+          ) : null}
         </div>
+
+        {mode === "paragraph" ? (
+          <div className="mt-4">
+            <ParagraphScaffold prompt={prompt} essay={essay} template={template} />
+          </div>
+        ) : null}
       </div>
     </div>
   );
