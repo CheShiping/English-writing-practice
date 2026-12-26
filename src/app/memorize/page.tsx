@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { BookOpen, Languages, PencilLine } from "lucide-react";
 import { RoleChip } from "@/components/writing/role-chip";
 import { GenreSwitcher } from "@/components/writing/genre-switcher";
+import { GenreIconBadge } from "@/components/writing/genre-icon";
 import { Loading, PageHead } from "@/components/writing/page-head";
 import { StructureView } from "@/components/writing/structure-view";
 import { FillView } from "@/components/writing/fill-view";
@@ -67,7 +68,7 @@ function MemorizeInner() {
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="min-w-0">
                 <h2 className="flex flex-wrap items-center gap-2 text-2xl font-black">
-                  <span>{genre.meta.emoji}</span>
+                  <GenreIconBadge id={genre.meta.id} />
                   {genre.meta.name}
                   <span className="text-sm font-bold text-muted-foreground">{genre.meta.englishName}</span>
                 </h2>

@@ -2,11 +2,35 @@
 
 ## 当前状态
 
-**最后更新：** 2026-12-26 18:40
-**会话 ID：** 2026-12-26-exam-genre-evidence
-**当前功能：** feat-025 真题考情按题意归类 11 类 + 条形图带题目证据 + 真题进模拟实战，已交付
+**最后更新：** 2026-12-26 19:10
+**会话 ID：** 2026-12-26-dawn-hero-candy-icons
+**当前功能：** feat-026 方向 A「柔光纸品乐园」晨光渐层主视觉 + 糖果色文体图标，已交付
 
-## 本轮（18:12–18:40）真题考情重做
+## 本轮（18:27–19:10）视觉方向 A
+
+- [x] 方向调研：designeer.org（灵感画廊 / 图标库 / 3D 工具）→ designeer 无现成插画包；
+      3dicons 默认暗红、gradient 深紫蓝、clay 灰白、premium 金色付费，均不合可爱风（用户反馈暗红压抑）；
+      改出 Fluent Emoji 3D vs Phosphor Duotone 糖果色两案（`.shots/icon-options.html`），
+      用户定：UI 小图标继续 Lucide + 文体用糖果色，继续实现 A
+- [x] 糖果色文体图标：17 个 Phosphor Duotone（MIT）按文体染色，自托管 `public/genres/<id>.svg`；
+      `genre-icon.tsx` 改为 `<img data-genre-icon>` + 柔和色块贴片（sm 24px / md 40px，深浅色都可用的贴纸）
+- [x] 首页 hero 重做：`.dawn-hero` 晨光渐层 + `DawnArt` 玻璃板（CSS 变量随深色变暮色）+
+      4 个白色浮动图标贴片（缓浮，reduced-motion 关闭）+ 磨砂统计卡；移动端贴片行 + 统计卡在流内
+- [x] 全局：`.bg-blobs` 换晨光配色；顶栏品牌 ✍️ → Lucide PenLine；GenreSwitcher 药丸换糖果图标贴片；
+      verify_ui 探针改为统计 `button [data-genre-icon]`
+- [x] 验证：`./init.sh` 全绿（内容门禁 OK / tsc 0 / build 18/18 / verify_ui 全项 PASS）；
+      `verify_visual_pass.mjs` 12/12 PASS；截图 home / memorize / draft / mock / cycle / ai × 1280/390 × 亮/暗，
+      修掉深色 hero chip 对比度（白底粉字 → 深色半透明底）
+- [x] 顺带提交：并行会话已完成的 feat-025（暂存区里的真题考情重做）作为独立 commit `20400d3`，
+      避免两轮改动在暂存区里互相覆盖
+
+### 未验证 / 风险
+
+- 仅无头 Chromium 验证；Safari / iOS 实机未测
+- 主视觉目前全是 CSS/SVG（玻璃板 + 糖果图标贴片），没有生成模型的大图；想升级可再加
+- `design.md` 仍是旧「蓝晒图鉴」风格参考，未同步成本轮方向 A 的规范
+
+## 上一轮（18:12–18:40）真题考情重做
 
 用户指出三处问题：统计写「10 类」但条形图类别对不上；出现「书信（通用）」这种没读懂题的兜底分类；
 条形图只有数字没有支撑它的真题，而且真题没有放进模拟考试练习。

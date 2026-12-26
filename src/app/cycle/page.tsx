@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, BookOpenCheck, ClipboardList, PenLine, Repeat } from "lucide-react";
 import { Loading, PageHead } from "@/components/writing/page-head";
+import { GenreIconBadge } from "@/components/writing/genre-icon";
 import { fetchMany, GENRE_ORDER } from "@/lib/writing";
 import { readStorage, STORAGE_KEYS, usePersistentState } from "@/lib/storage";
 import type { GenreData } from "@/lib/writing";
@@ -110,7 +111,7 @@ export default function CyclePage() {
                                     {/* desktop row */}
                                     <div className="hidden grid-cols-[1.4fr_repeat(3,1fr)_0.6fr] items-center gap-2 border-b border-border px-4 py-3 last:border-b-0 md:grid">
                                     <div className="min-w-0">
-                                        <div className="flex items-center gap-2 text-sm font-bold"><span>{g.meta.emoji}</span><span className="truncate">{g.meta.name}</span>{g.meta.priority >= 9 ? <span className="chip bg-primary/15 text-primary">高频</span> : null}</div>
+                                        <div className="flex items-center gap-2 text-sm font-bold"><GenreIconBadge id={g.meta.id} size="sm" /><span className="truncate">{g.meta.name}</span>{g.meta.priority >= 9 ? <span className="chip bg-primary/15 text-primary">高频</span> : null}</div>
                                         <div className="text-xs text-muted-foreground">闪卡 {s.known}/{s.vocab || "—"} · 套写 {s.drafted} 次 · 实战 {s.mocked} 次</div>
                                     </div>
                                     {STAGES.map((st) => {
@@ -140,7 +141,7 @@ export default function CyclePage() {
                                     <div className="border-b border-border px-4 py-3 last:border-b-0 md:hidden">
                                         <div className="flex items-center justify-between gap-2">
                                             <div className="flex min-w-0 items-center gap-2 text-sm font-bold">
-                                                <span>{g.meta.emoji}</span>
+                                                <GenreIconBadge id={g.meta.id} size="sm" />
                                                 <span className="truncate">{g.meta.name}</span>
                                                 {g.meta.priority >= 9 ? <span className="chip bg-primary/15 text-primary">高频</span> : null}
                                             </div>

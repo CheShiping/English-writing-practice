@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangle, Check, Clock, FilePen, History, Library, RotateCcw, Send, X } from "lucide-react";
 import { GenreSwitcher } from "@/components/writing/genre-switcher";
+import { GenreIconBadge } from "@/components/writing/genre-icon";
 import { Loading, PageHead } from "@/components/writing/page-head";
 import { AiPolishPanel } from "@/components/writing/ai-polish-panel";
 import { Button } from "@/components/ui/button";
@@ -315,7 +316,7 @@ function MockPageBody() {
                         </>
                     ) : !genre ? null : (
                         <section className="surface mt-4 p-5">
-                            <h2 className="text-base font-black">{genre.meta.emoji} {genre.meta.name} · 可选题目</h2>
+                            <h2 className="flex items-center gap-1.5 text-base font-black"><GenreIconBadge id={genre.meta.id} size="sm" /> <span>{genre.meta.name} · 可选题目</span></h2>
                             <div className="mt-3 grid gap-3 md:grid-cols-2">
                                 {genre.prompts.map((p) => (
                                     <button key={p.id} type="button" onClick={() => start(p)} className="rounded-2xl border border-border bg-background p-4 text-left transition-colors hover:border-primary/50 hover:bg-secondary/30">

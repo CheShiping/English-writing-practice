@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { GenreIconBadge } from "@/components/writing/genre-icon";
 import type { GenreData } from "@/lib/writing";
 
 /** Continuous scroll speed in CSS px per 16.67ms frame (~54 px/s). */
@@ -122,7 +123,7 @@ function GlideRow({
             className="rail-card surface-flat w-[240px] shrink-0 p-4 text-left"
           >
             <div className="flex items-center justify-between">
-              <span className="text-2xl">{g.meta.emoji}</span>
+              <GenreIconBadge id={g.meta.id} />
               {g.meta.priority >= 9 ? (
                 <span className="chip bg-primary/15 text-primary">高频</span>
               ) : null}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { GenreIconBadge } from "@/components/writing/genre-icon";
 import { fetchMany, GENRE_ORDER } from "@/lib/writing";
 import type { GenreData, GenreId } from "@/lib/writing";
 import { cn } from "@/lib/utils";
@@ -61,7 +62,7 @@ export function GenreSwitcher({ value, onChange }: GenreSwitcherProps) {
                 : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
             )}
           >
-            <span>{m.emoji}</span>
+            <GenreIconBadge id={m.id} size="sm" className="-ml-1" />
             {m.name}
             {m.priority >= 9 ? (
               <span className={cn("rounded-[var(--radius-md)] px-1.5 text-[10px]", value === m.id ? "bg-white/25" : "bg-primary/15 text-primary")}>

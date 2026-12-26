@@ -249,6 +249,17 @@
       ],
       "status": "done",
       "evidence": "scripts/exam_reviewed.json 80 条人工判定（含理由）；python scripts/audit_exam_genre.py → OK（reviewed=80 practical=77，stats/prompts/review 三方一致）；./init.sh 全绿：tsc 退出 0、next build 18/18 静态页、verify_ui 14/14 PASS + 考情条形图（18 根柱子、邀请信展开 15 题、15 题均有归类依据与练习链接）+ 真题练习入口（介绍信 15 道、深链打开写作）PASS；截图 build/shots/patterns-viewport.png、mock-viewport.png、mock-exam-deeplink-writer.png（2026-12-26）"
+    },
+    {
+      "id": "feat-026",
+      "name": "方向 A「柔光纸品乐园」：晨光渐层主视觉 + 糖果色文体图标",
+      "description": "首页 hero 改为晨光渐层色场（奶油白→蜜桃粉→藕紫→雾蓝）+ SVG 半透明玻璃板 + 白色浮动图标贴片 + 磨砂统计卡；全站环境光晕换晨光配色；10 大应用文 + 6 种议论文 + 介绍信图标换成糖果色 Phosphor Duotone SVG（MIT，自托管 public/genres/*.svg 共 17 个，单张 0.3–1.2KB），UI 小图标继续用 Lucide；顶栏品牌 emoji 换 Lucide PenLine；深色模式配暮色渐层。",
+      "dependencies": [
+        "feat-024",
+        "feat-025"
+      ],
+      "status": "done",
+      "evidence": "npx tsc --noEmit 退出 0；npm run build 18/18 静态页；./init.sh 全绿（audit_data OK / audit_exam_genre OK / verify_ui 全项 PASS：7 路由 × desktop+phone 共 14 项 + 考情条形图 + 真题练习入口；首页两排 rail 40 张卡片 icons=20,20 全部带 data-genre-icon 图标且 0 个 emoji，手机 390 无溢出）；verify_visual_pass 12/12 PASS；人工截图复核 home / memorize / draft / mock / cycle / ai 在 1280 与 390、亮色与深色下正常，深色 hero chip 对比度已修（.shots/home-1280.png、home-390.png、home-dark-1280.png、memorize-1280.png 等，2026-12-26）"
     }
   ]
 }

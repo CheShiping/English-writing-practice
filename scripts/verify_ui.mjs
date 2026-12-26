@@ -148,7 +148,7 @@ const probe = () =>
         sw: document.documentElement.scrollWidth,
         rows: rows.length,
         railCards: rows.map((r) => r.querySelectorAll("button").length),
-        railIcons: rows.map((r) => r.querySelectorAll("button svg").length),
+        railIcons: rows.map((r) => r.querySelectorAll("button [data-genre-icon]").length),
         cardEmoji: [...document.querySelectorAll(".rail-card")].filter((c) => /\\p{Extended_Pictographic}/u.test(c.textContent || "")).length,
         github: !!document.querySelector('a[aria-label="在 GitHub 上查看项目"]'),
         text: (document.body.innerText || "").length,

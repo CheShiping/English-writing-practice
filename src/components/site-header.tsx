@@ -45,7 +45,7 @@ export function SiteHeader() {
           className="flex shrink-0 items-center gap-2.5 rounded-[var(--radius-md)] text-left transition-opacity hover:opacity-80"
         >
           <span className="flex size-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-primary text-white shadow-soft">
-            <span className="text-base leading-none">✍️</span>
+            <PenLine className="size-[18px]" />
           </span>
           <span className="hidden min-w-0 sm:block">
             <span className="block truncate text-[15px] font-extrabold leading-tight text-foreground">

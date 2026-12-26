@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GenreRail } from "@/components/writing/genre-rail";
+import { GenreIcon } from "@/components/writing/genre-icon";
+import { DawnArt } from "@/components/writing/dawn-art";
 import { Reveal } from "@/components/writing/reveal";
 import { fetchMany, PRACTICAL_IDS } from "@/lib/writing";
 import { readStorage, STORAGE_KEYS } from "@/lib/storage";
@@ -66,6 +68,38 @@ const STEPS = [
   },
 ];
 
+/** White sticker tiles floating over the dawn field (decorative — the same genres appear in the rail). */
+const HERO_TILES = [
+  {
+    id: "invitation",
+    pos: "left-[2%] top-[8%] w-[82px] sm:w-[96px] lg:top-[9%] lg:w-[120px]",
+    icon: "size-[60%]",
+    rotate: -8,
+    delay: "-0.6s",
+  },
+  {
+    id: "complaint",
+    pos: "right-[4%] top-0 w-[62px] sm:w-[74px] lg:right-[2%] lg:top-[2%] lg:w-[86px]",
+    icon: "size-[58%]",
+    rotate: 8,
+    delay: "-3.2s",
+  },
+  {
+    id: "suggestion",
+    pos: "right-[22%] bottom-[4%] w-[50px] sm:w-[58px] lg:bottom-auto lg:left-[36%] lg:right-auto lg:top-[18%] lg:w-[68px]",
+    icon: "size-[56%]",
+    rotate: -6,
+    delay: "-1.8s",
+  },
+  {
+    id: "thanks",
+    pos: "left-[36%] top-[46%] w-[56px] sm:w-[64px] lg:left-[24%] lg:top-[52%] lg:w-[70px]",
+    icon: "size-[56%]",
+    rotate: 7,
+    delay: "-4.4s",
+  },
+];
+
 export default function HomePage() {
   const router = useRouter();
   const [genres, setGenres] = useState<GenreData[]>([]);
@@ -96,64 +130,83 @@ export default function HomePage() {
   const totalTemplates = genres.reduce((n, g) => n + g.templates.length, 0);
 
   return (
-    <main className="relative z-10 mx-auto w-full max-w-[1180px] px-3 pb-24 pt-8 sm:px-6 sm:pt-14">
-      {/* hero */}
+    <main className="relative z-10 mx-auto w-full max-w-[1180px] px-3 pb-24 pt-6 sm:px-6 sm:pt-10">
+      {/* hero: dawn-light field + floating candy icons + exam facts card */}
       <Reveal>
-      <section className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
-        <div>
-          <span className="chip bg-secondary text-secondary-foreground">
-            <Sparkles className="size-3.5" /> 四川专升本 · 大学英语
-          </span>
-          <h1 className="mt-4 text-[30px] font-black leading-[1.25] text-foreground sm:text-[44px] sm:leading-[1.2]">
-            作文不知道怎么准备？
-            <br />
-            <span className="text-primary">背 → 套 → 考</span>，循环练。
-          </h1>
-          <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-muted-foreground">
-            四川近 5 年作文全考应用文。按老师的方法：先记模板和好词好句，再对着真题套写套逻辑，每周 1–2
-            次限时模拟。这个站把每一步都做成了可以动手的练习，还接了 23 省 191 道真题和 AI 出题评分。
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button size="lg" className="rounded-[var(--radius-md)] px-6" onClick={() => router.push("/memorize")}>
-              从背模板开始 <ArrowRight className="size-4" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="rounded-[var(--radius-md)] bg-card px-6"
-              onClick={() => router.push("/mock")}
-            >
-              直接去实战
-            </Button>
-          </div>
-        </div>
+        <section className="dawn-hero px-5 pb-6 pt-6 sm:px-8 sm:pb-8 sm:pt-9 lg:px-10">
+          <DawnArt />
+          <div className="relative z-10 grid gap-6 lg:grid-cols-[1.04fr_0.96fr] lg:gap-4">
+            <div className="flex flex-col justify-center">
+              <span className="chip w-fit bg-white/75 text-[#b3414f] backdrop-blur-sm dark:bg-white/10 dark:text-[#ffb3ba]">
+                <Sparkles className="size-3.5" /> 四川专升本 · 大学英语
+              </span>
+              <h1 className="mt-4 text-[30px] font-black leading-[1.22] text-foreground sm:text-[40px] lg:text-[44px] lg:leading-[1.16]">
+                作文不知道怎么准备？
+                <br />
+                <span className="dawn-gradient-text">背 → 套 → 考</span>，循环练。
+              </h1>
+              <p className="mt-4 max-w-[500px] text-[15px] leading-relaxed text-foreground/75">
+                四川近 5 年作文全考应用文。按老师的方法：先记模板和好词好句，再对着真题套写套逻辑，每周 1–2
+                次限时模拟。这个站把每一步都做成了可以动手的练习，还接了 23 省 191 道真题和 AI 出题评分。
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button size="lg" className="rounded-[var(--radius-md)] px-6" onClick={() => router.push("/memorize")}>
+                  从背模板开始 <ArrowRight className="size-4" />
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="rounded-[var(--radius-md)] bg-card px-6"
+                  onClick={() => router.push("/mock")}
+                >
+                  直接去实战
+                </Button>
+              </div>
+            </div>
 
-        {/* exam facts card */}
-        <div className="surface p-5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-extrabold text-muted-foreground">试卷里作文长什么样</h2>
-            <Target className="size-4 text-primary" />
-          </div>
-          <div className="mt-4 grid grid-cols-3 gap-1.5 text-center sm:gap-2">
-            <div className="rounded-2xl bg-secondary px-2 py-3">
-              <div className="text-2xl font-black text-secondary-foreground">25</div>
-              <div className="text-xs font-semibold text-secondary-foreground/80">分值 / 150</div>
+            <div className="relative flex flex-col gap-4 lg:min-h-[404px]">
+              <div className="relative h-[186px] sm:h-[220px] lg:h-auto lg:flex-1" aria-hidden="true">
+                {HERO_TILES.map((t) => (
+                  <span
+                    key={t.id}
+                    className={`dawn-tile ${t.pos}`}
+                    style={{ transform: `rotate(${t.rotate}deg)`, animationDelay: t.delay }}
+                  >
+                    <GenreIcon id={t.id} className={t.icon} />
+                  </span>
+                ))}
+              </div>
+
+              {/* exam facts card */}
+              <div className="dawn-stat p-4 sm:p-5 lg:absolute lg:bottom-0 lg:right-0 lg:w-[272px]">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-[13px] font-extrabold text-muted-foreground">试卷里作文长什么样</h2>
+                  <Target className="size-4 text-primary" />
+                </div>
+                <div className="mt-3 grid grid-cols-3 gap-1.5 text-center">
+                  <div className="rounded-2xl bg-secondary px-2 py-2.5">
+                    <div className="text-xl font-black text-secondary-foreground">25</div>
+                    <div className="text-[10px] font-semibold text-secondary-foreground/80">分值 / 150</div>
+                  </div>
+                  <div className="rounded-2xl bg-[#fff1d6] px-2 py-2.5 dark:bg-[#3b3220]">
+                    <div className="text-xl font-black text-[#7a5a12] dark:text-[#ffd67a]">30</div>
+                    <div className="text-[10px] font-semibold text-[#7a5a12]/80 dark:text-[#ffd67a]/80">建议分钟</div>
+                  </div>
+                  <div className="rounded-2xl bg-[#e0f5ec] px-2 py-2.5 dark:bg-[#1f3d33]">
+                    <div className="text-xl font-black text-[#15755a] dark:text-[#8fe0c2]">100+</div>
+                    <div className="text-[10px] font-semibold text-[#15755a]/80 dark:text-[#8fe0c2]/80">词（不少于）</div>
+                  </div>
+                </div>
+                <div className="mt-3 flex items-start gap-2 rounded-2xl bg-muted/80 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
+                  <Timer className="mt-0.5 size-3.5 shrink-0 text-primary" />
+                  <span>
+                    考纲要求：用英语写出常见体裁的应用文，语句通顺、<b className="text-foreground">文体规范</b>。
+                  </span>
+                </div>
+              </div>
             </div>
-            <div className="rounded-2xl bg-[#fff1d6] px-2 py-3 dark:bg-[#3b3220]">
-              <div className="text-2xl font-black text-[#7a5a12] dark:text-[#ffd67a]">30</div>
-              <div className="text-xs font-semibold text-[#7a5a12]/80 dark:text-[#ffd67a]/80">建议分钟</div>
-            </div>
-            <div className="rounded-2xl bg-[#e0f5ec] px-2 py-3 dark:bg-[#1f3d33]">
-              <div className="text-2xl font-black text-[#15755a] dark:text-[#8fe0c2]">100+</div>
-              <div className="text-xs font-semibold text-[#15755a]/80 dark:text-[#8fe0c2]/80">词（不少于）</div>
-            </div>
           </div>
-          <div className="mt-4 flex items-start gap-2 rounded-2xl bg-muted px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
-            <Timer className="mt-0.5 size-4 shrink-0 text-primary" />
-            <span>考纲要求：用英语写出常见体裁的应用文，做到语句通顺、<b className="text-foreground">文体规范</b>。</span>
-          </div>
-        </div>
-      </section>
+        </section>
       </Reveal>
 
       {error ? (

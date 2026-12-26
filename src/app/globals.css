@@ -182,6 +182,11 @@
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  background: radial-gradient(34% 30% at 16% 6%, rgba(255, 222, 228, 0.5) 0%, transparent 72%);
+}
+
+.dark .bg-blobs {
+  background: radial-gradient(34% 30% at 16% 6%, rgba(120, 80, 110, 0.2) 0%, transparent 72%);
 }
 
 .bg-blobs::before,
@@ -190,31 +195,31 @@
   position: absolute;
   border-radius: 9999px;
   filter: blur(72px);
-  opacity: 0.55;
+  opacity: 0.6;
 }
 
 .bg-blobs::before {
-  width: 520px;
-  height: 520px;
-  top: -200px;
-  right: -120px;
-  background: radial-gradient(circle, #ffd3c2 0%, transparent 70%);
+  width: 540px;
+  height: 540px;
+  top: -190px;
+  right: -100px;
+  background: radial-gradient(circle, #ffd9cc 0%, #ffe4f0 45%, transparent 70%);
 }
 
 .bg-blobs::after {
-  width: 460px;
-  height: 460px;
-  bottom: -200px;
-  left: -140px;
-  background: radial-gradient(circle, #d2ecff 0%, transparent 70%);
+  width: 500px;
+  height: 500px;
+  bottom: -190px;
+  left: -120px;
+  background: radial-gradient(circle, #d9ccff 0%, #cfe6ff 52%, transparent 72%);
 }
 
 .dark .bg-blobs::before {
-  opacity: 0.18;
+  opacity: 0.3;
 }
 
 .dark .bg-blobs::after {
-  opacity: 0.14;
+  opacity: 0.26;
 }
 
 /* ---------- floating site header (2026-12) ---------- */
@@ -326,6 +331,136 @@
 .rail-card:focus-visible {
   outline: 2px solid color-mix(in srgb, var(--primary) 55%, transparent);
   outline-offset: 2px;
+}
+
+/* ---------- direction A: dawn light (2026-12) ---------- */
+
+/*
+ * "Soft-paper world": a dawn-light colour field (cream → peach → lilac → mist blue) carries the
+ * home hero, with translucent glass blades drifting behind the content. Everything is CSS/SVG;
+ * the candy genre icons are the only image assets. Dark mode swaps to a dusk palette.
+ */
+.dawn-hero {
+  --dawn-blade-1a: #f2f8ff;
+  --dawn-blade-1b: #b7d0f4;
+  --dawn-blade-2a: #cfe0ff;
+  --dawn-blade-2b: #9bb9ef;
+  --dawn-blade-3a: #8ea9f2;
+  --dawn-blade-3b: #6f8be6;
+  --dawn-blade-4a: #d7c4ff;
+  --dawn-blade-4b: #a98af0;
+  --dawn-glow: #ffffff;
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background:
+    radial-gradient(52% 92% at 8% 0%, #fffaf3 0%, rgba(255, 250, 243, 0) 62%),
+    radial-gradient(42% 78% at 92% 4%, #ece5ff 0%, rgba(236, 229, 255, 0) 70%),
+    linear-gradient(112deg, #fff8f1 0%, #ffe9e5 26%, #f7e6ff 55%, #e7f0fe 77%, #d9e7ff 100%);
+  box-shadow:
+    0 34px 70px -42px rgba(255, 122, 133, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.dark .dawn-hero {
+  --dawn-blade-1a: #7a6ba3;
+  --dawn-blade-1b: #4a4478;
+  --dawn-blade-2a: #6c63b0;
+  --dawn-blade-2b: #48458a;
+  --dawn-blade-3a: #5f6cc4;
+  --dawn-blade-3b: #3d4a9e;
+  --dawn-blade-4a: #7d5fc0;
+  --dawn-blade-4b: #55399a;
+  --dawn-glow: #b9c8ff;
+  border-color: rgba(255, 255, 255, 0.07);
+  background:
+    radial-gradient(52% 92% at 8% 0%, rgba(96, 58, 74, 0.92) 0%, rgba(96, 58, 74, 0) 62%),
+    radial-gradient(42% 78% at 92% 4%, rgba(70, 54, 116, 0.92) 0%, rgba(70, 54, 116, 0) 70%),
+    linear-gradient(112deg, #2c2126 0%, #3b2631 26%, #32294b 55%, #212e4a 78%, #1b2841 100%);
+  box-shadow:
+    0 34px 70px -42px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.dawn-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+@media (min-width: 1024px) {
+  .dawn-art {
+    opacity: 1;
+  }
+}
+
+.dawn-blade {
+  animation: dawn-drift 12s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@keyframes dawn-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-9px); }
+}
+
+/* White "sticker" tiles that hold a candy genre icon and float over the dawn field. */
+.dawn-tile {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow:
+    0 26px 36px -22px rgba(94, 60, 96, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.8);
+  animation: dawn-float 7s ease-in-out infinite alternate;
+}
+
+.dark .dawn-tile {
+  background: #fffdfb;
+  box-shadow:
+    0 26px 36px -22px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+@keyframes dawn-float {
+  from { translate: 0 -5px; }
+  to { translate: 0 6px; }
+}
+
+.dawn-stat {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 26px 46px -28px rgba(70, 48, 84, 0.55);
+}
+
+.dark .dawn-stat {
+  background: rgba(39, 32, 36, 0.88);
+  border-color: var(--border);
+  box-shadow: 0 26px 46px -28px rgba(0, 0, 0, 0.65);
+}
+
+.dawn-gradient-text {
+  background: linear-gradient(92deg, #ff6f7d 0%, #e0659c 52%, #8b73ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .dawn-gradient-text {
+  background: linear-gradient(92deg, #ff9aa4 0%, #f18dbb 52%, #b9a4ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* ---------- reusable surfaces ---------- */
@@ -529,5 +664,9 @@
   .reveal-pending {
     opacity: 1;
     transform: none;
+  }
+  .dawn-tile,
+  .dawn-blade {
+    animation: none;
   }
 }
