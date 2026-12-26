@@ -11,7 +11,7 @@
 - [x] `/ai` 体裁按钮去掉按题数降序，改为 `PRACTICAL_GENRES` 统一顺序（邀请信 → 推荐信（介绍信）→ 通知 → … → 道歉信），并加 `data-genre` 便于断言
 - [x] `/patterns` 应用文条形图改为显式按 `PRACTICAL_GENRES` 排序，不再依赖 `exam-stats.json` 键序
 - [x] `verify_ui.mjs` 新增「AI 体裁顺序」断言；`./init.sh` 全绿，截图 `.shots/ai-1280.png` 复核
-- [ ] **尚未推送**：commit `a24218e` 在本地，20:53 前后代理 `51512` 持续返回 502（连续 11 次失败）；网络恢复后执行 `git -c http.proxy="$HTTPS_PROXY" -c https.proxy="$HTTPS_PROXY" push origin main`
+- [x] **已推送**：20:55 显式代理仍 502，改用直连 `git push origin main` 成功，`origin/main = 7a01991`（含 `a24218e` feat-030）
 
 ## 追加（20:26–20:36）边缘光晕改纯蓝
 
