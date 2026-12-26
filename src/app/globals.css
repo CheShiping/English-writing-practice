@@ -337,18 +337,24 @@
 
 /*
  * "Soft-paper world": a dawn-light colour field (cream → peach → lilac → mist blue) carries the
- * home hero, with translucent glass blades drifting behind the content. Everything is CSS/SVG;
- * the candy genre icons are the only image assets. Dark mode swaps to a dusk palette.
+ * home hero, with an open notebook and light bands drifting behind the content. Everything is
+ * CSS/SVG; the candy genre icons are the only image assets. Dark mode swaps to a dusk palette.
  */
 .dawn-hero {
-  --dawn-blade-1a: #f2f8ff;
-  --dawn-blade-1b: #b7d0f4;
-  --dawn-blade-2a: #cfe0ff;
-  --dawn-blade-2b: #9bb9ef;
-  --dawn-blade-3a: #8ea9f2;
-  --dawn-blade-3b: #6f8be6;
-  --dawn-blade-4a: #d7c4ff;
-  --dawn-blade-4b: #a98af0;
+  --dawn-beam-1a: #fff2c6;
+  --dawn-beam-1b: #ffd8cc;
+  --dawn-beam-1c: #dfd3ff;
+  --dawn-beam-2a: #d3e6ff;
+  --dawn-beam-2b: #e8d7ff;
+  --dawn-cover: #a9b8ea;
+  --dawn-page-l: #fffdf9;
+  --dawn-page-r: #f7f3ff;
+  --dawn-rule: #cbbcd6;
+  --dawn-spine: #a595c8;
+  --dawn-ink-1: #ff8a95;
+  --dawn-ink-2: #a48ced;
+  --dawn-ink-3: #5fc4a4;
+  --dawn-shadow: #6f629e;
   --dawn-glow: #ffffff;
   position: relative;
   overflow: hidden;
@@ -364,14 +370,20 @@
 }
 
 .dark .dawn-hero {
-  --dawn-blade-1a: #7a6ba3;
-  --dawn-blade-1b: #4a4478;
-  --dawn-blade-2a: #6c63b0;
-  --dawn-blade-2b: #48458a;
-  --dawn-blade-3a: #5f6cc4;
-  --dawn-blade-3b: #3d4a9e;
-  --dawn-blade-4a: #7d5fc0;
-  --dawn-blade-4b: #55399a;
+  --dawn-beam-1a: #8b6ea8;
+  --dawn-beam-1b: #6b58a2;
+  --dawn-beam-1c: #4e5ba8;
+  --dawn-beam-2a: #5b62b8;
+  --dawn-beam-2b: #7452a8;
+  --dawn-cover: #59507e;
+  --dawn-page-l: #cec4dc;
+  --dawn-page-r: #beb3d1;
+  --dawn-rule: #ab9bbd;
+  --dawn-spine: #8b7aa8;
+  --dawn-ink-1: #ff8a95;
+  --dawn-ink-2: #b29bf5;
+  --dawn-ink-3: #6ed3b3;
+  --dawn-shadow: #0c0918;
   --dawn-glow: #b9c8ff;
   border-color: rgba(255, 255, 255, 0.07);
   background:
@@ -396,17 +408,20 @@
   .dawn-art {
     opacity: 1;
   }
+  .dark .dawn-art {
+    opacity: 0.6;
+  }
 }
 
-.dawn-blade {
-  animation: dawn-drift 12s ease-in-out infinite alternate;
+.dawn-beam {
+  animation: dawn-drift 14s ease-in-out infinite alternate;
   transform-box: fill-box;
   transform-origin: 50% 100%;
 }
 
 @keyframes dawn-drift {
-  from { transform: translateY(0); }
-  to { transform: translateY(-9px); }
+  from { transform: translate(0, 0); }
+  to { transform: translate(10px, -8px); }
 }
 
 /* White "sticker" tiles that hold a candy genre icon and float over the dawn field. */
@@ -666,7 +681,7 @@
     transform: none;
   }
   .dawn-tile,
-  .dawn-blade {
+  .dawn-beam {
     animation: none;
   }
 }

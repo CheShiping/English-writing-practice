@@ -145,7 +145,7 @@ export default function HomePage() {
                 <br />
                 <span className="dawn-gradient-text">背 → 套 → 考</span>，循环练。
               </h1>
-              <p className="mt-4 max-w-[500px] text-[15px] leading-relaxed text-foreground/75">
+              <p className="mt-4 max-w-[440px] text-[15px] leading-relaxed text-foreground/75">
                 四川近 5 年作文全考应用文。按老师的方法：先记模板和好词好句，再对着真题套写套逻辑，每周 1–2
                 次限时模拟。这个站把每一步都做成了可以动手的练习，还接了 23 省 191 道真题和 AI 出题评分。
               </p>
