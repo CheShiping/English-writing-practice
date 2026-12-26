@@ -14,7 +14,7 @@ import { PageHead } from "@/components/writing/page-head";
 import { AiSettings } from "@/components/writing/ai-settings";
 import { AiPolishPanel } from "@/components/writing/ai-polish-panel";
 import { Button } from "@/components/ui/button";
-import { fetchExamBank, fetchExamStats, type ExamBank, type ExamStats } from "@/lib/writing/exam-bank";
+import { EXAM_GENRE_LABEL, fetchExamBank, fetchExamStats, type ExamBank, type ExamStats } from "@/lib/writing/exam-bank";
 import { getJson, postJson } from "@/lib/ai/api";
 import { STORAGE_KEYS, readStorage, writeStorage } from "@/lib/storage";
 import { countWords } from "@/lib/writing";
@@ -77,39 +77,13 @@ export default function AiPage() {
   const genres = useMemo(() => {
     if (!stats) return [];
     return Object.entries(stats.byGenre)
-      .filter(([, s]) => s.kind === "practical" || s.count >= 4)
-      .map(([id, s]) => ({ id, label: id, ...s }))
+      // Essay genres only: a résumé form ("other") is not something to generate.
+      .filter(([, s]) => s.kind !== "other" && (s.kind === "practical" || s.count >= 4))
+      .map(([id, s]) => ({ id, ...s }))
       .sort((a, b) => b.count - a.count);
   }, [stats]);
 
-  const labelOf = useCallback(
-    (id: string) => {
-      const map: Record<string, string> = {
-        invitation: "邀请信",
-        letter: "书信",
-        notice: "通知",
-        speech: "演讲稿",
-        application: "申请信",
-        suggestion: "建议信",
-        recommendation: "推荐信",
-        thanks: "感谢信",
-        apology: "道歉信",
-        complaint: "投诉信",
-        help: "求助信",
-        introduction: "介绍信",
-        argument: "议论文",
-        opinion: "观点选择",
-        cause: "原因分析",
-        "pros-cons": "利弊型",
-        "problem-solution": "问题解决",
-        proverb: "谚语类",
-        "picture-chart": "图表类",
-        narrative: "记叙类",
-      };
-      return map[id] ?? id;
-    },
-    [],
-  );
+  const labelOf = useCallback((id: string) => EXAM_GENRE_LABEL[id] ?? id, []);
 
   const generate = async () => {
     setBusy("gen");

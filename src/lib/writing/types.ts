@@ -49,6 +49,13 @@ export interface PracticePrompt {
   hints?: string[];
   wordLimit: string;
   givenOpening?: string;
+  /**
+   * Genre id when the prompt's genre is not the handout chapter it is listed
+   * under — a real-exam paper (e.g. 介绍信, which has no handout chapter).
+   */
+  genreId?: string;
+  /** The paper's own model answer, for real-exam prompts that carry one */
+  essayParagraphs?: string[];
 }
 
 export type GenreGroup = "letter" | "speech" | "notice" | "argument";

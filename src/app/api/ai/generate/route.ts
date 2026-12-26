@@ -32,7 +32,11 @@ export async function POST(req: Request) {
       .filter((p) => p.genre === genre)
       .sort((a, b) => Number(b.year) - Number(a.year));
 
-    const kind = body.kind ?? (stat?.kind ?? "practical");
+    // "other" (résumé / form) is not an essay genre and has no template to
+    // generate from; treat a request for it as practical writing.
+    const fallbackKind: "practical" | "argument" =
+      stat?.kind === "argument" ? "argument" : "practical";
+    const kind = body.kind ?? fallbackKind;
     const genreLabel = body.genreLabel?.trim() || (kind === "argument" ? "议论文" : genre);
 
     const task = await generateTask({

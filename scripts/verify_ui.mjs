@@ -8,7 +8,8 @@
  *   - console errors,
  *   - horizontal overflow (page wider than the viewport),
  *   - a route whose key content never paints,
- *   - a missing two-row genre rail or its cards (empty data would render zero cards).
+ *   - a missing two-row genre rail or its cards (empty data would render zero cards),
+ *   - a genre rail card without its line icon (emoji are not icons).
  *
  * Usage:
  *   npm run build && npm start        # then, in another shell:
@@ -33,7 +34,7 @@ const PORT = Number(arg("port", "9333"));
 const SETTLE = Number(arg("settle", "1600"));
 
 const ROUTES = [
-  { path: "/", key: "作文不知道怎么准备", expect: ({ rows }) => rows === 2, label: "两排应用文" },
+  { path: "/", key: "作文不知道怎么准备", expect: ({ rows, railCards, railIcons, cardEmoji }) => rows === 2 && railIcons.every((n, i) => n === railCards[i]) && cardEmoji === 0, label: "两排应用文" },
   { path: "/memorize", key: "段落骨架" },
   { path: "/draft", key: "这个文体有哪些题" },
   { path: "/mock", key: "可选题目" },
@@ -147,6 +148,8 @@ const probe = () =>
         sw: document.documentElement.scrollWidth,
         rows: rows.length,
         railCards: rows.map((r) => r.querySelectorAll("button").length),
+        railIcons: rows.map((r) => r.querySelectorAll("button svg").length),
+        cardEmoji: [...document.querySelectorAll(".rail-card")].filter((c) => /\\p{Extended_Pictographic}/u.test(c.textContent || "")).length,
         github: !!document.querySelector('a[aria-label="在 GitHub 上查看项目"]'),
         text: (document.body.innerText || "").length,
       });
@@ -173,7 +176,7 @@ for (const viewport of [{ w: 1280, h: 900, tag: "desktop" }, { w: 390, h: 844, t
     if (!painted) issues.push(`"${route.key}" not painted`);
     if (m.overflow > 1) issues.push(`overflow ${m.sw}/${m.vw}`);
     if (consoleErrors.length) issues.push(`console errors: ${consoleErrors[0]}`);
-    if (route.expect && !route.expect(m)) issues.push(`${route.label}: rows=${m.rows} cards=${m.railCards.join(",")}`);
+    if (route.expect && !route.expect(m)) issues.push(`${route.label}: rows=${m.rows} cards=${m.railCards.join(",")} icons=${m.railIcons.join(",")} emoji=${m.cardEmoji}`);
 
     if (issues.length) broken += 1;
     results.push({ vp: viewport.tag, route: route.path, ok: !issues.length, issues, m });
@@ -181,12 +184,96 @@ for (const viewport of [{ w: 1280, h: 900, tag: "desktop" }, { w: 390, h: 844, t
 }
 
 for (const r of results) {
-  console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.vp.padEnd(7)} ${r.route.padEnd(11)} rows=${r.m.rows} cards=${r.m.railCards.join(",")} gh=${r.m.github}${r.ok ? "" : "  → " + r.issues.join(" | ")}`);
+  console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.vp.padEnd(7)} ${r.route.padEnd(11)} rows=${r.m.rows} cards=${r.m.railCards.join(",")} icons=${r.m.railIcons.join(",")} gh=${r.m.github}${r.ok ? "" : "  → " + r.issues.join(" | ")}`);
 }
 
 const githubOk = results.some((r) => r.route === "/" && r.m.github);
 if (!githubOk) { console.log("FAIL  header GitHub link missing"); broken += 1; }
 
+// ---- 真题考情：every bar must open onto the papers behind its number -------
+// The chart is only honest if each bar lists the real tasks that add up to it,
+// and no task hides in a catch-all genre. Run on the desktop viewport only.
+await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+
+const evalJson = (expression) =>
+  send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true }).then((r) => {
+    if (r.result.exceptionDetails) throw new Error(r.result.exceptionDetails.text);
+    return r.result.result.value;
+  });
+
+consoleErrors.length = 0;
+await send("Page.navigate", { url: `${BASE}/patterns` });
+await wait(SETTLE + 600);
+const chart = await evalJson(`(() => {
+  const bars = [...document.querySelectorAll('[data-testid="genre-chart"] li[data-genre]')];
+  return JSON.stringify({
+    genres: bars.map((b) => b.dataset.genre),
+    counts: Object.fromEntries(bars.map((b) => [b.dataset.genre, Number(b.dataset.count)])),
+    hasGenericLetter: /书信（通用）|通用书信/.test(document.body.innerText),
+  });
+})()`).then((s) => JSON.parse(s));
+const chartIssues = [];
+if (chart.hasGenericLetter) chartIssues.push("catch-all 书信（通用） still shown");
+for (const g of ["invitation", "application", "notice", "speech", "suggestion", "recommendation", "thanks", "apology", "complaint", "help", "introduction"]) {
+  if (!chart.genres.includes(g)) chartIssues.push(`bar for ${g} missing`);
+}
+if (chart.counts.invitation !== 15 || chart.counts.introduction !== 15) chartIssues.push(`unexpected counts ${JSON.stringify(chart.counts)}`);
+
+// Open the 邀请信 bar: the 15 papers, each with its reason, plus a practice link.
+await evalJson(`(() => {
+  const row = document.querySelector('[data-testid="genre-chart"] li[data-genre="invitation"] > button');
+  row.click();
+  return true;
+})()`);
+await wait(500);
+const opened = await evalJson(`(() => {
+  const row = document.querySelector('[data-testid="genre-chart"] li[data-genre="invitation"]');
+  const tasks = [...row.querySelectorAll('li[data-task]')];
+  return JSON.stringify({
+    n: tasks.length,
+    withReason: tasks.filter((t) => t.innerText.includes("归类依据：")).length,
+    practiceLinks: tasks.filter((t) => t.querySelector('a[href*="source=exam&task="]')).length,
+    genreLink: !!row.querySelector('a[href*="source=exam&genre=invitation"]'),
+  });
+})()`).then((s) => JSON.parse(s));
+if (opened.n !== 15) chartIssues.push(`invitation expanded shows ${opened.n} tasks, expected 15`);
+if (opened.withReason !== opened.n) chartIssues.push(`${opened.n - opened.withReason} invitation tasks lack 归类依据`);
+if (opened.practiceLinks !== opened.n) chartIssues.push(`${opened.n - opened.practiceLinks} invitation tasks lack a practice link`);
+if (!opened.genreLink) chartIssues.push("去练习邀请信 link missing");
+if (consoleErrors.length) chartIssues.push(`console errors: ${consoleErrors[0]}`);
+if (chartIssues.length) broken += 1;
+console.log(`${chartIssues.length ? "FAIL" : "PASS"}  考情条形图  bars=${chart.genres.length} 邀请信展开=${opened.n} 有依据=${opened.withReason} 练习链接=${opened.practiceLinks}${chartIssues.length ? "  → " + chartIssues.join(" | ") : ""}`);
+
+// ---- 模拟实战 · 历年真题：the 11 genres, and the 考情 → 练习 deep link ------
+consoleErrors.length = 0;
+await send("Page.navigate", { url: `${BASE}/mock/?source=exam&genre=introduction` });
+await wait(SETTLE + 600);
+const examList = await evalJson(`(() => {
+  const list = document.querySelector('[data-testid="exam-list"]');
+  const cards = [...(list?.querySelectorAll('[data-task]') ?? [])];
+  const chips = [...document.querySelectorAll('[data-testid="exam-filters"] button')].map((b) => b.innerText.replace(/\\s+/g, " ").trim());
+  return JSON.stringify({ n: cards.length, chips, title: list?.querySelector("h2")?.innerText ?? "" });
+})()`).then((s) => JSON.parse(s));
+const examIssues = [];
+if (!/介绍信/.test(examList.title)) examIssues.push(`title "${examList.title}" does not name 介绍信`);
+if (examList.n !== 15) examIssues.push(`介绍信 shows ${examList.n} papers, expected 15`);
+if (!examList.chips.some((c) => c.startsWith("介绍信 15"))) examIssues.push("介绍信 filter chip missing");
+if (!examList.chips.some((c) => c.startsWith("求助信 3"))) examIssues.push("求助信 filter chip missing");
+
+// Deep link to one paper must open it in the writer.
+await send("Page.navigate", { url: `${BASE}/mock/?source=exam&task=exam-四川-2022` });
+await wait(SETTLE + 800);
+const deep = await evalJson(`(() => JSON.stringify({
+  writing: !!document.querySelector("textarea"),
+  title: document.querySelector("aside h2")?.innerText ?? "",
+  body: document.body.innerText.includes("介绍四川一个知名景点") || document.body.innerText.includes("知名景点"),
+}))()`).then((s) => JSON.parse(s));
+if (!deep.writing) examIssues.push("task deep link did not open the writer");
+if (!deep.body) examIssues.push("writer does not show the task text");
+if (consoleErrors.length) examIssues.push(`console errors: ${consoleErrors[0]}`);
+if (examIssues.length) broken += 1;
+console.log(`${examIssues.length ? "FAIL" : "PASS"}  真题练习入口  介绍信=${examList.n} 深链打开=${deep.writing}${examIssues.length ? "  → " + examIssues.join(" | ") : ""}`);
+
 await close();
 if (broken) fail(`${broken} check(s) failed`);
-console.log("\nOK: all routes paint, no overflow, no console errors");
+console.log("\nOK: all routes paint, no overflow, no console errors; 考情 bars list their papers; 真题练习入口 works");

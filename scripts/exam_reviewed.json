@@ -1,0 +1,402 @@
+[
+ {
+  "id": "内蒙古-2025",
+  "genre": "invitation",
+  "reason": "邀请 Amy 来参加生日派对"
+ },
+ {
+  "id": "四川-2023",
+  "genre": "invitation",
+  "reason": "邀请外教 Smith 教授参加世界地球日登山活动"
+ },
+ {
+  "id": "四川-2024",
+  "genre": "invitation",
+  "reason": "邀请 Smith 教授出席国际交流会开幕式并参加活动"
+ },
+ {
+  "id": "安徽-2025",
+  "genre": "invitation",
+  "reason": "拟邀请外教 Mr. Smith 在英语文化节做讲座"
+ },
+ {
+  "id": "安徽-2020",
+  "genre": "invitation",
+  "reason": "邀请外教 Peter 暑假参观家乡"
+ },
+ {
+  "id": "山西-2026",
+  "genre": "invitation",
+  "reason": "写信邀请班主任参加毕业晚会"
+ },
+ {
+  "id": "山西-2024",
+  "genre": "invitation",
+  "reason": "邀请 Mr. Jackson 来学校举办讲座"
+ },
+ {
+  "id": "广东-2022",
+  "genre": "invitation",
+  "reason": "邀请 Mr. Smith 参加端午主题班会"
+ },
+ {
+  "id": "广东-2018",
+  "genre": "invitation",
+  "reason": "邀请外教 Robert 出席毕业晚会"
+ },
+ {
+  "id": "广东-2024",
+  "genre": "invitation",
+  "reason": "邀请交换生 Mark 参加“我眼中的中国”征文比赛"
+ },
+ {
+  "id": "海南-2025",
+  "genre": "invitation",
+  "reason": "邀请交换生 Catherine 加入啦啦操社团"
+ },
+ {
+  "id": "湖南-2024",
+  "genre": "invitation",
+  "reason": "邀请外国朋友 David 加入学校龙舟队"
+ },
+ {
+  "id": "湖北-2025",
+  "genre": "invitation",
+  "reason": "音乐节组委会致国外音乐团：表示欢迎并请其准备节目"
+ },
+ {
+  "id": "黑龙江-2023",
+  "genre": "invitation",
+  "reason": "邀请英国朋友 Alice 一同去敬老院过国庆节"
+ },
+ {
+  "id": "辽宁-2025",
+  "genre": "invitation",
+  "reason": "邀请函：邀请全校留学生参加校园嘉年华"
+ },
+ {
+  "id": "天津-2025",
+  "genre": "application",
+  "reason": "向外国人表达愿做其普通话老师、希望对方选择自己（自荐应聘）"
+ },
+ {
+  "id": "安徽-2023",
+  "genre": "application",
+  "reason": "向大运会组委会写申请信申请志愿者"
+ },
+ {
+  "id": "山西-2025",
+  "genre": "application",
+  "reason": "对翻译职位感兴趣，向公司经理写求职信"
+ },
+ {
+  "id": "广东-2023",
+  "genre": "application",
+  "reason": "给 Mr. Smith 写邮件应聘中文家教"
+ },
+ {
+  "id": "福建-2025",
+  "genre": "application",
+  "reason": "写一封英文求职信"
+ },
+ {
+  "id": "黑龙江-2022",
+  "genre": "application",
+  "reason": "应聘外资企业文秘岗位"
+ },
+ {
+  "id": "贵州-2025",
+  "genre": "application",
+  "reason": "写自荐信向数博会组委会申请做志愿者"
+ },
+ {
+  "id": "辽宁-2020",
+  "genre": "application",
+  "reason": "看到招聘启事后给医院人事写求职邮件"
+ },
+ {
+  "id": "宁夏-2023",
+  "genre": "notice",
+  "reason": "以学生会名义向全校发书面通知，主题“保护校园环境，人人有责”"
+ },
+ {
+  "id": "广东-2025",
+  "genre": "notice",
+  "reason": "茶话会改期，写英文通知"
+ },
+ {
+  "id": "广东-2020",
+  "genre": "notice",
+  "reason": "代图书馆写讲座通知"
+ },
+ {
+  "id": "广东-2019",
+  "genre": "notice",
+  "reason": "代学生会写招聘会通知"
+ },
+ {
+  "id": "湖北-2022",
+  "genre": "notice",
+  "reason": "根据信息写一则讲座通知"
+ },
+ {
+  "id": "辽宁-2022",
+  "genre": "notice",
+  "reason": "写一则英语演讲比赛通知"
+ },
+ {
+  "id": "黑龙江-2026",
+  "genre": "notice",
+  "reason": "以英语系学生会名义写英语演讲比赛通知"
+ },
+ {
+  "id": "重庆-2025",
+  "genre": "notice",
+  "reason": "以学生会名义写参观自然博物馆的公益活动通知"
+ },
+ {
+  "id": "重庆-2024",
+  "genre": "notice",
+  "reason": "写通知邀请社区老人参加智能手机使用活动"
+ },
+ {
+  "id": "重庆-2018",
+  "genre": "notice",
+  "reason": "拟一份义卖活动通知"
+ },
+ {
+  "id": "贵州-2018",
+  "genre": "notice",
+  "reason": "以总经理办公室名义写会议备忘录（MEMO）"
+ },
+ {
+  "id": "四川-2025",
+  "genre": "speech",
+  "reason": "以 One Day without a Mobile Phone 为题写参赛作文（写作比赛，讲稿体）"
+ },
+ {
+  "id": "山西-2022",
+  "genre": "speech",
+  "reason": "以主人身份写聚会结束前的演讲词"
+ },
+ {
+  "id": "山西-2020",
+  "genre": "speech",
+  "reason": "以“未来生活”为主题的英语演讲"
+ },
+ {
+  "id": "江西-2024",
+  "genre": "speech",
+  "reason": "写演讲稿呼吁大家关爱老人"
+ },
+ {
+  "id": "海南-2026",
+  "genre": "speech",
+  "reason": "英语演讲比赛参赛演讲稿 Turning Dreams into Careers"
+ },
+ {
+  "id": "福建-2024",
+  "genre": "speech",
+  "reason": "写关于人工智能的发言稿"
+ },
+ {
+  "id": "四川-2026",
+  "genre": "suggestion",
+  "reason": "给大一新生写一封信（面向学弟学妹的建议与经验分享）"
+ },
+ {
+  "id": "广东-2026",
+  "genre": "suggestion",
+  "reason": "回复好友的游玩咨询，推荐景区与交通方式"
+ },
+ {
+  "id": "重庆-2026",
+  "genre": "suggestion",
+  "reason": "回复 Thomas 如何学好中文，从听说读写四方面给建议"
+ },
+ {
+  "id": "重庆-2021",
+  "genre": "suggestion",
+  "reason": "向社区工作人员反映健身设备太少、缺少公园，建议增加设施"
+ },
+ {
+  "id": "安徽-2022",
+  "genre": "recommendation",
+  "reason": "征文比赛：推荐你喜欢的书并说明原因"
+ },
+ {
+  "id": "江西-2023",
+  "genre": "recommendation",
+  "reason": "为来旅游的朋友推荐一家酒店"
+ },
+ {
+  "id": "贵州-2024",
+  "genre": "recommendation",
+  "reason": "推荐两个贵州旅游景点并给出理由"
+ },
+ {
+  "id": "黑龙江-2019",
+  "genre": "recommendation",
+  "reason": "向 Green 先生推荐好友王鹏到其公司谋职"
+ },
+ {
+  "id": "江西-2026",
+  "genre": "thanks",
+  "reason": "感谢史密斯先生写的推荐信"
+ },
+ {
+  "id": "辽宁-2021",
+  "genre": "thanks",
+  "reason": "向抗击新冠疫情一线的医护人员写信表示感谢"
+ },
+ {
+  "id": "黑龙江-2025",
+  "genre": "thanks",
+  "reason": "信的首要要点是感谢同学 Alice 在大学期间对你的帮助，其次介绍北京景点"
+ },
+ {
+  "id": "山西-2023",
+  "genre": "apology",
+  "reason": "丢失好友的笔记本电脑，写道歉信并商讨赔偿"
+ },
+ {
+  "id": "天津-2026",
+  "genre": "apology",
+  "reason": "有事无法去机场接客户，发邮件表示歉意"
+ },
+ {
+  "id": "辽宁-2018",
+  "genre": "apology",
+  "reason": "因期末考试无法赴 Lucy 的晚餐邀请，写道歉信"
+ },
+ {
+  "id": "广东-2017",
+  "genre": "complaint",
+  "reason": "对旅行社组织的旅游不满意，向客服写投诉信"
+ },
+ {
+  "id": "黑龙江-2020",
+  "genre": "complaint",
+  "reason": "住宿设施与服务不满意，给酒店经理写投诉信"
+ },
+ {
+  "id": "海南-2023",
+  "genre": "complaint",
+  "reason": "订购的书籍破损，要求供应商尽快更换"
+ },
+ {
+  "id": "湖北-2024",
+  "genre": "help",
+  "reason": "请英国朋友 Tom 帮忙买一本英文书并寄回"
+ },
+ {
+  "id": "山西-2021",
+  "genre": "introduction",
+  "reason": "捡到钱包后致信失主 Mr. Hardin，告知拾获情况并商定归还事宜"
+ },
+ {
+  "id": "四川-2022",
+  "genre": "introduction",
+  "reason": "为大运会运动员介绍四川知名景点"
+ },
+ {
+  "id": "安徽-2021",
+  "genre": "introduction",
+  "reason": "回复 David：介绍英语课开设情况与学习方法"
+ },
+ {
+  "id": "广东-2021",
+  "genre": "introduction",
+  "reason": "回复 Tom 学校健身房的基本情况"
+ },
+ {
+  "id": "宁夏-2025",
+  "genre": "introduction",
+  "reason": "回复 Eric，介绍中国人的日常文明礼仪"
+ },
+ {
+  "id": "福建-2019",
+  "genre": "introduction",
+  "reason": "回复 Jack Smith：介绍旅行社接机、当地游等服务"
+ },
+ {
+  "id": "福建-2023",
+  "genre": "introduction",
+  "reason": "回复 Peter：介绍学校劳动周活动的目的与内容"
+ },
+ {
+  "id": "福建-2022",
+  "genre": "introduction",
+  "reason": "向 Peter 分享市图书馆志愿活动的工作内容"
+ },
+ {
+  "id": "福建-2017",
+  "genre": "introduction",
+  "reason": "告诉 Peter 自己尝试共享单车的经历与骑行感受"
+ },
+ {
+  "id": "湖南-2026",
+  "genre": "introduction",
+  "reason": "向 Jenny 分享班级 10 公里徒步活动的经历与感受"
+ },
+ {
+  "id": "贵州-2023",
+  "genre": "introduction",
+  "reason": "致英国代表史密斯先生：告知当天的活动安排"
+ },
+ {
+  "id": "贵州-2019",
+  "genre": "introduction",
+  "reason": "致来访学生领队 Junar：告知在贵州的日程安排"
+ },
+ {
+  "id": "湖北-2020",
+  "genre": "introduction",
+  "reason": "项目经理致 John Smith：告知工程进度与员工培训情况"
+ },
+ {
+  "id": "湖北-2021",
+  "genre": "notice",
+  "reason": "人力资源部致求职者：告知面试时间、地点及须携带的证件（面试通知）"
+ },
+ {
+  "id": "黑龙江-2021",
+  "genre": "introduction",
+  "reason": "回复好友杰克：介绍家乡环境与人文"
+ },
+ {
+  "id": "黑龙江-2024",
+  "genre": "help",
+  "reason": "因父亲生病住院向经理请假并请求批准（提出请求）"
+ },
+ {
+  "id": "黑龙江-2016",
+  "genre": "introduction",
+  "reason": "无法亲自到场，写信祝好友布朗先生生日快乐"
+ },
+ {
+  "id": "辽宁-2019",
+  "genre": "notice",
+  "reason": "总经理办公室秘书向各部门发备忘录：执行新的工作时间"
+ },
+ {
+  "id": "重庆-2019",
+  "genre": "help",
+  "reason": "工程部向董事会拟写请示：申请 50 万元购买运输车"
+ },
+ {
+  "id": "安徽-2026",
+  "genre": "argument",
+  "reason": "校英语报专栏讨论“诚信”：诚信的重要性 + 如何做到诚信"
+ },
+ {
+  "id": "广西-2026",
+  "genre": "other",
+  "reason": "填写求职申请表并用一段话完成自我评价"
+ },
+ {
+  "id": "广东-2016",
+  "genre": "other",
+  "reason": "根据自身情况写一份求职简历"
+ }
+]

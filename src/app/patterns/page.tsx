@@ -1,50 +1,52 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { BarChart3, Info, MapPin, ScrollText, TrendingUp } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { BarChart3, ChevronDown, Info, MapPin, PenLine, ScrollText, TrendingUp } from "lucide-react";
 import { PageHead } from "@/components/writing/page-head";
-import { fetchExamBank, fetchExamStats, type ExamBank, type ExamStats } from "@/lib/writing/exam-bank";
+import {
+  EXAM_GENRE_LABEL,
+  PRACTICAL_GENRES,
+  fetchExamStats,
+  isPracticalGenre,
+  type ExamGenreStat,
+  type ExamStats,
+  type ExamTaskEvidence,
+} from "@/lib/writing/exam-bank";
+import { BASE_PATH } from "@/lib/writing";
 import { cn } from "@/lib/utils";
 
-const GENRE_LABEL: Record<string, string> = {
-  letter: "书信（通用）",
-  invitation: "邀请信",
-  notice: "通知",
-  speech: "演讲稿",
-  application: "申请信 / 求职信",
-  suggestion: "建议信",
-  recommendation: "推荐信",
-  thanks: "感谢信",
-  apology: "道歉信",
-  complaint: "投诉信",
-  help: "求助信",
-  introduction: "介绍信",
-  argument: "议论文（泛论）",
-  opinion: "观点选择型",
-  cause: "原因分析型",
-  "pros-cons": "利弊型",
-  "problem-solution": "问题解决型",
-  proverb: "谚语类",
-  "picture-chart": "图片图表类",
-  narrative: "记叙类",
-};
-
-const PRACTICAL = new Set([
-  "letter", "invitation", "notice", "speech", "application",
-  "suggestion", "recommendation", "thanks", "apology", "complaint",
-  "help", "introduction",
-]);
+type Tab = "genre" | "province" | "common";
 
 export default function PatternsPage() {
   const [stats, setStats] = useState<ExamStats | null>(null);
-  const [bank, setBank] = useState<ExamBank | null>(null);
-  const [tab, setTab] = useState<"genre" | "province" | "common">("common");
+  const [failed, setFailed] = useState(false);
+  const [tab, setTab] = useState<Tab>("genre");
 
   useEffect(() => {
-    fetchExamStats().then(setStats).catch(() => undefined);
-    fetchExamBank().then(setBank).catch(() => undefined);
+    fetchExamStats().then(setStats).catch(() => setFailed(true));
   }, []);
 
+  const practical = useMemo(() => {
+    if (!stats) return [];
+    return Object.entries(stats.byGenre).filter(([, s]) => s.kind === "practical");
+  }, [stats]);
+  const argument = useMemo(() => {
+    if (!stats) return [];
+    return Object.entries(stats.byGenre).filter(([, s]) => s.kind === "argument");
+  }, [stats]);
+  const other = useMemo(() => {
+    if (!stats) return [];
+    return Object.entries(stats.byGenre).filter(([, s]) => s.kind === "other");
+  }, [stats]);
+
+  if (failed) {
+    return (
+      <main className="relative z-10 mx-auto w-full max-w-[1180px] px-3 pb-24 pt-6 sm:px-6 sm:pt-8">
+        <PageHead kicker="考情" title="真题考情" desc="真题统计加载失败，请刷新页面重试。" />
+      </main>
+    );
+  }
   if (!stats) {
     return (
       <main className="relative z-10 mx-auto w-full max-w-[1180px] px-3 pb-24 pt-6 sm:px-6 sm:pt-8">
@@ -54,22 +56,24 @@ export default function PatternsPage() {
   }
 
   const c = stats.conventions;
-  const maxCount = Math.max(...Object.values(stats.byGenre).map((g) => g.count));
+  const nPractical = practical.reduce((n, [, s]) => n + s.count, 0);
+  const nArgument = argument.reduce((n, [, s]) => n + s.count, 0);
+  const maxCount = Math.max(1, ...Object.values(stats.byGenre).map((g) => g.count));
 
   return (
     <main className="relative z-10 mx-auto w-full max-w-[1180px] px-3 pb-24 pt-6 sm:px-6 sm:pt-8">
       <PageHead
         kicker="考情"
         title="真题考情与共性"
-        desc={`来自 ${stats.provinces} 个省、${stats.totalTasks} 道历年真题写作题（${stats.source}）。所有统计由脚本从原始 docx 提取，不手抄。`}
+        desc={`${stats.provinces} 个省、${stats.essayTasks} 道历年真题写作题（${stats.source}）。每道应用文都按题意归入具体类型，数字下面的题目就是证据。`}
       />
 
       <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="考情视角">
-        {[
-          { id: "common" as const, label: "高频共性" },
+        {([
           { id: "genre" as const, label: "按体裁" },
           { id: "province" as const, label: "按省份" },
-        ].map((t) => (
+          { id: "common" as const, label: "高频共性" },
+        ]).map((t) => (
           <button
             key={t.id}
             type="button"
@@ -86,6 +90,99 @@ export default function PatternsPage() {
         ))}
       </div>
 
+      {tab === "genre" ? (
+        <div className="mt-4 space-y-4">
+          <section className="surface p-5" data-testid="genre-chart">
+            <h2 className="flex items-center gap-2 text-base font-black">
+              <BarChart3 className="size-4 text-primary" /> 各类型出现频次
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              应用文 {nPractical} 题、议论文 {nArgument} 题。点每一行展开，可以看到这个数字是由哪些真题组成的，以及每道题为什么归到这一类。
+            </p>
+
+            <h3 className="mb-2 mt-5 text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
+              应用文 · {nPractical} 题
+            </h3>
+            <ul className="space-y-1">
+              {practical.map(([id, g]) => (
+                <GenreRow key={id} id={id} g={g} max={maxCount} tone="practical" />
+              ))}
+            </ul>
+
+            <h3 className="mb-2 mt-6 text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
+              议论文 · {nArgument} 题
+            </h3>
+            <ul className="space-y-1">
+              {argument.map(([id, g]) => (
+                <GenreRow key={id} id={id} g={g} max={maxCount} tone="argument" />
+              ))}
+            </ul>
+
+            {other.length ? (
+              <p className="mt-5 rounded-2xl bg-muted px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
+                另有 {other.reduce((n, [, s]) => n + s.count, 0)} 道题不是作文（
+                {other.map(([, s]) => s.label).join("、")}
+                ），不计入上面的统计：
+                {other.flatMap(([, s]) => s.tasks).map((t) => `${t.province} ${t.year}`).join("、")}。
+              </p>
+            ) : null}
+          </section>
+        </div>
+      ) : null}
+
+      {tab === "province" ? (
+        <section className="surface mt-4 p-5">
+          <h2 className="flex items-center gap-2 text-base font-black">
+            <MapPin className="size-4 text-primary" /> 各省考法
+          </h2>
+          <p className="mt-1 text-xs text-muted-foreground">
+            应用文占比越高的省，越该背应用文模板；占比越低的省，议论文也要准备。
+          </p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[560px] text-sm">
+              <thead>
+                <tr className="border-b border-border text-left text-xs font-extrabold text-muted-foreground">
+                  <th className="pb-2 pr-3">省份</th>
+                  <th className="pb-2 pr-3">年份</th>
+                  <th className="pb-2 pr-3">应用文</th>
+                  <th className="pb-2">高频类型</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(stats.byProvince).map(([p, s]) => (
+                  <tr key={p} className="border-b border-border/60">
+                    <td className="py-2.5 pr-3 font-bold">{p}</td>
+                    <td className="py-2.5 pr-3 text-xs text-muted-foreground">
+                      {s.years[0]}–{s.years[s.years.length - 1]}
+                    </td>
+                    <td className="py-2.5 pr-3">
+                      <span
+                        className={cn(
+                          "chip",
+                          s.practicalRatio >= 0.7
+                            ? "bg-[#e0f5ec] text-[#15755a] dark:bg-[#1f3d33] dark:text-[#8fe0c2]"
+                            : s.practicalRatio >= 0.4
+                              ? "bg-[#fff1d6] text-[#7a5a12] dark:bg-[#3b3220] dark:text-[#ffd67a]"
+                              : "bg-muted text-muted-foreground",
+                        )}
+                      >
+                        {s.practical}/{s.practical + s.argument}
+                      </span>
+                    </td>
+                    <td className="py-2.5 text-xs text-muted-foreground">
+                      {s.genres
+                        .slice(0, 3)
+                        .map(([g, n]) => `${EXAM_GENRE_LABEL[g] ?? g} ${n}`)
+                        .join(" · ")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
+
       {tab === "common" ? (
         <div className="mt-4 space-y-4">
           <section className="surface p-5">
@@ -93,7 +190,7 @@ export default function PatternsPage() {
               <TrendingUp className="size-4 text-primary" /> 一眼看清的共性
             </h2>
             <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
-              <Stat label="真题写作题总数" value={String(stats.totalTasks)} sub={`${stats.provinces} 个省`} />
+              <Stat label="真题写作题总数" value={String(stats.essayTasks)} sub={`${stats.provinces} 个省`} />
               <Stat label="应用文占比" value={`${Math.round(c.应用文占比 * 100)}%`} sub="四川卷几乎全是应用文" />
               <Stat label="带编号提纲" value={`${Math.round(c.带编号提纲比例 * 100)}%`} sub="绝大多数给 2-3 条要点" />
               <Stat label="平均提纲条数" value={String(c.平均提纲条数)} sub="写作前先列点" />
@@ -111,9 +208,9 @@ export default function PatternsPage() {
             <ol className="mt-3 space-y-2.5 text-sm leading-relaxed">
               <Finding n={1}>
                 <b>应用文是主战场。</b>
-                全国 191 道真题里应用文占 {Math.round(c.应用文占比 * 100)}%，但分省差异极大：广东 100%、四川 100%、安徽 86% 全是应用文，
+                全国 {stats.essayTasks} 道真题里应用文 {nPractical} 道、议论文 {nArgument} 道，但分省差异极大：广东、四川几乎全是应用文，
                 而河南、陕西、山东等省议论文占比更高。四川卷 22-26 年连续 5 年全是应用文，
-                所以模板必须按<b>应用文体裁</b>准备，不是按议论文。
+                所以模板必须按<b>应用文类型</b>准备，不是按议论文。
               </Finding>
               <Finding n={2}>
                 <b>题面永远给编号提纲。</b>
@@ -147,139 +244,110 @@ export default function PatternsPage() {
           </section>
         </div>
       ) : null}
-
-      {tab === "genre" ? (
-        <div className="mt-4 space-y-4">
-          <section className="surface p-5">
-            <h2 className="flex items-center gap-2 text-base font-black">
-              <BarChart3 className="size-4 text-primary" /> 各体裁出现频次
-            </h2>
-            <ul className="mt-4 space-y-2">
-              {Object.entries(stats.byGenre).map(([id, g]) => (
-                <li key={id} className="flex items-center gap-3">
-                  <span className="w-[104px] shrink-0 text-sm font-bold">{GENRE_LABEL[id] ?? id}</span>
-                  <span className="h-5 flex-1 overflow-hidden rounded-[var(--radius-md)] bg-muted">
-                    <span
-                      className={cn(
-                        "block h-full rounded-full",
-                        PRACTICAL.has(id) ? "bg-primary" : "bg-[#6cb6ff]",
-                      )}
-                      style={{ width: `${Math.round((g.count / maxCount) * 100)}%` }}
-                    />
-                  </span>
-                  <span className="w-10 shrink-0 text-right font-mono text-xs font-bold">{g.count}</span>
-                  <span className="hidden w-24 shrink-0 text-right text-xs text-muted-foreground sm:block">
-                    {g.provinces} 省 · {g.latestYear}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-4 flex flex-wrap gap-3 text-xs text-muted-foreground">
-              <span className="flex items-center gap-1.5">
-                <span className="size-3 rounded-full bg-primary" /> 应用文
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="size-3 rounded-full bg-[#6cb6ff]" /> 议论文
-              </span>
-            </div>
-          </section>
-
-          {bank ? (
-            <section className="surface p-5">
-              <h2 className="text-base font-black">按体裁看真题题面</h2>
-              <p className="mt-1 text-xs text-muted-foreground">
-                同一体裁下各省的题面差异，就是你要练的「变式」。
-              </p>
-              <div className="mt-4 space-y-4">
-                {Object.entries(stats.byGenre)
-                  .filter(([id]) => PRACTICAL.has(id))
-                  .map(([id, g]) => {
-                    const items = bank.prompts.filter((p) => p.genre === id).slice(0, 6);
-                    return (
-                      <details key={id} className="rounded-2xl border border-border">
-                        <summary className="cursor-pointer px-4 py-3 text-sm font-black">
-                          {GENRE_LABEL[id] ?? id} · {g.count} 题 · {g.provinces} 省
-                        </summary>
-                        <ul className="space-y-2 px-4 pb-4">
-                          {items.map((p) => (
-                            <li key={p.id} className="rounded-xl bg-muted/60 p-3 text-sm">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="chip chip-role">{p.source}</span>
-                                <span className="font-bold">{p.title}</span>
-                              </div>
-                              <p className="mt-1.5 leading-relaxed text-muted-foreground">
-                                {p.scenario.replace(/\n/g, " ").slice(0, 150)}
-                              </p>
-                              {p.requirements.length ? (
-                                <div className="mt-1.5 text-xs text-muted-foreground">
-                                  提纲：{p.requirements.join(" / ")}
-                                </div>
-                              ) : null}
-                            </li>
-                          ))}
-                        </ul>
-                      </details>
-                    );
-                  })}
-              </div>
-            </section>
-          ) : null}
-        </div>
-      ) : null}
-
-      {tab === "province" ? (
-        <div className="surface mt-4 p-5">
-          <h2 className="flex items-center gap-2 text-base font-black">
-            <MapPin className="size-4 text-primary" /> 各省考法
-          </h2>
-          <p className="mt-1 text-xs text-muted-foreground">
-            应用文占比越高的省，越该背应用文模板；占比越低的省，议论文也要准备。
-          </p>
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[520px] text-sm">
-              <thead>
-                <tr className="border-b border-border text-left text-xs font-extrabold text-muted-foreground">
-                  <th className="pb-2 pr-3">省份</th>
-                  <th className="pb-2 pr-3">年份</th>
-                  <th className="pb-2 pr-3">应用文</th>
-                  <th className="pb-2">高频体裁</th>
-                </tr>
-              </thead>
-              <tbody>
-                {Object.entries(stats.byProvince).map(([p, s]) => (
-                  <tr key={p} className="border-b border-border/60">
-                    <td className="py-2.5 pr-3 font-bold">{p}</td>
-                    <td className="py-2.5 pr-3 text-xs text-muted-foreground">
-                      {s.years[0]}–{s.years[s.years.length - 1]}
-                    </td>
-                    <td className="py-2.5 pr-3">
-                      <span
-                        className={cn(
-                          "chip",
-                          s.practicalRatio >= 0.7
-                            ? "bg-[#e0f5ec] text-[#15755a] dark:bg-[#1f3d33] dark:text-[#8fe0c2]"
-                            : s.practicalRatio >= 0.4
-                              ? "bg-[#fff1d6] text-[#7a5a12] dark:bg-[#3b3220] dark:text-[#ffd67a]"
-                              : "bg-muted text-muted-foreground",
-                        )}
-                      >
-                        {s.practical}/{s.total}
-                      </span>
-                    </td>
-                    <td className="py-2.5 text-xs text-muted-foreground">
-                      {s.genres
-                        .slice(0, 3)
-                        .map(([g, n]) => `${GENRE_LABEL[g] ?? g} ${n}`)
-                        .join(" · ")}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      ) : null}
     </main>
+  );
+}
+
+/** One bar in the genre chart, expandable to the real papers behind the number. */
+function GenreRow({
+  id,
+  g,
+  max,
+  tone,
+}: {
+  id: string;
+  g: ExamGenreStat;
+  max: number;
+  tone: "practical" | "argument";
+}) {
+  const [open, setOpen] = useState(false);
+  const pct = Math.max(2, Math.round((g.count / max) * 100));
+  const label = EXAM_GENRE_LABEL[id] ?? g.label ?? id;
+  const isPrac = isPracticalGenre(id);
+  const practiceHref = isPrac
+    ? `${BASE_PATH}/mock/?source=exam&genre=${encodeURIComponent(id)}`
+    : null;
+
+  return (
+    <li className="rounded-2xl" data-genre={id} data-count={g.count}>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center gap-3 rounded-2xl px-2 py-1.5 text-left transition-colors hover:bg-secondary/40"
+      >
+        <ChevronDown
+          className={cn("size-4 shrink-0 text-muted-foreground transition-transform duration-150", open && "rotate-180")}
+        />
+        <span className="w-[88px] shrink-0 text-sm font-bold">{label}</span>
+        <span className="h-5 min-w-0 flex-1 overflow-hidden rounded-[var(--radius-md)] bg-muted">
+          <span
+            className={cn("block h-full rounded-full", tone === "practical" ? "bg-primary" : "bg-[#6cb6ff]")}
+            style={{ width: `${pct}%` }}
+          />
+        </span>
+        <span className="w-8 shrink-0 text-right font-mono text-sm font-black">{g.count}</span>
+        <span className="hidden w-[150px] shrink-0 text-right text-xs text-muted-foreground sm:block">
+          {g.provinces} 省 · {g.years[g.years.length - 1]}–{g.years[0]}
+        </span>
+      </button>
+
+      {open ? (
+        <div className="pop-in px-2 pb-3 pt-1">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs text-muted-foreground">
+              这 {g.count} 题分别来自 {g.topProvinces.map(([p, n]) => `${p} ${n}`).join("、")}
+              {g.provinces > g.topProvinces.length ? " 等" : ""}。
+            </p>
+            {practiceHref ? (
+              <Link
+                href={practiceHref}
+                className="inline-flex h-8 shrink-0 items-center gap-1 rounded-[var(--radius-md)] bg-primary px-3 text-xs font-bold text-white transition-colors hover:bg-primary/90"
+              >
+                <PenLine className="size-3.5" /> 去练习{label}
+              </Link>
+            ) : null}
+          </div>
+          <ul className="space-y-1.5">
+            {g.tasks.map((t) => (
+              <TaskItem key={t.id} t={t} tone={tone} />
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </li>
+  );
+}
+
+/** One real paper under a bar: where it is from, what it asks, and why it is in this genre. */
+function TaskItem({ t, tone }: { t: ExamTaskEvidence; tone: "practical" | "argument" }) {
+  const text = t.scenario.replace(/\s+/g, " ").trim();
+  const practice = tone === "practical" ? `${BASE_PATH}/mock/?source=exam&task=${encodeURIComponent(t.id)}` : null;
+  return (
+    <li className="rounded-xl border border-border/70 bg-background p-3" data-task={t.id}>
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="chip chip-role">{t.source}</span>
+        <span className="text-[11px] text-muted-foreground">{t.wordLimit}</span>
+        {t.genreReason ? (
+          <span className="ml-auto inline-flex max-w-full items-center gap-1 text-[11px] text-muted-foreground">
+            <ScrollText className="size-3 shrink-0" />
+            <span className="truncate">归类依据：{t.genreReason}</span>
+          </span>
+        ) : null}
+      </div>
+      <p className="mt-1.5 text-sm leading-relaxed">{text || t.title}</p>
+      {t.requirements.length ? (
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">要点：{t.requirements.join(" / ")}</p>
+      ) : null}
+      {practice ? (
+        <Link
+          href={practice}
+          className="mt-2 inline-flex h-7 items-center gap-1 rounded-[var(--radius-md)] bg-secondary px-2.5 text-xs font-bold text-secondary-foreground transition-colors hover:bg-secondary/70"
+        >
+          <PenLine className="size-3" /> 用这道题练习
+        </Link>
+      ) : null}
+    </li>
   );
 }
 

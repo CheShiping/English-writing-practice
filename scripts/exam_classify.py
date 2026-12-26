@@ -4,13 +4,55 @@ Both `classify_exam_tasks.py` (statistics) and `build_exam_prompts.py` (practice
 prompts) need to read the same fields out of a Chinese task statement. Keeping
 the rules here means the two scripts can never drift apart.
 
-A task's genre is decided from the **task statement** — the text before the
-numbered outline — because an outline may mention 感谢 or 求职 without the task
-itself being a thank-you letter or a job application.
+A task's genre is decided in two steps:
+
+1. `exam_reviewed.json` — the hand-reviewed verdict for every task that has been
+   read. A paper that only says "写一封信" does not name its genre; the genre is
+   the letter's *purpose* (invite, apply, complain, …), which has to be read out
+   of the content. That reading is recorded there, one line per task, with the
+   reason, so the classification can be audited line by line.
+2. The keyword rules below — only for a task that has not been reviewed yet
+   (e.g. a paper newly added to docx/). A task the rules cannot place is
+   reported by `scripts/audit_exam_genre.py` so it gets reviewed, instead of
+   being dropped into a generic "letter" bucket.
+
+There is deliberately no catch-all "letter" genre: a bucket that means "some
+kind of letter" makes the exam statistics meaningless, because a thank-you
+note and a job application would be counted as the same thing.
 """
 from __future__ import annotations
 
+import json
+import pathlib
 import re
+
+_HERE = pathlib.Path(__file__).resolve().parent
+REVIEWED_FILE = _HERE / "exam_reviewed.json"
+
+# The 10 practical genres the handout teaches + 介绍信, which the handout's own
+# exam history cites (四川 2022) even though it has no template chapter.
+PRACTICAL_GENRES = [
+    "invitation", "application", "notice", "speech", "suggestion",
+    "recommendation", "thanks", "apology", "complaint", "help", "introduction",
+]
+# A task that is not essay writing at all (résumé, form filling).
+OTHER_GENRE = "other"
+
+
+def load_reviewed() -> dict[str, dict]:
+    """task id -> {genre, reason} for every hand-reviewed task."""
+    if not REVIEWED_FILE.exists():
+        return {}
+    rows = json.loads(REVIEWED_FILE.read_text(encoding="utf-8"))
+    return {r["id"]: r for r in rows}
+
+
+def reviewed_genre(task_id: str, reviewed: dict[str, dict]) -> tuple[str, str]:
+    """Return (genre or "", reason) from the review table; ("", "") if unreviewed."""
+    row = reviewed.get(task_id)
+    if not row:
+        return "", ""
+    return row["genre"], row.get("reason", "")
 
 # ---------------------------------------------------------------- genre rules
 # "strong" cues name the genre outright ("写一封邀请信"); generic cues like
@@ -27,7 +69,6 @@ GENRE_RULES: list[tuple[str, str, list[str]]] = [
     ("suggestion", "practical", [r"写一封建议信", r"建议信", r"给.{0,6}建议", r"询问你的建议"]),
     ("introduction", "practical", [r"介绍信", r"介绍.{0,10}景点", r"介绍.{0,10}(景区|名胜|地方)", r"推荐.{0,4}景点", r"景点介绍", r"推荐游览"]),
     ("notice", "practical", [r"通知", r"启事"]),
-    ("letter", "practical", [r"书信", r"一封信", r"写封信", r"回信", r"邮件", r"email", r"E-mail", r"投稿", r"写信", r"短信", r"给.{0,8}写", r"回复.{0,8}邮件"]),
 ]
 
 # Argument subtypes, matched on the prompt outline.
@@ -120,8 +161,36 @@ def clean_outline(outline: list[str]) -> list[str]:
     return cleaned
 
 
-def classify(prompt: str, outline: list[str]) -> tuple[str, str]:
-    """Return (genre, kind) for one task prompt."""
+KIND_BY_GENRE: dict[str, str] = {g: "practical" for g in PRACTICAL_GENRES}
+KIND_BY_GENRE[OTHER_GENRE] = "other"
+KIND_BY_GENRE["unsorted"] = "other"
+
+
+def kind_of(genre: str) -> str:
+    """practical / argument / other for a genre id."""
+    if genre in KIND_BY_GENRE:
+        return KIND_BY_GENRE[genre]
+    return "argument"
+
+
+def classify(prompt: str, outline: list[str], task_id: str = "") -> tuple[str, str]:
+    """Return (genre, kind) for one task prompt.
+
+    The hand-reviewed verdict wins when the task has one. Otherwise the keyword
+    rules run; a task they cannot place comes back as "unsorted" so that
+    scripts/audit_exam_genre.py lists it for review.
+    """
+    reviewed = load_reviewed()
+    return classify_with(prompt, outline, task_id, reviewed)
+
+
+def classify_with(
+    prompt: str, outline: list[str], task_id: str, reviewed: dict[str, dict]
+) -> tuple[str, str]:
+    genre, _ = reviewed_genre(task_id, reviewed)
+    if genre:
+        return genre, kind_of(genre)
+
     p = prompt.replace("　", " ")
     statement = p
     if outline:
@@ -139,7 +208,30 @@ def classify(prompt: str, outline: list[str]) -> tuple[str, str]:
     for sub, keys in ARGUMENT_RULES:
         if any(re.search(k, p) for k in keys):
             return sub, "argument"
+    # A paper that mentions no genre cue and no argument cue is almost always an
+    # essay topic (my hobby, my plan); label it as a generic argument essay and
+    # let the audit flag it. It must NOT become a catch-all "letter".
     return "argument", "argument"
+
+
+def analyze(prompt: str, task_id: str = "", reviewed: dict[str, dict] | None = None) -> dict:
+    """All the fields read out of one task statement."""
+    if reviewed is None:
+        reviewed = load_reviewed()
+    outline = clean_outline(extract_outline(prompt))
+    genre, kind = classify_with(prompt, outline, task_id, reviewed)
+    _, reason = reviewed_genre(task_id, reviewed)
+    m = WORD_LIMIT.search(prompt)
+    return {
+        "genre": genre,
+        "kind": kind,
+        "genreReason": reason,
+        "outline": outline,
+        "wordLimit": m.group(1) if m else "",
+        "givenOpening": extract_given_opening(prompt),
+        "hints": extract_hints(prompt),
+        "hasGivenOpening": bool(GIVEN_OPENING_MARK.search(prompt)),
+    }
 
 
 def extract_given_opening(prompt: str) -> str:
@@ -172,17 +264,129 @@ def extract_hints(prompt: str) -> list[str]:
     return hints
 
 
-def analyze(prompt: str) -> dict:
-    """All the fields read out of one task statement."""
-    outline = clean_outline(extract_outline(prompt))
-    genre, kind = classify(prompt, outline)
-    m = WORD_LIMIT.search(prompt)
+
+# ---------------------------------------------------------------- prompt text
+# The fields below turn a raw paper into what the site shows. They live here, not
+# in build_exam_prompts.py, because the exam statistics need the same title and
+# task text: the evidence under a chart bar must be the very text the learner
+# sees when they open that task.
+
+GENRE_LABEL = {
+    "invitation": "邀请信",
+    "complaint": "投诉信",
+    "apology": "道歉信",
+    "thanks": "感谢信",
+    "help": "求助信",
+    "recommendation": "推荐信",
+    "application": "申请信",
+    "suggestion": "建议信",
+    "introduction": "介绍信",
+    "speech": "演讲稿",
+    "notice": "通知",
+    "argument": "议论文",
+    "opinion": "观点选择型议论文",
+    "cause": "原因分析型议论文",
+    "pros-cons": "利弊型议论文",
+    "problem-solution": "问题解决型议论文",
+    "proverb": "谚语类议论文",
+    "picture-chart": "图片图表类议论文",
+    "narrative": "记叙类议论文",
+    OTHER_GENRE: "简历 / 表格",
+}
+
+# Cue words that hint the genre, used to build a readable Chinese title.
+TITLE_CUE = [
+    ("invitation", "邀请"),
+    ("complaint", "投诉"),
+    ("apology", "道歉"),
+    ("thanks", "感谢"),
+    ("help", "求助"),
+    ("recommendation", "推荐"),
+    ("application", "申请"),
+    ("suggestion", "建议"),
+    ("introduction", "介绍"),
+    ("speech", "演讲"),
+    ("notice", "通知"),
+]
+
+PRONOUN = re.compile(r"(你|我|他|她|他们|她们|我们|您|某人)")
+
+
+def strip_directions(prompt: str) -> str:
+    """Remove the English boilerplate "Directions: ..." so the Chinese statement stands alone."""
+    out = []
+    for line in prompt.split("\n"):
+        s = line.strip()
+        if re.match(r"^Directions?\s*[:：]", s, re.I):
+            continue
+        out.append(line)
+    text = "\n".join(out).strip()
+    # Drop a leading question number like "46. "
+    text = re.sub(r"^\s*\d{2,3}\.\s*", "", text)
+    return text
+
+
+def extract_topic(prompt: str) -> str:
+    """Best-effort topic phrase. Returns "" when nothing can be read out of the text."""
+    m = re.search(r"(?:主题为|题为|题目是|以)\s*[“\"']([^”\"']{2,40})[”\"']", prompt)
+    if m:
+        return m.group(1)
+    m = re.search(r"[“\"']([^”\"']{2,24})[”\"']", prompt)
+    if m and re.search(r"[一-鿿]", m.group(1)):
+        return m.group(1)
+    m = re.search(r"(?:举办|组织|进行|举行)(?:的)?([^，。；,;]{2,12}?(?:会|活动|比赛|晚会|讲座|仪式|课程))", prompt)
+    if m:
+        act = m.group(1).strip("的")
+        if not PRONOUN.search(act):
+            return act
+    return ""
+
+
+def build_title(genre: str, prompt: str) -> str:
+    """Title = genre label (+ topic when the paper names one)."""
+    cue = ""
+    for g, word in TITLE_CUE:
+        if genre == g:
+            cue = word
+            break
+    if not cue:
+        return GENRE_LABEL.get(genre, genre)
+    base = f"{cue}信" if cue in ("邀请", "投诉", "道歉", "感谢", "求助", "推荐", "申请", "建议", "介绍") else cue
+
+    topic = extract_topic(prompt)
+    if topic and topic not in base and len(topic) <= 20:
+        return f"{base}：{topic}"
+    return base
+
+
+# A requirement line that is a writing instruction rather than a content point.
+NOT_A_CONTENT_POINT = re.compile(r"^(字数|词数|可以适当|适当增加|请适当|行文|不得|注意|请注意|请用|格式|必须)")
+
+
+def split_task(t: dict) -> dict:
+    """The paper as PracticePrompt-shaped fields: title, scenario, requirements, word limit.
+
+    `t` is a bank task merged with analyze(); nothing here is hand-written.
+    """
+    scenario = strip_directions(t["prompt"])
+    # The Chinese statement = everything before the numbered outline.
+    head = scenario
+    for line in scenario.split("\n"):
+        s = line.strip()
+        if NUMBERED.match(QUESTION_NO.sub("", s)):
+            head = scenario[: scenario.find(line)]
+            break
+    head = head.strip()
+    word = t["wordLimit"]
     return {
-        "genre": genre,
-        "kind": kind,
-        "outline": outline,
-        "wordLimit": m.group(1) if m else "",
-        "givenOpening": extract_given_opening(prompt),
-        "hints": extract_hints(prompt),
-        "hasGivenOpening": bool(GIVEN_OPENING_MARK.search(prompt)),
+        "id": f"exam-{t['id']}",
+        "province": t["province"],
+        "year": t["year"],
+        "genre": t["genre"],
+        "title": build_title(t["genre"], t["prompt"]),
+        "scenario": head,
+        "requirements": [r for r in t["outline"] if not NOT_A_CONTENT_POINT.match(r)],
+        "hints": t["hints"],
+        "wordLimit": f"约 {word} 词" if word else "100 词左右",
+        "givenOpening": t["givenOpening"],
     }

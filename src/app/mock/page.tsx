@@ -1,13 +1,19 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangle, Check, Clock, FilePen, History, Library, RotateCcw, Send, X } from "lucide-react";
 import { GenreSwitcher } from "@/components/writing/genre-switcher";
 import { Loading, PageHead } from "@/components/writing/page-head";
 import { AiPolishPanel } from "@/components/writing/ai-polish-panel";
 import { Button } from "@/components/ui/button";
-import { fetchMany, GENRE_ORDER, countWords, dataUrl, splitParagraphs } from "@/lib/writing";
-import { fetchExamBank, type ExamPrompt } from "@/lib/writing/exam-bank";
+import { BASE_PATH, fetchMany, GENRE_ORDER, countWords, dataUrl, splitParagraphs } from "@/lib/writing";
+import {
+  EXAM_GENRE_LABEL,
+  PRACTICAL_GENRES,
+  fetchExamBank,
+  type ExamPrompt,
+} from "@/lib/writing/exam-bank";
 import { STORAGE_KEYS, usePersistentState } from "@/lib/storage";
 import type { GenreData, GenreId, PracticePrompt } from "@/lib/writing";
 import { cn } from "@/lib/utils";
@@ -42,9 +48,11 @@ export interface MockRecord {
     words: number;
     seconds: number;
     paragraphs: number;
-    pass: boolean[];
-    high: boolean[];
-    text: string;
+  pass: boolean[];
+  high: boolean[];
+  text: string;
+  /** For real-exam papers: the paper's own model answer, shown after 交卷 */
+  essayParagraphs?: string[];
 }
 
 /** A real-exam task, reshaped into the same shape the writer consumes. */
@@ -59,13 +67,44 @@ function examToPrompt(p: ExamPrompt): PracticePrompt {
         hints: p.hints,
         wordLimit: p.wordLimit,
         givenOpening: p.givenOpening || undefined,
+        genreId: p.genre,
+        essayParagraphs: p.essayParagraphs,
     };
+}
+
+/** A small toggle used by the 真题 type / province filters. */
+function FilterChip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+    return (
+        <button
+            type="button"
+            onClick={onClick}
+            aria-pressed={active}
+            className={cn(
+                "h-8 rounded-[var(--radius-md)] px-3 text-xs font-bold transition-colors",
+                active ? "bg-primary text-white" : "bg-muted text-muted-foreground hover:text-foreground",
+            )}
+        >
+            {children}
+        </button>
+    );
 }
 
 type Stage = "pick" | "write" | "review";
 type Source = "handout" | "exam";
 
 export default function MockPage() {
+  // useSearchParams() opts the page into client-side rendering; a static export
+  // needs the boundary so prerendering does not bail out.
+  return (
+    <Suspense fallback={null}>
+      <MockPageBody />
+    </Suspense>
+  );
+}
+
+function MockPageBody() {
+    const router = useRouter();
+    const params = useSearchParams();
     const [genres, setGenres] = useState<GenreData[] | null>(null);
     const [genreId, setGenreId] = useState<GenreId>("invitation");
     const [stage, setStage] = useState<Stage>("pick");
@@ -74,7 +113,29 @@ export default function MockPage() {
     const [reviewing, setReviewing] = useState<string | null>(null);
     const [source, setSource] = useState<Source>("handout");
     const [examTasks, setExamTasks] = useState<ExamPrompt[] | null>(null);
-    const [examProvince, setExamProvince] = useState("四川");
+    // The exam list filters by its own genre, not by the handout's GenreSwitcher:
+    // 介绍信 is a real-exam genre with no handout chapter, so it has no tab there.
+    const [examGenre, setExamGenre] = useState<string>("");
+    const [examProvince, setExamProvince] = useState("全部");
+
+    // The 真题考情 page links here as /mock/?source=exam&genre=…&task=… so a
+    // bar's "去练习" lands on that genre, and a single paper's link opens it.
+    const linkTaskId = params.get("task");
+    const consumedLink = useRef(false);
+    useEffect(() => {
+        if (params.get("source") === "exam") setSource("exam");
+        const g = params.get("genre");
+        if (g && (PRACTICAL_GENRES as readonly string[]).includes(g)) setExamGenre(g);
+    }, [params]);
+    useEffect(() => {
+        if (!linkTaskId || consumedLink.current || !examTasks) return;
+        const hit = examTasks.find((p) => p.id === linkTaskId);
+        if (!hit) return;
+        consumedLink.current = true;
+        start(examToPrompt(hit));
+        // Drop the query so a refresh does not reopen the same paper.
+        router.replace(`${BASE_PATH}/mock/`, { scroll: false });
+    }, [linkTaskId, examTasks, router]);
 
     useEffect(() => {
         fetchMany(GENRE_ORDER).then(setGenres).catch(() => toast.error("加载失败"));
@@ -89,19 +150,23 @@ export default function MockPage() {
 
     const genre = genres?.find((g) => g.meta.id === genreId);
 
-    /** Real papers whose genre matches the handout genre currently selected. */
+    /** Real papers of the selected exam genre (all genres when examGenre is ""). */
     const examPrompts = useMemo(() => {
         if (!examTasks) return [];
-        const labelMap: Record<string, string> = {
-            invitation: "invitation", letter: "letter", notice: "notice", speech: "speech",
-            application: "application", suggestion: "suggestion", recommendation: "recommendation",
-            thanks: "thanks", apology: "apology", complaint: "complaint", help: "help",
-        };
-        const target = labelMap[genreId];
-        let list = examTasks.filter((p) => (target ? p.genre === target : true));
+        let list = examGenre ? examTasks.filter((p) => p.genre === examGenre) : examTasks;
         if (examProvince !== "全部") list = list.filter((p) => p.province === examProvince);
         return list.sort((a, b) => Number(b.year) - Number(a.year));
-    }, [examTasks, genreId, examProvince]);
+    }, [examTasks, examGenre, examProvince]);
+
+    /** Provinces that actually have papers in the current genre, with counts. */
+    const examProvinces = useMemo(() => {
+        const m = new Map<string, number>();
+        for (const p of examTasks ?? []) {
+            if (examGenre && p.genre !== examGenre) continue;
+            m.set(p.province, (m.get(p.province) ?? 0) + 1);
+        }
+        return [...m.entries()].sort((a, b) => b[1] - a[1]);
+    }, [examTasks, examGenre]);
 
     const start = (p: PracticePrompt) => {
         setPrompt(p);
@@ -109,7 +174,11 @@ export default function MockPage() {
     };
 
     const submit = (r: MockRecord) => {
-        setRecords((s) => [r, ...s].slice(0, 50));
+        // Keep the paper's own model answer with the record, so 对照范文 after
+        // 交卷 shows the real paper's essay instead of looking up a handout one.
+        const essay = prompt?.essayParagraphs;
+        const rec = essay?.length ? { ...r, essayParagraphs: essay } : r;
+        setRecords((s) => [rec, ...s].slice(0, 50));
         setReviewing(r.id);
         setStage("review");
         toast.success("已交卷，请逐项自评");
@@ -170,31 +239,41 @@ export default function MockPage() {
 
                     {source === "exam" ? (
                         <>
-                            <div className="mt-4 flex flex-wrap items-center gap-2">
-                                <span className="text-xs font-bold text-muted-foreground">省份</span>
-                                {["四川", "全部"].map((p) => (
-                                    <button
-                                        key={p}
-                                        type="button"
-                                        onClick={() => setExamProvince(p)}
-                                        aria-pressed={examProvince === p}
-                                        className={cn(
-                                            "h-8 rounded-[var(--radius-md)] px-3.5 text-xs font-bold transition-colors",
-                                            examProvince === p ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground hover:text-foreground",
-                                        )}
-                                    >
-                                        {p}
-                                    </button>
-                                ))}
-                                <span className="ml-auto text-xs text-muted-foreground">
-                                    {examPrompts.length} 道应用文真题
-                                </span>
-                            </div>
+                            <section className="surface mt-4 p-4" data-testid="exam-filters">
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <span className="text-xs font-bold text-muted-foreground">类型</span>
+                                    <FilterChip active={examGenre === ""} onClick={() => setExamGenre("")}>
+                                        全部 {examTasks?.length ?? ""}
+                                    </FilterChip>
+                                    {PRACTICAL_GENRES.map((g) => {
+                                        const n = examTasks?.filter((p) => p.genre === g).length ?? 0;
+                                        return (
+                                            <FilterChip key={g} active={examGenre === g} onClick={() => setExamGenre(g)}>
+                                                {EXAM_GENRE_LABEL[g]} {n}
+                                            </FilterChip>
+                                        );
+                                    })}
+                                </div>
+                                <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-border/60 pt-2.5">
+                                    <span className="text-xs font-bold text-muted-foreground">省份</span>
+                                    <FilterChip active={examProvince === "全部"} onClick={() => setExamProvince("全部")}>
+                                        全部
+                                    </FilterChip>
+                                    {examProvinces.map(([p, n]) => (
+                                        <FilterChip key={p} active={examProvince === p} onClick={() => setExamProvince(p)}>
+                                            {p} {n}
+                                        </FilterChip>
+                                    ))}
+                                </div>
+                            </section>
 
-                            <section className="surface mt-4 p-5">
-                                <h2 className="text-base font-black">历年真题 · 应用文</h2>
+                            <section className="surface mt-4 p-5" data-testid="exam-list">
+                                <h2 className="text-base font-black">
+                                    历年真题 · {examGenre ? EXAM_GENRE_LABEL[examGenre] : "应用文"}
+                                    {examProvince !== "全部" ? ` · ${examProvince}` : ""}
+                                </h2>
                                 <p className="mt-1 text-xs text-muted-foreground">
-                                    题目与范文都逐字来自各省历年真题（{examPrompts.length} 道）。
+                                    题目与范文都逐字来自各省历年真题，当前 {examPrompts.length} 道。每道题都标了归入这一类的依据。
                                 </p>
                                 {!examTasks ? (
                                     <Loading />
@@ -204,6 +283,7 @@ export default function MockPage() {
                                             <button
                                                 key={p.id}
                                                 type="button"
+                                                data-task={p.id}
                                                 onClick={() => start(examToPrompt(p))}
                                                 className="rounded-2xl border border-border bg-background p-4 text-left transition-colors hover:border-primary/50 hover:bg-secondary/30"
                                             >
@@ -212,12 +292,17 @@ export default function MockPage() {
                                                         <span className="chip bg-primary text-white">四川真题</span>
                                                     ) : null}
                                                     <span className="chip chip-role">{p.source}</span>
-                                                    <span className="chip chip-role">{p.genreLabel}</span>
+                                                    {!examGenre ? <span className="chip chip-role">{p.genreLabel}</span> : null}
                                                 </div>
                                                 <div className="mt-2 text-[15px] font-extrabold">{p.title}</div>
                                                 <div className="mt-1 line-clamp-2 text-sm text-muted-foreground">
                                                     {p.scenario.replace(/\n/g, " ")}
                                                 </div>
+                                                {p.genreReason ? (
+                                                    <div className="mt-1.5 text-[11px] text-muted-foreground">
+                                                        归类依据：{p.genreReason}
+                                                    </div>
+                                                ) : null}
                                             </button>
                                         ))}
                                     </div>
@@ -264,8 +349,14 @@ export default function MockPage() {
                         </section>
                     ) : null}
                 </>
-            ) : stage === "write" && prompt && genre ? (
-                <Writer key={prompt.id} genre={genre} prompt={prompt} onAbort={() => setStage("pick")} onSubmit={submit} />
+            ) : stage === "write" && prompt ? (
+                <Writer
+                    key={prompt.id}
+                    genreId={prompt.genreId ?? genreId}
+                    prompt={prompt}
+                    onAbort={() => setStage("pick")}
+                    onSubmit={submit}
+                />
             ) : reviewing ? (
                 <ReviewView
                     record={records.find((r) => r.id === reviewing)!}
@@ -279,7 +370,7 @@ export default function MockPage() {
     );
 }
 
-function Writer({ genre, prompt, onAbort, onSubmit }: { genre: GenreData; prompt: PracticePrompt; onAbort: () => void; onSubmit: (r: MockRecord) => void }) {
+function Writer({ genreId, prompt, onAbort, onSubmit }: { genreId: string; prompt: PracticePrompt; onAbort: () => void; onSubmit: (r: MockRecord) => void }) {
     const [text, setText] = useState("");
     const [left, setLeft] = useState(LIMIT_SECONDS);
     const [confirmAbort, setConfirmAbort] = useState(false);
@@ -311,7 +402,7 @@ function Writer({ genre, prompt, onAbort, onSubmit }: { genre: GenreData; prompt
             id: `${Date.now()}`,
             ts: Date.now(),
             promptId: prompt.id,
-            genreId: genre.meta.id,
+            genreId,
             title: prompt.title,
             source: prompt.source,
             words,
@@ -476,19 +567,34 @@ function ReviewView({ record, onChange, onClose }: { record: MockRecord; onChang
 }
 
 function EssayForPrompt({ record }: { record: MockRecord }) {
-    const [essay, setEssay] = useState<{ en: string; zh: string }[] | null>(null);
+    const [handout, setHandout] = useState<{ en: string; zh: string }[] | null>(null);
     useEffect(() => {
+        // A real-exam paper carries its own model answer; nothing to look up.
+        if (record.essayParagraphs?.length) return;
         fetch(dataUrl(record.genreId)).then((r) => r.json()).then((g) => {
-            setEssay(g.essays.find((e: { promptId: string }) => e.promptId === record.promptId)?.paragraphs ?? []);
+            setHandout(g.essays.find((e: { promptId: string }) => e.promptId === record.promptId)?.paragraphs ?? []);
         });
-    }, [record.genreId, record.promptId]);
-    if (!essay) return null;
-    if (!essay.length) return <p className="mt-3 text-xs text-muted-foreground">这道题没有范文。</p>;
+    }, [record.genreId, record.promptId, record.essayParagraphs]);
+
+    if (record.essayParagraphs?.length) {
+        return (
+            <div className="mt-4 rounded-2xl border border-border p-4" data-testid="exam-model-essay">
+                <div className="mb-2 text-xs font-extrabold uppercase tracking-wider text-muted-foreground">真题范文</div>
+                <div className="space-y-2">
+                    {record.essayParagraphs.map((p, i) => (
+                        <p key={i} className="en-text text-sm">{p}</p>
+                    ))}
+                </div>
+            </div>
+        );
+    }
+    if (!handout) return null;
+    if (!handout.length) return <p className="mt-3 text-xs text-muted-foreground">这道题没有范文。</p>;
     return (
         <div className="mt-4 rounded-2xl border border-border p-4">
             <div className="mb-2 text-xs font-extrabold uppercase tracking-wider text-muted-foreground">范文</div>
             <div className="space-y-2">
-                {essay.map((p, i) => (
+                {handout.map((p, i) => (
                     <div key={i}><p className="en-text text-sm">{p.en}</p>{p.zh ? <p className="text-xs text-muted-foreground">{p.zh}</p> : null}</div>
                 ))}
             </div>

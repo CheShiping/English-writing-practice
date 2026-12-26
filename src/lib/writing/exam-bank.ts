@@ -1,25 +1,24 @@
 /**
- * Real-exam bank: every practical-writing task from the 23 province paper sets in
- * docx/英语真题Word, plus the cross-province statistics that drive AI generation.
+ * Real-exam bank: every writing task from the 23 province paper sets in
+ * docx/英语真题Word, plus the cross-province statistics shown on 真题考情.
  *
  * All content is extracted by scripts/extract_exam_bank.py →
  * scripts/classify_exam_tasks.py → scripts/build_exam_prompts.py. Nothing here is
  * hand-written English.
+ *
+ * Genre verdicts for 应用文 come from scripts/exam_reviewed.json (read by hand,
+ * with a reason per task); scripts/audit_exam_genre.py fails the build if a
+ * practical task has no verdict. There is no catch-all "letter" genre.
  */
 
+/** The 11 practical genres the chart shows: the handout's 10 + 介绍信. */
+export const PRACTICAL_GENRES = [
+  "invitation", "application", "notice", "speech", "suggestion",
+  "recommendation", "thanks", "apology", "complaint", "help", "introduction",
+] as const;
+
 export type ExamGenre =
-  | "invitation"
-  | "complaint"
-  | "apology"
-  | "thanks"
-  | "help"
-  | "recommendation"
-  | "application"
-  | "suggestion"
-  | "introduction"
-  | "speech"
-  | "notice"
-  | "letter"
+  | (typeof PRACTICAL_GENRES)[number]
   | "argument"
   | "opinion"
   | "cause"
@@ -27,7 +26,36 @@ export type ExamGenre =
   | "problem-solution"
   | "proverb"
   | "picture-chart"
-  | "narrative";
+  | "narrative"
+  | "other";
+
+/** Display name of a genre id, shared by the chart and the practice list. */
+export const EXAM_GENRE_LABEL: Record<string, string> = {
+  invitation: "邀请信",
+  application: "申请信",
+  notice: "通知",
+  speech: "演讲稿",
+  suggestion: "建议信",
+  recommendation: "推荐信",
+  thanks: "感谢信",
+  apology: "道歉信",
+  complaint: "投诉信",
+  help: "求助信",
+  introduction: "介绍信",
+  argument: "议论文",
+  opinion: "观点选择型议论文",
+  cause: "原因分析型议论文",
+  "pros-cons": "利弊型议论文",
+  "problem-solution": "问题解决型议论文",
+  proverb: "谚语类议论文",
+  "picture-chart": "图片图表类议论文",
+  narrative: "记叙类议论文",
+  other: "简历 / 表格",
+};
+
+export function isPracticalGenre(g: string): boolean {
+  return (PRACTICAL_GENRES as readonly string[]).includes(g);
+}
 
 export interface ExamPrompt {
   id: string;
@@ -35,7 +63,9 @@ export interface ExamPrompt {
   year: string;
   genre: ExamGenre;
   genreLabel: string;
-  kind: "practical" | "argument";
+  kind: "practical" | "argument" | "other";
+  /** Why this task was put in its genre — the evidence behind the chart */
+  genreReason: string;
   source: string;
   isSichuanReal: boolean;
   title: string;
@@ -59,19 +89,39 @@ export interface ExamBank {
   prompts: ExamPrompt[];
 }
 
+/** One task listed under a chart bar: enough to judge the verdict and to practise it. */
+export interface ExamTaskEvidence {
+  id: string;
+  province: string;
+  year: string;
+  genre: string;
+  genreLabel: string;
+  kind: "practical" | "argument" | "other";
+  title: string;
+  scenario: string;
+  requirements: string[];
+  wordLimit: string;
+  genreReason: string;
+  source: string;
+}
+
 export interface ExamGenreStat {
   count: number;
-  kind: "practical" | "argument";
+  kind: "practical" | "argument" | "other";
+  label: string;
   provinces: number;
   topProvinces: [string, number][];
   years: string[];
   latestYear: string;
+  /** The tasks that make up `count`, newest paper first */
+  tasks: ExamTaskEvidence[];
 }
 
 export interface ExamProvinceStat {
   total: number;
   practical: number;
   argument: number;
+  other: number;
   practicalRatio: number;
   genres: [string, number][];
   years: string[];
@@ -80,6 +130,8 @@ export interface ExamProvinceStat {
 export interface ExamStats {
   source: string;
   totalTasks: number;
+  essayTasks: number;
+  otherTasks: number;
   provinces: number;
   byGenre: Record<string, ExamGenreStat>;
   byProvince: Record<string, ExamProvinceStat>;
@@ -94,11 +146,6 @@ export interface ExamStats {
     最常见词数要求: [string, number][];
     "平均题面长度(字)": number;
   };
-}
-
-export interface ExamTask extends ExamPrompt {
-  /** Only populated in the raw stats file, not in the prompt file */
-  raw?: string;
 }
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";

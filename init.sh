@@ -26,6 +26,8 @@ echo
 
 echo "=== 2/5 内容门禁（英文必须来自 docx 提取，禁止手抄） ==="
 python scripts/audit_data.py || python3 scripts/audit_data.py
+# Every 应用文 真题 must have a hand-reviewed genre: no catch-all "letter" bucket.
+python scripts/audit_exam_genre.py
 echo
 
 echo "=== 3/5 类型检查 ==="

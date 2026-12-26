@@ -1,11 +1,1940 @@
 {
   "source": "docx/英语真题Word（StudyFlow 专升本真题题库导出）",
   "totalTasks": 191,
+  "essayTasks": 189,
+  "otherTasks": 2,
   "provinces": 23,
   "byGenre": {
+    "invitation": {
+      "count": 15,
+      "kind": "practical",
+      "label": "邀请信",
+      "provinces": 10,
+      "topProvinces": [
+        [
+          "广东",
+          3
+        ],
+        [
+          "四川",
+          2
+        ],
+        [
+          "安徽",
+          2
+        ],
+        [
+          "山西",
+          2
+        ],
+        [
+          "内蒙古",
+          1
+        ],
+        [
+          "海南",
+          1
+        ]
+      ],
+      "years": [
+        "2026",
+        "2025",
+        "2024",
+        "2023",
+        "2022",
+        "2020",
+        "2018"
+      ],
+      "latestYear": "2026",
+      "tasks": [
+        {
+          "id": "exam-山西-2026",
+          "province": "山西",
+          "year": "2026",
+          "genre": "invitation",
+          "title": "邀请信",
+          "scenario": "作文题目： 假如你是李华,学生会正逢广大学子毕业时期,写信邀请班主任参加毕业晚会。开头结尾已给出,内容要点包括:",
+          "requirements": [
+            "晚会举办的时间、地点;",
+            "晚会的节目;",
+            "表示强烈的邀请之情。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "邀请信",
+          "kind": "practical",
+          "source": "山西 2026 真题",
+          "genreReason": "写信邀请班主任参加毕业晚会"
+        },
+        {
+          "id": "exam-内蒙古-2025",
+          "province": "内蒙古",
+          "year": "2025",
+          "genre": "invitation",
+          "title": "邀请信",
+          "scenario": "假如你是Lily,请你写一封信邀请Amy来参加生日派对；内容包括：",
+          "requirements": [
+            "时间：周日下午6点(Sunday,6:00pm)",
+            "地点：阳光公寓601房间(Room601,Sunshine Apartment)",
+            "活动内容：eat cakes,play games,watch a movie要求：50词左右。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "邀请信",
+          "kind": "practical",
+          "source": "内蒙古 2025 真题",
+          "genreReason": "邀请 Amy 来参加生日派对"
+        },
+        {
+          "id": "exam-安徽-2025",
+          "province": "安徽",
+          "year": "2025",
+          "genre": "invitation",
+          "title": "邀请信",
+          "scenario": "假定你是王华，你所在的学校将举办英语文化节 (English Culture Festival)，拟邀请外教 Mr. Smith 做讲座，请你用英语写一封邀请信。",
+          "requirements": [
+            "介绍文化节内容",
+            "邀请原因",
+            "期待回复"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "邀请信",
+          "kind": "practical",
+          "source": "安徽 2025 真题",
+          "genreReason": "拟邀请外教 Mr. Smith 在英语文化节做讲座"
+        },
+        {
+          "id": "exam-海南-2025",
+          "province": "海南",
+          "year": "2025",
+          "genre": "invitation",
+          "title": "邀请信",
+          "scenario": "假如你是李华，是新兴职业学院的学生会主席，你们学校的啦啦操社团(Cheerleading Club)正在招募(recruit)新成员，请你根据以下要点提示给交换生Catherine 写一封电子邮件，邀请她加入。\n\n内容包括：",
+          "requirements": [
+            "写信的目的",
+            "拟开展的活动",
+            "报名方式和截止日期"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "邀请信",
+          "kind": "practical",
+          "source": "海南 2025 真题",
+          "genreReason": "邀请交换生 Catherine 加入啦啦操社团"
+        },
+        {
+          "id": "exam-湖北-2025",
+          "province": "湖北",
+          "year": "2025",
+          "genre": "invitation",
+          "title": "邀请信",
+          "scenario": "国外某音乐团想参加2025年在东湖举行的音乐节，你作为组委会的工作人员李华，请给他们写信包含以下内容：",
+          "requirements": [
+            "表示欢迎；",
+            "音乐节在",
+            "18-",
+            "20举行",
+            "让他们准备2-3个节目进行表演。"
+          ],
+          "hints": [],
+          "wordLimit": "约 40 词",
+          "givenOpening": "",
+          "genreLabel": "邀请信",
+          "kind": "practical",
+          "source": "湖北 2025 真题",
+          "genreReason": "音乐节组委会致国外音乐团：表示欢迎并请其准备节目"
+        },
+        {
+          "id": "exam-辽宁-2025",
+          "province": "辽宁",
+          "year": "2025",
+          "genre": "invitation",
+          "title": "邀请信：校园嘉年华",
+          "scenario": "假设你是校学生会主席李华，写一封邀请函给留学生院的学生会主席 Mike。邀请全校的留学生参加“校园嘉年华”活动。",
+          "requirements": [
+            "内容包括：",
+            "说明活动目的：让全校学生了解校园文化，增进友谊。",
+            "介绍校园嘉年华的主要活动内容：校园文化展、品尝中国美食、才艺表演等。",
+            "活动时间和地点：下周日下午1点；校园内。",
+            "诚挚邀请留学生的积极参与。",
+            "写作要求：",
+            "符合应用文的写作基本格式。",
+            "作文中不得出现任何考生本人真实信息。",
+            "参考词汇与短语：",
+            "校园嘉年华 Campus Carnival",
+            "学生会主席 President of the Student Union",
+            "校园文化展 Campus Culture Exhibition",
+            "才艺表演 talent show"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "邀请信",
+          "kind": "practical",
+          "source": "辽宁 2025 真题",
+          "genreReason": "邀请函：邀请全校留学生参加校园嘉年华"
+        },
+        {
+          "id": "exam-四川-2024",
+          "province": "四川",
+          "year": "2024",
+          "genre": "invitation",
+          "title": "邀请信：国际交流会",
+          "scenario": "假设你是学生会主席李夏，请你用英文写一封电子邮件，邀请 Smith 教授出席你们学校举办的国际交流会的开幕式并参加这场活动，需要包括以下内容：",
+          "requirements": [
+            "介绍活动的时间、地点；",
+            "说明活动简介和注意事项。"
+          ],
+          "hints": [
+            "opening ceremony, international, exchange"
+          ],
+          "wordLimit": "约 100 词",
+          "givenOpening": "Dear Prof. Smith,",
+          "genreLabel": "邀请信",
+          "kind": "practical",
+          "source": "四川 2024 真题",
+          "genreReason": "邀请 Smith 教授出席国际交流会开幕式并参加活动"
+        },
+        {
+          "id": "exam-山西-2024",
+          "province": "山西",
+          "year": "2024",
+          "genre": "invitation",
+          "title": "邀请信：保护环境",
+          "scenario": "说明：假定你是李平，你下周五邀请 Mr. Jackson 来你们学校举办一场讲座，主题“保护环境”。请给 Mr. Jackson 写一封邀请信。内容包括：",
+          "requirements": [
+            "邀请 Mr. Jackson 作讲座；",
+            "介绍讲座的主题为“保护环境”并具体说明；",
+            "告知他讲座的时间、地点等信息。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear Mr. Jackson,",
+          "genreLabel": "邀请信",
+          "kind": "practical",
+          "source": "山西 2024 真题",
+          "genreReason": "邀请 Mr. Jackson 来学校举办讲座"
+        },
+        {
+          "id": "exam-广东-2024",
+          "province": "广东",
+          "year": "2024",
+          "genre": "invitation",
+          "title": "邀请信：我眼中的中国",
+          "scenario": "你是李华。你校英语报在为外国交换生开展名为“我眼中的中国”征文比赛。请给你校交换生 Mark 写一封电子邮件，邀请他参赛，内容包括以下要点：",
+          "requirements": [
+            "活动介绍；",
+            "征文要求；",
+            "邀请参赛。"
+          ],
+          "hints": [
+            "writing contest (征文比赛)"
+          ],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "邀请信",
+          "kind": "practical",
+          "source": "广东 2024 真题",
+          "genreReason": "邀请交换生 Mark 参加“我眼中的中国”征文比赛"
+        },
+        {
+          "id": "exam-湖南-2024",
+          "province": "湖南",
+          "year": "2024",
+          "genre": "invitation",
+          "title": "邀请信",
+          "scenario": "假定你是湘江学院的肖潇，请你写一封邮件邀请你的外国朋友 David 来加入学校的龙舟队，请包含以下内容：",
+          "requirements": [
+            "龙舟队的基本信息（建立时间、目的以及人员构成）；",
+            "龙舟队计划开展的活动（如何训练及比赛、时间等）；"
+          ],
+          "hints": [],
+          "wordLimit": "约 80 词",
+          "givenOpening": "",
+          "genreLabel": "邀请信",
+          "kind": "practical",
+          "source": "湖南 2024 真题",
+          "genreReason": "邀请外国朋友 David 加入学校龙舟队"
+        },
+        {
+          "id": "exam-四川-2023",
+          "province": "四川",
+          "year": "2023",
+          "genre": "invitation",
+          "title": "邀请信：世界地球日",
+          "scenario": "假设你是李夏，请你用英文写一封信，邀请外教 Smith 教授参加你们班在“世界地球日”（4月22日）当天组织的登山活动，需要包括以下内容：",
+          "requirements": [
+            "活动目的；",
+            "活动时间和地点；"
+          ],
+          "hints": [
+            "World Earth Day 世界地球日",
+            "mountain climbing 登山",
+            "environment 环境"
+          ],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear Prof. Smith,",
+          "genreLabel": "邀请信",
+          "kind": "practical",
+          "source": "四川 2023 真题",
+          "genreReason": "邀请外教 Smith 教授参加世界地球日登山活动"
+        },
+        {
+          "id": "exam-黑龙江-2023",
+          "province": "黑龙江",
+          "year": "2023",
+          "genre": "invitation",
+          "title": "邀请信",
+          "scenario": "假如你是张华，计划和同学们去敬老院(Elderly Home)和老人们一起过国庆节。请给你的英国朋友 Alice 写一封邀请信，邀请他一同前往，要求字数在 80~120 之间。信的开头和结尾已经给出，不计入总字数。\n提示：",
+          "requirements": [
+            "说明出发及返回时间",
+            "集合地点",
+            "活动内容：包饺子、表演节目等 Dear Alice,"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear Alice,",
+          "genreLabel": "邀请信",
+          "kind": "practical",
+          "source": "黑龙江 2023 真题",
+          "genreReason": "邀请英国朋友 Alice 一同去敬老院过国庆节"
+        },
+        {
+          "id": "exam-广东-2022",
+          "province": "广东",
+          "year": "2022",
+          "genre": "invitation",
+          "title": "邀请信：主题班会",
+          "scenario": "你是班长李华。端午将至，你班计划举办主题班会。请给 Mr. Smith 写一封电子邮件邀请他参加，内容包括以下要点：",
+          "requirements": [
+            "时间：6月3日晚上8点；",
+            "地点：教学楼306课室；",
+            "主要活动：包粽子、朗诵诗歌、讲故事等。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "邀请信",
+          "kind": "practical",
+          "source": "广东 2022 真题",
+          "genreReason": "邀请 Mr. Smith 参加端午主题班会"
+        },
+        {
+          "id": "exam-安徽-2020",
+          "province": "安徽",
+          "year": "2020",
+          "genre": "invitation",
+          "title": "邀请信",
+          "scenario": "以 Zhang Wei 的名义给英国外教 Peter 写一封邀请信，邀请他暑假参观你的家乡。字数应为 120 个单词左右。注意书信的格式，不要用你的真实姓名。",
+          "requirements": [
+            "自我介绍及写信的目的；",
+            "简要介绍你的家乡及旅行安排；",
+            "期待对方接受邀请。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "邀请信",
+          "kind": "practical",
+          "source": "安徽 2020 真题",
+          "genreReason": "邀请外教 Peter 暑假参观家乡"
+        },
+        {
+          "id": "exam-广东-2018",
+          "province": "广东",
+          "year": "2018",
+          "genre": "invitation",
+          "title": "邀请信：一场毕业晚会",
+          "scenario": "假设你是李明，你们班将要举办一场毕业晚会，晚会节目丰富多彩，包括唱歌、跳舞、游戏等。时间：5月28日19:30；地点：教学楼502。届时班主任、任课老师和全体同学都来参加。拟邀请外教Robert参加，请你写一封邀请信，邀请他出席晚会，并欢迎他表演节目。",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "邀请信",
+          "kind": "practical",
+          "source": "广东 2018 真题",
+          "genreReason": "邀请外教 Robert 出席毕业晚会"
+        }
+      ]
+    },
+    "application": {
+      "count": 8,
+      "kind": "practical",
+      "label": "申请信",
+      "provinces": 8,
+      "topProvinces": [
+        [
+          "天津",
+          1
+        ],
+        [
+          "安徽",
+          1
+        ],
+        [
+          "山西",
+          1
+        ],
+        [
+          "广东",
+          1
+        ],
+        [
+          "福建",
+          1
+        ],
+        [
+          "贵州",
+          1
+        ]
+      ],
+      "years": [
+        "2025",
+        "2023",
+        "2022",
+        "2020"
+      ],
+      "latestYear": "2025",
+      "tasks": [
+        {
+          "id": "exam-天津-2025",
+          "province": "天津",
+          "year": "2025",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "You should write no less than 100 words in three paragraphs and you should base your composition on the outline given below in Chinese.\n一个外国人想找一个人帮他提升他的普通话水平，请你给他写一封信\n1 表达你的意愿，希望他选择你\n2 他选择你的原因",
+          "requirements": [
+            "你提议见面谈教学计划"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "天津 2025 真题",
+          "genreReason": "向外国人表达愿做其普通话老师、希望对方选择自己（自荐应聘）"
+        },
+        {
+          "id": "exam-山西-2025",
+          "province": "山西",
+          "year": "2025",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "假如你是毕业生李华，在网上看到某公司一则招聘信息，并对该公司翻译这一职位很感兴趣，因此向该公司经理写一封求职信。\n内容包括：",
+          "requirements": [
+            "你的优势和经历：",
+            "请求面试机会：",
+            "期待回复。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "山西 2025 真题",
+          "genreReason": "对翻译职位感兴趣，向公司经理写求职信"
+        },
+        {
+          "id": "exam-福建-2025",
+          "province": "福建",
+          "year": "2025",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "假设你是李华，你正在找工作。请根据下面的中文提示，写一封英文求职信。\n\n内容包括以下事项：",
+          "requirements": [
+            "你的竞争优势；",
+            "团队合作精神；",
+            "未来工作愿景。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "福建 2025 真题",
+          "genreReason": "写一封英文求职信"
+        },
+        {
+          "id": "exam-贵州-2025",
+          "province": "贵州",
+          "year": "2025",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "数博会“Big Data Expo”将于 2025 年 8 月在贵州贵阳举办。需要招募 50 名志愿者，假如你是张华，请写一封自荐信向组委会申请作为贵阳数博会的志愿者。\n\n写作要点：\n [1] 表明写信来意。\n [2] 简单介绍你的个人基本信息、工作以及学习经历。\n [3] 表达希望收到回信。\n\n注意：\n [1] 语言通顺，意思连贯，条理清楚，书写规范；\n [2] 词数：不少于 100 词。",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "贵州 2025 真题",
+          "genreReason": "写自荐信向数博会组委会申请做志愿者"
+        },
+        {
+          "id": "exam-安徽-2023",
+          "province": "安徽",
+          "year": "2023",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "假设你是王林，第 31 届世界大学生运动会(the 31st FISU World University Games) 将于今年七月在成都举办，组委会面向全球招募志愿者，你对这项活动很感兴趣，根据以下内容写一封申请信，不少于 120 词，开头和结尾已经写好，不算入字数。",
+          "requirements": [
+            "你对志愿者工作的认识；",
+            "你具备的优势；",
+            "如果被录取了，你会怎么做？ Dear Sir or Madam,"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "Dear Sir or Madam, Yours, Wang Lin",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "安徽 2023 真题",
+          "genreReason": "向大运会组委会写申请信申请志愿者"
+        },
+        {
+          "id": "exam-广东-2023",
+          "province": "广东",
+          "year": "2023",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "你是李华。Mr. Smith 要帮他女儿找一个中文家教。请给他写一封电子邮件应聘，内容包括以下要点：",
+          "requirements": [
+            "自我介绍；",
+            "自荐理由；",
+            "希望得到这份工作。"
+          ],
+          "hints": [
+            "tutor(家教)"
+          ],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "广东 2023 真题",
+          "genreReason": "给 Mr. Smith 写邮件应聘中文家教"
+        },
+        {
+          "id": "exam-黑龙江-2022",
+          "province": "黑龙江",
+          "year": "2022",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "假定你是王丽，想应聘一家外资企业的文秘工作岗位，请你用英文写一封 80~120 字的求职信。",
+          "requirements": [
+            "要点提示：",
+            "自我介绍；②学习经历；③性格特点及专长；④联系方式。",
+            "语言流畅，书写规范，卷面整洁，信的开头和结尾已给出，不计入总字数。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear Sir/Madam,",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "黑龙江 2022 真题",
+          "genreReason": "应聘外资企业文秘岗位"
+        },
+        {
+          "id": "exam-辽宁-2020",
+          "province": "辽宁",
+          "year": "2020",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "假定你是王明，在招聘网站上看到医院的招聘启事，对此工作很感兴趣，现在给医院人事处的张先生写一份求职邮件。\n内容包括：",
+          "requirements": [
+            "毕业于临床医学专业，非常热爱医生这一职业；",
+            "有丰富的社会实践经验，善于与患者沟通；",
+            "希望得到面试的机会。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "辽宁 2020 真题",
+          "genreReason": "看到招聘启事后给医院人事写求职邮件"
+        }
+      ]
+    },
+    "notice": {
+      "count": 13,
+      "kind": "practical",
+      "label": "通知",
+      "provinces": 7,
+      "topProvinces": [
+        [
+          "广东",
+          3
+        ],
+        [
+          "重庆",
+          3
+        ],
+        [
+          "湖北",
+          2
+        ],
+        [
+          "辽宁",
+          2
+        ],
+        [
+          "宁夏",
+          1
+        ],
+        [
+          "贵州",
+          1
+        ]
+      ],
+      "years": [
+        "2026",
+        "2025",
+        "2024",
+        "2023",
+        "2022",
+        "2021",
+        "2020",
+        "2019",
+        "2018"
+      ],
+      "latestYear": "2026",
+      "tasks": [
+        {
+          "id": "exam-黑龙江-2026",
+          "province": "黑龙江",
+          "year": "2026",
+          "genre": "notice",
+          "title": "通知：一场英语演讲比赛",
+          "scenario": "为了庆祝十月一日国庆节的到来，英语系将于9月28日举办一场英语演讲比赛，并于赛上进行节目演出。请以英语系学生会的名义写一则通知。\n\n内容包括：",
+          "requirements": [
+            "时间：9月28日晚6点；",
+            "地点：逸夫楼一楼演讲厅（the Speech Hall）；",
+            "请准时到达；",
+            "演讲比赛期间，请保持手机关闭或静音（mute）状态；",
+            "欢迎全校师生积极参加。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "通知",
+          "kind": "practical",
+          "source": "黑龙江 2026 真题",
+          "genreReason": "以英语系学生会名义写英语演讲比赛通知"
+        },
+        {
+          "id": "exam-广东-2025",
+          "province": "广东",
+          "year": "2025",
+          "genre": "notice",
+          "title": "通知：茶话会",
+          "scenario": "你是学生会主席李华。原定于下周五为留学生举行的茶话会需要改期。请写一则英文通知，内容包括以下要点：",
+          "requirements": [
+            "对改期表示歉意；",
+            "说明改期的具体原因；",
+            "说明改期后的具体时间和地点。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "通知",
+          "kind": "practical",
+          "source": "广东 2025 真题",
+          "genreReason": "茶话会改期，写英文通知"
+        },
+        {
+          "id": "exam-重庆-2025",
+          "province": "重庆",
+          "year": "2025",
+          "genre": "notice",
+          "title": "通知：公益活动",
+          "scenario": "写作说明：北京某大学学生会将组织公益活动，带领福利院儿童参观中国自然博物馆。上午参观博物馆，下午组织交流活动，让孩子们分享参观心得。请以学生会名义写一则英文通知。\n\n活动详情",
+          "requirements": [
+            "参与人员：全体学生会成员",
+            "集合时间：2025 年 5 月 10 日（周六）上午 9:00",
+            "集合地点：中国自然博物馆入口处",
+            "活动安排：上午陪同福利院儿童参观博物馆；下午组织座谈，交流参观心得体会"
+          ],
+          "hints": [
+            "参考词汇"
+          ],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "通知",
+          "kind": "practical",
+          "source": "重庆 2025 真题",
+          "genreReason": "以学生会名义写参观自然博物馆的公益活动通知"
+        },
+        {
+          "id": "exam-重庆-2024",
+          "province": "重庆",
+          "year": "2024",
+          "genre": "notice",
+          "title": "通知",
+          "scenario": "说明：某高校志愿者举办活动，活动内容主要给阳光社区的老人讲解智能手机功能用法的，请写一份通知，邀请社区超过 60 岁以上的居民参加这个活动。\n\n活动时间：2024.5.15 上午 10:00--12:00\n\n活动地点：阳光社区\n\n举办方：锦江街道\n\n宣传内容：",
+          "requirements": [
+            "介绍智能手机的基础功能",
+            "常用的 APP 介绍",
+            "实践操作和一些注意事项",
+            "总结和指导，其他需要注意的事项，自拟"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "通知",
+          "kind": "practical",
+          "source": "重庆 2024 真题",
+          "genreReason": "写通知邀请社区老人参加智能手机使用活动"
+        },
+        {
+          "id": "exam-宁夏-2023",
+          "province": "宁夏",
+          "year": "2023",
+          "genre": "notice",
+          "title": "通知：保护校园环境,人人有责",
+          "scenario": "内容：假定你是李华，在“世界地球日”到来之际，请你以学生会的名义向全校学生发出一份以“保护校园环境,人人有责”为主题的书面通知。内容包括：",
+          "requirements": [
+            "简要介绍保护校园环境的意义；",
+            "列举 1-2 项保护校园环境的活动及相关信息(可适当增加细节，以使行文连贯)；",
+            "谈谈个人对以上相关活动的感想。"
+          ],
+          "hints": [],
+          "wordLimit": "约 80 词",
+          "givenOpening": "",
+          "genreLabel": "通知",
+          "kind": "practical",
+          "source": "宁夏 2023 真题",
+          "genreReason": "以学生会名义向全校发书面通知，主题“保护校园环境，人人有责”"
+        },
+        {
+          "id": "exam-湖北-2022",
+          "province": "湖北",
+          "year": "2022",
+          "genre": "notice",
+          "title": "通知",
+          "scenario": "请根据以下信息写一则通知，词数不少于 60。",
+          "requirements": [
+            "主讲人：张军（职业发展指导中心）；",
+            "题目：大学生职业生涯规划；",
+            "地点:大学生活动中心 1 号报告厅；",
+            "时间：2022 年 6 月 18 日 14:00-15:30；"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "通知",
+          "kind": "practical",
+          "source": "湖北 2022 真题",
+          "genreReason": "根据信息写一则讲座通知"
+        },
+        {
+          "id": "exam-辽宁-2022",
+          "province": "辽宁",
+          "year": "2022",
+          "genre": "notice",
+          "title": "通知：答题卡",
+          "scenario": "根据所给内容写一则英语演讲比赛通知，内容写在“答题卡”上相应的位置。",
+          "requirements": [
+            "内容包括：",
+            "活动:英语演讲比赛",
+            "题目:我的家乡",
+            "组织者:学生会",
+            "参加人员:在校学生",
+            "报名时间、地点:5月25日前,学生会办公室",
+            "比赛时间、地点:6月9日下午4点,教学楼5栋礼堂",
+            "评奖:前5名优胜者获奖",
+            "通知公布时间:2022年5月21日",
+            "写作要求：",
+            "符合应用文的基本格式。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "通知",
+          "kind": "practical",
+          "source": "辽宁 2022 真题",
+          "genreReason": "写一则英语演讲比赛通知"
+        },
+        {
+          "id": "exam-湖北-2021",
+          "province": "湖北",
+          "year": "2021",
+          "genre": "notice",
+          "title": "通知",
+          "scenario": "说明：假如你是公司人力资源部(Human Resources Department)的 Andy White。根据以下内容给 Peter Black 先生写封信，字数不少于 100 个单词。信的内容包含：",
+          "requirements": [
+            "感谢他上周发来求职信和简历；",
+            "公司让他 6 月 19 日上午 9 点参加面试；",
+            "面试地点是公司总部大楼 26 层 T3 会议室；",
+            "请他携带本人有效身份证件，提前半小时到达，做好准备。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "通知",
+          "kind": "practical",
+          "source": "湖北 2021 真题",
+          "genreReason": "人力资源部致求职者：告知面试时间、地点及须携带的证件（面试通知）"
+        },
+        {
+          "id": "exam-广东-2020",
+          "province": "广东",
+          "year": "2020",
+          "genre": "notice",
+          "title": "通知：一场讲座",
+          "scenario": "我校图书馆将面向国际学生举办一场讲座，请你代图书馆写一份英文通知，内容包括以下要点：",
+          "requirements": [
+            "讲座时间为2020年6月15日下午两点半到四点，地点在三楼演讲厅；",
+            "讲座嘉宾为王一博士，经济学教授；",
+            "讲座主题为摆地摊与中国经济。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "通知",
+          "kind": "practical",
+          "source": "广东 2020 真题",
+          "genreReason": "代图书馆写讲座通知"
+        },
+        {
+          "id": "exam-广东-2019",
+          "province": "广东",
+          "year": "2019",
+          "genre": "notice",
+          "title": "通知：招聘会",
+          "scenario": "一家外资互联网企业将于 2019 年 3 月 11 日下午 2：30 在我校大礼堂举办招聘会，请你代学生会写一份英文通知，通知内容包括以下要点：",
+          "requirements": [
+            "招聘会参加人员；",
+            "招聘会的时间和地点；",
+            "需携带的资料与证件（如身份证、个人简历以及英语应用能力考试合格证书等）。"
+          ],
+          "hints": [
+            "（1）招聘 recruitment"
+          ],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "通知",
+          "kind": "practical",
+          "source": "广东 2019 真题",
+          "genreReason": "代学生会写招聘会通知"
+        },
+        {
+          "id": "exam-辽宁-2019",
+          "province": "辽宁",
+          "year": "2019",
+          "genre": "notice",
+          "title": "通知",
+          "scenario": "根据所给信息写一则有关执行新的工作时间的备忘录。\n\n假定你是外企公司总经理办公室的秘书，请以总经理办公室秘书高洁的名义向公司各部门写一份有关执行新的工作时间的英文备忘录，以电子邮件形式发布。",
+          "requirements": [
+            "内容包括：",
+            "冬季来临，白天变短。从11月1日起，公司将执行新的工作时间；",
+            "新的工作时间为：上午 9:00-12:00，下午 13:00-16:30.公司班车发车时间为 16:45；"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "通知",
+          "kind": "practical",
+          "source": "辽宁 2019 真题",
+          "genreReason": "总经理办公室秘书向各部门发备忘录：执行新的工作时间"
+        },
+        {
+          "id": "exam-贵州-2018",
+          "province": "贵州",
+          "year": "2018",
+          "genre": "notice",
+          "title": "通知",
+          "scenario": "致：各部门经理\n\n时间：12 月 15 日\n\n通知人：总经理 David White\n\n事由：关于 12 月 30 日的会议\n\n会议内容：讨论公司下一年度计划\n\n开会时间：8 点 30 分\n\n开会地点：8 层第一会议室\n\n注意事项：此次会议可能持续两天，每个人都必须出席会议；如有其他安排不能到会，请务必于 19 日下午 2 点之前与我联系。\n\n<c>MEMO</c>\n\nDate: December 15\n\nTo: Managers of all departments\n\nFrom: David White, General Manager\n\nSubject: Meeting of December 30 Contents\n\n______ are expected to attend a meeting on ______ in the NO.1 Conference Room on floor 8. The ______ will be discussed at the meeting, which will last ______. All of the managers are required to attend, please contact me before 2 p.m. December 19 if you cannot ______.\n\n77. ______\n\n78. ______\n\n79. ______\n\n80. ______\n\n81. ______",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "To: Managers of all departments From: David White, General Manager Subject: Meeting of December 30 Contents",
+          "genreLabel": "通知",
+          "kind": "practical",
+          "source": "贵州 2018 真题",
+          "genreReason": "以总经理办公室名义写会议备忘录（MEMO）"
+        },
+        {
+          "id": "exam-重庆-2018",
+          "province": "重庆",
+          "year": "2018",
+          "genre": "notice",
+          "title": "通知",
+          "scenario": "请按下面提示拟一份义卖活动通知\n主办方：学生会\n活动目的：资助一所乡村小学的贫困儿童\n活动时间：2018年4月20日星期五14:00-17:00\n需要募集的义卖物品：书籍、文具、衣服鞋帽、围巾手套、日用品、手工制品、艺术作品及各种点子产品等。\n活动要求：请同学们踊跃捐赠并提前一小时将义卖品送到图书馆一楼。欢迎大家积极参与！\n\nwords for reference:\n义卖 charity sale\n学生会 Student Union\n文具 stationery\n日用品 articles for daily use\n艺术作品 artistic works\n电子产品 electronic products",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "通知",
+          "kind": "practical",
+          "source": "重庆 2018 真题",
+          "genreReason": "拟一份义卖活动通知"
+        }
+      ]
+    },
+    "speech": {
+      "count": 6,
+      "kind": "practical",
+      "label": "演讲稿",
+      "provinces": 5,
+      "topProvinces": [
+        [
+          "山西",
+          2
+        ],
+        [
+          "四川",
+          1
+        ],
+        [
+          "江西",
+          1
+        ],
+        [
+          "海南",
+          1
+        ],
+        [
+          "福建",
+          1
+        ]
+      ],
+      "years": [
+        "2026",
+        "2025",
+        "2024",
+        "2022",
+        "2020"
+      ],
+      "latestYear": "2026",
+      "tasks": [
+        {
+          "id": "exam-海南-2026",
+          "province": "海南",
+          "year": "2026",
+          "genre": "speech",
+          "title": "演讲",
+          "scenario": "假定你是李华，学校举办主题为“Turning Dreams into Careers”的英语演讲比赛，请你完成参赛演讲稿。内容包括：",
+          "requirements": [
+            "你的理想职业；",
+            "选择该职业的理由；",
+            "你为实现梦想的计划。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "演讲稿",
+          "kind": "practical",
+          "source": "海南 2026 真题",
+          "genreReason": "英语演讲比赛参赛演讲稿 Turning Dreams into Careers"
+        },
+        {
+          "id": "exam-四川-2025",
+          "province": "四川",
+          "year": "2025",
+          "genre": "speech",
+          "title": "演讲",
+          "scenario": "校英语协会举办写作比赛，请以“One Day without a Mobile Phone”为题写一篇参赛作文，描述你没有手机的一天生活，要求：",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "演讲稿",
+          "kind": "practical",
+          "source": "四川 2025 真题",
+          "genreReason": "以 One Day without a Mobile Phone 为题写参赛作文（写作比赛，讲稿体）"
+        },
+        {
+          "id": "exam-江西-2024",
+          "province": "江西",
+          "year": "2024",
+          "genre": "speech",
+          "title": "演讲",
+          "scenario": "目前中国的老年人越来越多，请你写一篇演讲稿，呼吁大家关爱老人，要求如下：",
+          "requirements": [
+            "中国面临人口老龄化的挑战：",
+            "多关注老人（老人的身体疾病和容易感到孤独）；",
+            "倡导大家为老人做一些志愿服务（比如清扫房子，与老人聊天）。"
+          ],
+          "hints": [
+            "the aging elderly"
+          ],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "演讲稿",
+          "kind": "practical",
+          "source": "江西 2024 真题",
+          "genreReason": "写演讲稿呼吁大家关爱老人"
+        },
+        {
+          "id": "exam-福建-2024",
+          "province": "福建",
+          "year": "2024",
+          "genre": "speech",
+          "title": "演讲",
+          "scenario": "假设你是李华，你需要发表一个关于人工智能(AI)的演讲。请根据下面的中文提示，写一篇发言稿。",
+          "requirements": [
+            "引入发言的主题：人工智能的影响；",
+            "说明人工智能的好处和弊端；",
+            "如何利用人工智能。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "演讲稿",
+          "kind": "practical",
+          "source": "福建 2024 真题",
+          "genreReason": "写关于人工智能的发言稿"
+        },
+        {
+          "id": "exam-山西-2022",
+          "province": "山西",
+          "year": "2022",
+          "genre": "speech",
+          "title": "演讲：一场朋友聚会",
+          "scenario": "说明：假定你是李平，你打算在家里举办一场朋友聚会。请以主人的身份写一篇聚会结束前的演讲词。\n内容包括：",
+          "requirements": [
+            "聚会食物有烤肉和香槟等；",
+            "参加人员有亲朋好友和外宾乔治夫妇；",
+            "表示感谢。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear friends,",
+          "genreLabel": "演讲稿",
+          "kind": "practical",
+          "source": "山西 2022 真题",
+          "genreReason": "以主人身份写聚会结束前的演讲词"
+        },
+        {
+          "id": "exam-山西-2020",
+          "province": "山西",
+          "year": "2020",
+          "genre": "speech",
+          "title": "演讲：未来生活",
+          "scenario": "以“未来生活”为主题的英语演讲:要点:1.工作;2.出行;3.环境。\n\n字数限制:100-120\n\nSpeech\n\nGood afternoon everyone,\n\nId like to share with you my opinion about future life.________________",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Good afternoon everyone,",
+          "genreLabel": "演讲稿",
+          "kind": "practical",
+          "source": "山西 2020 真题",
+          "genreReason": "以“未来生活”为主题的英语演讲"
+        }
+      ]
+    },
+    "suggestion": {
+      "count": 4,
+      "kind": "practical",
+      "label": "建议信",
+      "provinces": 3,
+      "topProvinces": [
+        [
+          "重庆",
+          2
+        ],
+        [
+          "四川",
+          1
+        ],
+        [
+          "广东",
+          1
+        ]
+      ],
+      "years": [
+        "2026",
+        "2021"
+      ],
+      "latestYear": "2026",
+      "tasks": [
+        {
+          "id": "exam-四川-2026",
+          "province": "四川",
+          "year": "2026",
+          "genre": "suggestion",
+          "title": "建议信",
+          "scenario": "假如你是李夏，学校英语俱乐部在征集投稿活动，请你投稿给大一新生写一封信。\n\n要求：字数约 100 词；可以适当增加细节，使行文连贯。\n\nDear Freshmen,",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "Dear Freshmen,",
+          "genreLabel": "建议信",
+          "kind": "practical",
+          "source": "四川 2026 真题",
+          "genreReason": "给大一新生写一封信（面向学弟学妹的建议与经验分享）"
+        },
+        {
+          "id": "exam-广东-2026",
+          "province": "广东",
+          "year": "2026",
+          "genre": "suggestion",
+          "title": "建议信",
+          "scenario": "假如你是李华，你的英国好友 Mike 在北京留学，他计划来你的城市游玩两天，因此发来邮件询问你的建议。请你用英文进行回复，内容包括：",
+          "requirements": [
+            "欢迎他来到你的城市；",
+            "推荐游览景区；",
+            "推荐去往景点的交通方式。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "建议信",
+          "kind": "practical",
+          "source": "广东 2026 真题",
+          "genreReason": "回复好友的游玩咨询，推荐景区与交通方式"
+        },
+        {
+          "id": "exam-重庆-2026",
+          "province": "重庆",
+          "year": "2026",
+          "genre": "suggestion",
+          "title": "建议信",
+          "scenario": "写作要求：\n\n你的好朋友 Thomas 在学习中文，他选了一个中文选修课，咨询你如何学好中文。希望你能够从听说读写四个方面来帮助他给他建议。请你用英语写回信，提出几个建议，从以下几个方面：\n\n· 听力：如多听中文歌曲看中文电影等。\n\n· 口语：多用中文交流，如在语言学习 app 上找一位母语为中文的学习伙伴。\n\n阅读：阅读书籍，比如读儿童读物。\n\n· 写作：多练习写作，比如写日记，写短文。\n\nWords for reference:\n\n· 中文语言交流伙伴：Chinese language partner\n\n· 儿童读物：children's book\n\n· 母语：mother tongue",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "建议信",
+          "kind": "practical",
+          "source": "重庆 2026 真题",
+          "genreReason": "回复 Thomas 如何学好中文，从听说读写四方面给建议"
+        },
+        {
+          "id": "exam-重庆-2021",
+          "province": "重庆",
+          "year": "2021",
+          "genre": "suggestion",
+          "title": "建议信",
+          "scenario": "假设你是一小区居民，请你向社区工作人员写一封电子邮件。具体内容如下：",
+          "requirements": [
+            "社区健身设备太少，需要增加健身设施；",
+            "社区周围没有公园，基础设施配套不完善。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "建议信",
+          "kind": "practical",
+          "source": "重庆 2021 真题",
+          "genreReason": "向社区工作人员反映健身设备太少、缺少公园，建议增加设施"
+        }
+      ]
+    },
+    "recommendation": {
+      "count": 4,
+      "kind": "practical",
+      "label": "推荐信",
+      "provinces": 4,
+      "topProvinces": [
+        [
+          "安徽",
+          1
+        ],
+        [
+          "江西",
+          1
+        ],
+        [
+          "贵州",
+          1
+        ],
+        [
+          "黑龙江",
+          1
+        ]
+      ],
+      "years": [
+        "2024",
+        "2023",
+        "2022",
+        "2019"
+      ],
+      "latestYear": "2024",
+      "tasks": [
+        {
+          "id": "exam-贵州-2024",
+          "province": "贵州",
+          "year": "2024",
+          "genre": "recommendation",
+          "title": "推荐信",
+          "scenario": "假定你是一个大学生李华，你的英国朋友 David 下个月将要来贵州旅游，想参观一些贵州知名的旅游景点。请你给 David 写一封邮件，推荐两个贵州的旅游景点并给出推荐的理由，词数 100 词左右，且文中不能出现真实的人名和校名。\n\n要求：",
+          "requirements": [
+            "表示欢迎；",
+            "介绍两个以上景点或两个项目；"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "推荐信",
+          "kind": "practical",
+          "source": "贵州 2024 真题",
+          "genreReason": "推荐两个贵州旅游景点并给出理由"
+        },
+        {
+          "id": "exam-江西-2023",
+          "province": "江西",
+          "year": "2023",
+          "genre": "recommendation",
+          "title": "推荐信",
+          "scenario": "假如你的朋友想来你的城市旅游，请你用英语写一封信，为他推荐一家酒店，要点如下：",
+          "requirements": [
+            "酒店名称：光明酒店",
+            "酒店地址：中山大道 99 号",
+            "酒店优势：交通便利，服务良好，设备齐全。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "推荐信",
+          "kind": "practical",
+          "source": "江西 2023 真题",
+          "genreReason": "为来旅游的朋友推荐一家酒店"
+        },
+        {
+          "id": "exam-安徽-2022",
+          "province": "安徽",
+          "year": "2022",
+          "genre": "recommendation",
+          "title": "推荐信：全民阅读，有我参与",
+          "scenario": "在今年的全民读书日活动中，你校英文报组织了主题为“全民阅读，有我参与”的征文比赛，推荐你喜欢的书，并说明原因。",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "推荐信",
+          "kind": "practical",
+          "source": "安徽 2022 真题",
+          "genreReason": "征文比赛：推荐你喜欢的书并说明原因"
+        },
+        {
+          "id": "exam-黑龙江-2019",
+          "province": "黑龙江",
+          "year": "2019",
+          "genre": "recommendation",
+          "title": "推荐信",
+          "scenario": "假定你是李伟，王鹏是你的好朋友，他打算到 Green 先生的公司谋职。请用英语给 Green 先生写一封 80 - 120 词左右的推荐信。",
+          "requirements": [
+            "要点提示：",
+            "你和王鹏已相识十余年,中学毕业后一起上大学,又在同公司工作了三年。",
+            "王鹏擅长英语，计算机，并懂些日语，工作认真，做事细心，对人诚恳，与人和睦相处。",
+            "他对 Green 先生的公司很感兴趣，如蒙录用，他一定会尽力工作，相信王鹏能够胜任。",
+            "语言流畅，书写规范，卷面整洁。信的开头已给，不计入总字数。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "推荐信",
+          "kind": "practical",
+          "source": "黑龙江 2019 真题",
+          "genreReason": "向 Green 先生推荐好友王鹏到其公司谋职"
+        }
+      ]
+    },
+    "thanks": {
+      "count": 3,
+      "kind": "practical",
+      "label": "感谢信",
+      "provinces": 3,
+      "topProvinces": [
+        [
+          "江西",
+          1
+        ],
+        [
+          "辽宁",
+          1
+        ],
+        [
+          "黑龙江",
+          1
+        ]
+      ],
+      "years": [
+        "2026",
+        "2025",
+        "2021"
+      ],
+      "latestYear": "2026",
+      "tasks": [
+        {
+          "id": "exam-江西-2026",
+          "province": "江西",
+          "year": "2026",
+          "genre": "thanks",
+          "title": "感谢信",
+          "scenario": "假如你是 Li Hua，史密斯先生写的推荐信让你得到了一个国际公司的实习机会。请你写一封 100 词左右的感谢信，对他表示感谢。\n\n写作要求：",
+          "requirements": [
+            "感谢他写的推荐信；",
+            "分享你的实习计划和目标。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "感谢信",
+          "kind": "practical",
+          "source": "江西 2026 真题",
+          "genreReason": "感谢史密斯先生写的推荐信"
+        },
+        {
+          "id": "exam-黑龙江-2025",
+          "province": "黑龙江",
+          "year": "2025",
+          "genre": "thanks",
+          "title": "感谢信",
+          "scenario": "假定你是李华，得知你在伦敦大学上学时的同学Alice要来你的城市北京游玩，请今天给她写一封私信，要点如下：",
+          "requirements": [
+            "首先感谢她在大学期间对你的帮助，使你能够顺利毕业。",
+            "介绍一下北京的景点（可以从以下景点中选出1到2个介绍）：天安门（the Tian'anmen Square）、"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "感谢信",
+          "kind": "practical",
+          "source": "黑龙江 2025 真题",
+          "genreReason": "信的首要要点是感谢同学 Alice 在大学期间对你的帮助，其次介绍北京景点"
+        },
+        {
+          "id": "exam-辽宁-2021",
+          "province": "辽宁",
+          "year": "2021",
+          "genre": "thanks",
+          "title": "感谢信",
+          "scenario": "假设你是大学生李明，请给抗击新型冠状病毒肺炎一线的医护人员写一封信，表示感谢。",
+          "requirements": [
+            "内容包括：",
+            "自我介绍，说明写信目的。",
+            "介绍医护人员事迹及贡献。",
+            "表达感谢，表达决心。",
+            "写作要求：",
+            "符合应用文的基本格式。",
+            "书信写成 3 段，每段包括 1 个要点。",
+            "作文中不得出现任何考生本人真实信息。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "感谢信",
+          "kind": "practical",
+          "source": "辽宁 2021 真题",
+          "genreReason": "向抗击新冠疫情一线的医护人员写信表示感谢"
+        }
+      ]
+    },
+    "apology": {
+      "count": 3,
+      "kind": "practical",
+      "label": "道歉信",
+      "provinces": 3,
+      "topProvinces": [
+        [
+          "天津",
+          1
+        ],
+        [
+          "山西",
+          1
+        ],
+        [
+          "辽宁",
+          1
+        ]
+      ],
+      "years": [
+        "2026",
+        "2023",
+        "2018"
+      ],
+      "latestYear": "2026",
+      "tasks": [
+        {
+          "id": "exam-天津-2026",
+          "province": "天津",
+          "year": "2026",
+          "genre": "apology",
+          "title": "道歉信",
+          "scenario": "假设你是李津，你公司的客户下周三从英国坐飞机到天津来，你有事没有办法去机场接他，请提前一周给他发 E-mail 表示歉意。需要包括以下内容：",
+          "requirements": [
+            "表示歉意；",
+            "说明无法接机的原因；",
+            "告诉对方已经安排好人接机。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "道歉信",
+          "kind": "practical",
+          "source": "天津 2026 真题",
+          "genreReason": "有事无法去机场接客户，发邮件表示歉意"
+        },
+        {
+          "id": "exam-山西-2023",
+          "province": "山西",
+          "year": "2023",
+          "genre": "apology",
+          "title": "道歉信",
+          "scenario": "说明：假定你是李平，你的好友 Jack 上周借给你笔记本电脑，本周你在图书馆学习时不慎将其丢失。请给他写一封道歉信。内容包括：",
+          "requirements": [
+            "你对此感到很抱歉；",
+            "说明丢失的原因；",
+            "商讨如何赔偿。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear Jack,",
+          "genreLabel": "道歉信",
+          "kind": "practical",
+          "source": "山西 2023 真题",
+          "genreReason": "丢失好友的笔记本电脑，写道歉信并商讨赔偿"
+        },
+        {
+          "id": "exam-辽宁-2018",
+          "province": "辽宁",
+          "year": "2018",
+          "genre": "apology",
+          "title": "道歉信：答题卡",
+          "scenario": "根据下面给出的提示写一封英文道歉信。文章写在“答题卡”上相应的位置。\n\n由于你要参加学校的期末考试，不能接受露西邀你于7月7日（星期六）晚上与她及其家人共进晚餐的邀请。为此写一封道歉信：对不能前往聚会表示遗憾，并希望他们能过的愉快。同时提出考试后你们是否可以见面。可以的话，请随时打电话，非常期待能与她聊天。\n\n写信日期：2018年6月24日\n\n写作要求：",
+          "requirements": [
+            "符合应用文的基本格式"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "道歉信",
+          "kind": "practical",
+          "source": "辽宁 2018 真题",
+          "genreReason": "因期末考试无法赴 Lucy 的晚餐邀请，写道歉信"
+        }
+      ]
+    },
+    "complaint": {
+      "count": 3,
+      "kind": "practical",
+      "label": "投诉信",
+      "provinces": 3,
+      "topProvinces": [
+        [
+          "广东",
+          1
+        ],
+        [
+          "海南",
+          1
+        ],
+        [
+          "黑龙江",
+          1
+        ]
+      ],
+      "years": [
+        "2023",
+        "2020",
+        "2017"
+      ],
+      "latestYear": "2023",
+      "tasks": [
+        {
+          "id": "exam-海南-2023",
+          "province": "海南",
+          "year": "2023",
+          "genre": "complaint",
+          "title": "投诉信",
+          "scenario": "假设你是李小龙，你在某网站订购了一批书籍，却发现这些书已经破损，请给供应商写一封信，信中应包含以下要点：",
+          "requirements": [
+            "订了 98 本书，但是发现其中有 12 本破损。",
+            "收到包裹时完好无损，拆封时也很小心，因此你推测是在包裹打包前就破损了。",
+            "你会保留破损的书，请求对方能快点更换新书。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "投诉信",
+          "kind": "practical",
+          "source": "海南 2023 真题",
+          "genreReason": "订购的书籍破损，要求供应商尽快更换"
+        },
+        {
+          "id": "exam-黑龙江-2020",
+          "province": "黑龙江",
+          "year": "2020",
+          "genre": "complaint",
+          "title": "投诉信",
+          "scenario": "假设你是张华，今年 12 月 20—22 号曾在 Goodland 酒店住过。酒店虽然环境不错，但一些设施和服务却让你不是太满意。请用英语给酒店经理 Brown 先生写封 80—120 词左右的投诉信。",
+          "requirements": [
+            "要点提示：",
+            "首先对酒店招待表示大体的满意。",
+            "提出这次居住过程中不满意的地方，如床单不是太干净、房间内无线网不是很通畅、洗澡热水不太热等。",
+            "期待酒店给予回复和解释。",
+            "语言流畅，书写规范，卷面整洁。信的开头已给，不计入总数。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear Mr. Brown,",
+          "genreLabel": "投诉信",
+          "kind": "practical",
+          "source": "黑龙江 2020 真题",
+          "genreReason": "住宿设施与服务不满意，给酒店经理写投诉信"
+        },
+        {
+          "id": "exam-广东-2017",
+          "province": "广东",
+          "year": "2017",
+          "genre": "complaint",
+          "title": "投诉信",
+          "scenario": "假设你是李明，最近参加了某旅行社（travel agency）组织的一次旅游，但你对此旅行很不满意。请你向客服（customer service）写一封投诉信，阐述投诉的原因（如：酒店、饮食、交通及费用等）并提出你期待的解决办法。",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "投诉信",
+          "kind": "practical",
+          "source": "广东 2017 真题",
+          "genreReason": "对旅行社组织的旅游不满意，向客服写投诉信"
+        }
+      ]
+    },
+    "help": {
+      "count": 3,
+      "kind": "practical",
+      "label": "求助信",
+      "provinces": 3,
+      "topProvinces": [
+        [
+          "湖北",
+          1
+        ],
+        [
+          "重庆",
+          1
+        ],
+        [
+          "黑龙江",
+          1
+        ]
+      ],
+      "years": [
+        "2024",
+        "2019"
+      ],
+      "latestYear": "2024",
+      "tasks": [
+        {
+          "id": "exam-湖北-2024",
+          "province": "湖北",
+          "year": "2024",
+          "genre": "help",
+          "title": "求助信",
+          "scenario": "根据所给信息，编辑一条英语手机短信，发送给你的英国朋友 Tom。\n主要内容包括：",
+          "requirements": [
+            "请他帮忙买一本关于阅读的英文书；",
+            "书名为 On Reading；",
+            "请他购买该书的原因；",
+            "请他买到后尽快寄出；",
+            "向他表示感谢。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "求助信",
+          "kind": "practical",
+          "source": "湖北 2024 真题",
+          "genreReason": "请英国朋友 Tom 帮忙买一本英文书并寄回"
+        },
+        {
+          "id": "exam-黑龙江-2024",
+          "province": "黑龙江",
+          "year": "2024",
+          "genre": "help",
+          "title": "求助信",
+          "scenario": "假设你是李华，你的父亲生病住院，请你根据以下要点，写一封短信向经理请假。\n内容要点：",
+          "requirements": [
+            "请假 3 天，从三月十一号到三月十三号；",
+            "父亲生病，需要照顾，需要提供医生的诊断证明；",
+            "承诺回来补上欠下的工作。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear Manager, Yours sincerely, <r>Li Hua</r>",
+          "genreLabel": "求助信",
+          "kind": "practical",
+          "source": "黑龙江 2024 真题",
+          "genreReason": "因父亲生病住院向经理请假并请求批准（提出请求）"
+        },
+        {
+          "id": "exam-重庆-2019",
+          "province": "重庆",
+          "year": "2019",
+          "genre": "help",
+          "title": "求助信",
+          "scenario": "说明：假如你是工程部部长林宇，请根据以下内容给董事会拟写一份请示。",
+          "requirements": [
+            "我部承接了 2018 年 10 月开工的光明工程项目；",
+            "随着工程的进展，从工程部到工地的距离不断增加；",
+            "我部目前唯一的运输车经常在送货途中抛锚；",
+            "我部长期租车向工地运送物资，每月租金约一万元；",
+            "鉴于此，我部申请 50 万元购买两辆运输车；",
+            "以上请示，请予批复；",
+            "请示拟于 2019 年 1 月 14 日。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "求助信",
+          "kind": "practical",
+          "source": "重庆 2019 真题",
+          "genreReason": "工程部向董事会拟写请示：申请 50 万元购买运输车"
+        }
+      ]
+    },
+    "introduction": {
+      "count": 15,
+      "kind": "practical",
+      "label": "介绍信",
+      "provinces": 10,
+      "topProvinces": [
+        [
+          "福建",
+          4
+        ],
+        [
+          "贵州",
+          2
+        ],
+        [
+          "黑龙江",
+          2
+        ],
+        [
+          "四川",
+          1
+        ],
+        [
+          "宁夏",
+          1
+        ],
+        [
+          "安徽",
+          1
+        ]
+      ],
+      "years": [
+        "2026",
+        "2025",
+        "2023",
+        "2022",
+        "2021",
+        "2020",
+        "2019",
+        "2017",
+        "2016"
+      ],
+      "latestYear": "2026",
+      "tasks": [
+        {
+          "id": "exam-湖南-2026",
+          "province": "湖南",
+          "year": "2026",
+          "genre": "introduction",
+          "title": "介绍信",
+          "scenario": "假定你是湘江学院的肖潇，请给你的外国朋友 Jenny 写一封不少于 80 词的邮件，分享你上周末参加班级 10 公里徒步活动的经历与感受。",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "约 80 词",
+          "givenOpening": "",
+          "genreLabel": "介绍信",
+          "kind": "practical",
+          "source": "湖南 2026 真题",
+          "genreReason": "向 Jenny 分享班级 10 公里徒步活动的经历与感受"
+        },
+        {
+          "id": "exam-宁夏-2025",
+          "province": "宁夏",
+          "year": "2025",
+          "genre": "introduction",
+          "title": "介绍信",
+          "scenario": "假定你是李玲，你的英国朋友Eric对中国文化很感兴趣。他之前给你发来邮件，询问中国人日常生活中的基本文明礼仪，如待人接物、餐桌礼仪、礼物馈赠、文明交往等方面。请你用英语给他回复一封邮件，介绍你所知道的相关礼仪。\n内容提示：",
+          "requirements": [
+            "What do Chinese people do when we meet people for the first time?",
+            "How do we behave properly at dining table?",
+            "When your parents or friends celebrate their birthdays, what should you do? 写作要求：",
+            "结构完整，词语及句法正确，语意连贯；",
+            "根据提示适当增加细节，以使行文连贯；",
+            "信件开头和结尾已给出，不计入总词数；",
+            "在答题卡上作答，试卷上作答视为无效；",
+            "文中不得出现自己姓名、学校等个人信息。"
+          ],
+          "hints": [],
+          "wordLimit": "约 80 词",
+          "givenOpening": "Dear Eric,",
+          "genreLabel": "介绍信",
+          "kind": "practical",
+          "source": "宁夏 2025 真题",
+          "genreReason": "回复 Eric，介绍中国人的日常文明礼仪"
+        },
+        {
+          "id": "exam-福建-2023",
+          "province": "福建",
+          "year": "2023",
+          "genre": "introduction",
+          "title": "介绍信：劳动周",
+          "scenario": "假设你是李华，你们学校上周举办了“劳动周”活动，你的好友 Peter 对此很感兴趣，想了解劳动周的大致情况。请根据下面的中文提示，写一封英文回信（110-130 词）。\n内容包括以下事项：",
+          "requirements": [
+            "活动目的；",
+            "活动内容；",
+            "你和你的同学对这项活动的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "To: Peter From; Li Hua Subject: Reply to the inquiry about the \"Labor Week\"",
+          "genreLabel": "介绍信",
+          "kind": "practical",
+          "source": "福建 2023 真题",
+          "genreReason": "回复 Peter：介绍学校劳动周活动的目的与内容"
+        },
+        {
+          "id": "exam-贵州-2023",
+          "province": "贵州",
+          "year": "2023",
+          "genre": "introduction",
+          "title": "介绍信",
+          "scenario": "假如你是你们学校的学生会主席张华，5月10号英国代表团要来你校访问，请你写一封电子邮件与英国代表史密斯先生联系，告知当天的活动安排。内容如下：",
+          "requirements": [
+            "早上9:30参观校园，句型座谈会，欢迎会；",
+            "下午14:00茶艺表演，国画展；",
+            "晚上19:30晚宴，联欢会。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "介绍信",
+          "kind": "practical",
+          "source": "贵州 2023 真题",
+          "genreReason": "致英国代表史密斯先生：告知当天的活动安排"
+        },
+        {
+          "id": "exam-四川-2022",
+          "province": "四川",
+          "year": "2022",
+          "genre": "introduction",
+          "title": "介绍信",
+          "scenario": "假设你是李夏，是第三十一届世界大学生运动会的一名志愿者，组委会安排你用英文为来自世界各地的运动员介绍四川一个知名景点,需要包括以下内容：",
+          "requirements": [
+            "景点介绍",
+            "推荐理由"
+          ],
+          "hints": [
+            "volunteer 志愿者",
+            "recommend 推荐，介绍",
+            "scenic spot 景区"
+          ],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear friends,",
+          "genreLabel": "介绍信",
+          "kind": "practical",
+          "source": "四川 2022 真题",
+          "genreReason": "为大运会运动员介绍四川知名景点"
+        },
+        {
+          "id": "exam-福建-2022",
+          "province": "福建",
+          "year": "2022",
+          "genre": "introduction",
+          "title": "介绍信",
+          "scenario": "假设你是李华，上周末参加了学校在市图书馆组织的志愿工作。请你给你的美国朋友 Peter 写一封信，与他分享此次志愿活动。内容包括：",
+          "requirements": [
+            "工作内容；",
+            "个人感受。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "介绍信",
+          "kind": "practical",
+          "source": "福建 2022 真题",
+          "genreReason": "向 Peter 分享市图书馆志愿活动的工作内容"
+        },
+        {
+          "id": "exam-安徽-2021",
+          "province": "安徽",
+          "year": "2021",
+          "genre": "introduction",
+          "title": "介绍信",
+          "scenario": "说明：假设你是王华，外国朋友 David 发电子邮件询问你的英语学习情况，根据以下内容给 David 回信，不少于 120 词，开头和结尾已经写好，不算入字数。",
+          "requirements": [
+            "英语课开设情况",
+            "你学习英语的方法",
+            "你对英语学习的认识 Dear David,"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "Dear David,",
+          "genreLabel": "介绍信",
+          "kind": "practical",
+          "source": "安徽 2021 真题",
+          "genreReason": "回复 David：介绍英语课开设情况与学习方法"
+        },
+        {
+          "id": "exam-山西-2021",
+          "province": "山西",
+          "year": "2021",
+          "genre": "introduction",
+          "title": "介绍信",
+          "scenario": "说明：假定你是李平，你在中心公园捡到一个钱包，里面有一些现金，还有一张名片，上面有姓名 Mr. Hardin，电话，E-mail 等。请给 Mr. Hardin 写封邮件。内容包括：",
+          "requirements": [
+            "你捡到了一个钱包；",
+            "和他商定归还钱包事宜。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "From: Li Ping To: Mr. Hardin Subject :Your lost wallet found",
+          "genreLabel": "介绍信",
+          "kind": "practical",
+          "source": "山西 2021 真题",
+          "genreReason": "捡到钱包后致信失主 Mr. Hardin，告知拾获情况并商定归还事宜"
+        },
+        {
+          "id": "exam-广东-2021",
+          "province": "广东",
+          "year": "2021",
+          "genre": "introduction",
+          "title": "介绍信",
+          "scenario": "你是李华，你班新来的留学生 Tom 想健身，发邮件询问你有关学校健身房的情况。请写一封电子邮件回复他，内容包括以下要点：",
+          "requirements": [
+            "健身房的基本情况，如开放时间、位置、教练、培训等；",
+            "预订和收费情况等。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "介绍信",
+          "kind": "practical",
+          "source": "广东 2021 真题",
+          "genreReason": "回复 Tom 学校健身房的基本情况"
+        },
+        {
+          "id": "exam-黑龙江-2021",
+          "province": "黑龙江",
+          "year": "2021",
+          "genre": "introduction",
+          "title": "介绍信",
+          "scenario": "假如你是李明，你的好友杰克给你写信表示想要来到你的家乡，请你给杰克写一封回复信。内容要求：",
+          "requirements": [
+            "环境优美，青山绿水",
+            "人文环境，交通便利",
+            "开头和落款已给出",
+            "80~120字 Dear Jack,"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear Jack, <r>Yours Sincerely,</r> <r>Li Ming</r>",
+          "genreLabel": "介绍信",
+          "kind": "practical",
+          "source": "黑龙江 2021 真题",
+          "genreReason": "回复好友杰克：介绍家乡环境与人文"
+        },
+        {
+          "id": "exam-湖北-2020",
+          "province": "湖北",
+          "year": "2020",
+          "genre": "introduction",
+          "title": "介绍信",
+          "scenario": "说明：假如你是项目经理 Jane Hart。根据以下内容给 John Smith 先生写封信。写信时间为 2020 年 7 月 25 日。信的内容包含：",
+          "requirements": [
+            "感谢他上周发来的邮件；",
+            "告诉他工程进度很顺利，有可能提前完成；",
+            "对当地员工的培训还未完成，预计下月底可结束；",
+            "随后附上一份参加培训的员工名单。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "介绍信",
+          "kind": "practical",
+          "source": "湖北 2020 真题",
+          "genreReason": "项目经理致 John Smith：告知工程进度与员工培训情况"
+        },
+        {
+          "id": "exam-福建-2019",
+          "province": "福建",
+          "year": "2019",
+          "genre": "introduction",
+          "title": "介绍信",
+          "scenario": "Jack Smith 两周后去厦门访问，向你了解旅行社的一些相关服务。请根据下面的中文提示，写一封英文回信。\n\n内容包括以下事项：",
+          "requirements": [
+            "从厦门机场到厦门市中心可以乘坐公交车（票价 2 元）、BRT（票价 5 元）、机场快线（Airline Express）（票价 10 元）、出租车（费用 20 元左右）。也可以提供接机和送机服务；如果航班延误，司机会等候。",
+            "如有需要，可以安排当地游，参观厦门的著名景点。",
+            "如需进一步了解，可拨打电话：0592-XXXXXXX。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "To: Jack Smith <Jack Smith @ hotmail. com> From: Dave Wang <ABCTA. SE@hotmail. com> Subject: Reply to the Enquiry",
+          "genreLabel": "介绍信",
+          "kind": "practical",
+          "source": "福建 2019 真题",
+          "genreReason": "回复 Jack Smith：介绍旅行社接机、当地游等服务"
+        },
+        {
+          "id": "exam-贵州-2019",
+          "province": "贵州",
+          "year": "2019",
+          "genre": "introduction",
+          "title": "介绍信",
+          "scenario": "假设你叫李华，在贵州某职院学习。最近你院将接待一批来自泰国的学生，请根据下表用英文给来访学生领队 Junar 写封信，告知他们在贵州的日程安排。\n\n<table>\n<tr><td>4月10日</td><td>上午</td><td>10:00</td><td>校长致欢迎词</td></tr>\n<tr><td></td><td>上午</td><td>11:00-12:30</td><td>学生食堂就餐</td></tr>\n<tr><td></td><td>下午</td><td>11:00-12:30</td><td>参观校园及学院实训中心</td></tr>\n<tr><td></td><td>晚上</td><td>18:30</td><td>举行欢迎晚宴</td></tr>\n<tr><td>4月11日</td><td>上午</td><td>9:00-12:00</td><td>交流学习经验</td></tr>\n<tr><td></td><td>下午</td><td>14:00-17:00</td><td>学习中国文化</td></tr>\n<tr><td></td><td>晚上</td><td>19:00-21:00</td><td>与中国学生联欢</td></tr>\n<tr><td>4月12日</td><td>上午</td><td>10:00-12:00</td><td>参观贵州博物馆</td></tr>\n<tr><td></td><td>下午</td><td>10:00</td><td>乘火车前往广州</td></tr>\n</table>\n\nDear Junar,\n\nI'm writing to tell you about the arrangement for your stay here. When you arrive at our college 81______, our president will give you a welcome speech, After that, you will be taken to students' canteen and have lunch there. We are going to 82______ from 14:00 to 17:00 and then a dinner will be given in your honor at 18:30 in the evening. On April 11, you will stay in our college to exchange learning experience with us and 83______ in the daytime. After that, we will 84______ in the evening. On the last day, we will 85______ in the morning. You will leave for Guangzhou by train at 15:00.\n\nLook forward to your coming.\n\n<r>Yours sincerely,</r>\n<r>Li Hua</r>",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear Junar,",
+          "genreLabel": "介绍信",
+          "kind": "practical",
+          "source": "贵州 2019 真题",
+          "genreReason": "致来访学生领队 Junar：告知在贵州的日程安排"
+        },
+        {
+          "id": "exam-福建-2017",
+          "province": "福建",
+          "year": "2017",
+          "genre": "introduction",
+          "title": "介绍信",
+          "scenario": "假定你是王宁,给你的朋友 Peter 写一封信,告诉他你昨天尝试了共享单车,并讲述你骑车的感受。信件正文需包含以下两个方面内容：",
+          "requirements": [
+            "骑车对健康的益处；",
+            "骑车对环境的益处。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear Peter,",
+          "genreLabel": "介绍信",
+          "kind": "practical",
+          "source": "福建 2017 真题",
+          "genreReason": "告诉 Peter 自己尝试共享单车的经历与骑行感受"
+        },
+        {
+          "id": "exam-黑龙江-2016",
+          "province": "黑龙江",
+          "year": "2016",
+          "genre": "introduction",
+          "title": "介绍信",
+          "scenario": "你叫鲁明，你和你的好朋友布朗先生分隔两岸，因此无法亲自过来为他庆贺即将到来的生日，所以写信祝福他生日快乐。",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "约 60 词",
+          "givenOpening": "",
+          "genreLabel": "介绍信",
+          "kind": "practical",
+          "source": "黑龙江 2016 真题",
+          "genreReason": "无法亲自到场，写信祝好友布朗先生生日快乐"
+        }
+      ]
+    },
     "argument": {
-      "count": 72,
+      "count": 73,
       "kind": "argument",
+      "label": "议论文",
       "provinces": 21,
       "topProvinces": [
         [
@@ -46,55 +1975,1397 @@
         "2017",
         "2016"
       ],
-      "latestYear": "2026"
-    },
-    "letter": {
-      "count": 33,
-      "kind": "practical",
-      "provinces": 15,
-      "topProvinces": [
-        [
-          "湖北",
-          4
-        ],
-        [
-          "福建",
-          4
-        ],
-        [
-          "黑龙江",
-          4
-        ],
-        [
-          "贵州",
-          3
-        ],
-        [
-          "四川",
-          2
-        ],
-        [
-          "天津",
-          2
-        ]
-      ],
-      "years": [
-        "2026",
-        "2025",
-        "2024",
-        "2023",
-        "2022",
-        "2021",
-        "2020",
-        "2019",
-        "2017",
-        "2016"
-      ],
-      "latestYear": "2026"
+      "latestYear": "2026",
+      "tasks": [
+        {
+          "id": "exam-内蒙古-2026",
+          "province": "内蒙古",
+          "year": "2026",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "Part III Writing (共 1 题，共 10 分)\n\n\n以 My favorite traditional festival 为题写一篇 50 字以内的作文\n\n要求：",
+          "requirements": [
+            "写出自己最喜欢的传统节日",
+            "写出这个节日的主要活动",
+            "写出自己的感受 中国有许多的传统文化节日，请以“My favorite traditional Chinese festival”为题写一篇100字左右的短文。",
+            "你最喜欢的一个中国传统节日；",
+            "介绍该节日的特色；"
+          ],
+          "hints": [],
+          "wordLimit": "约 50 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "内蒙古 2026 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-安徽-2026",
+          "province": "安徽",
+          "year": "2026",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "诚信是中华民族传统美德，在当今时代尤为重要。为此，你校英语报开设专栏进行讨论。请结合你的学习和生活实际，用英语写一篇短文投稿，内容包括：",
+          "requirements": [
+            "诚信的重要性；",
+            "如何做到诚信。"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "安徽 2026 真题",
+          "genreReason": "校英语报专栏讨论“诚信”：诚信的重要性 + 如何做到诚信"
+        },
+        {
+          "id": "exam-山东-2026",
+          "province": "山东",
+          "year": "2026",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "Learning Chinese is becoming popular among foreigners. Suppose you are Li Hua. Write a letter to David, a foreign friend of yours, to stimulate his interest in learning Chinese by taking one Chinese character (汉字) as an example. Your letter should include:",
+          "requirements": [
+            "a brief description of this Chinese character;",
+            "the reason why you choose this Chinese character."
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "山东 2026 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河南-2026",
+          "province": "河南",
+          "year": "2026",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "In today's digital age, it is common for some individuals to depend on AI in our life, while others don't realize the practical benefits of AI technology. This issue has big effects on society, education, and daily life. Please provide your view based on your understanding with concrete, real-world examples to support your argument and explain how balanced AI usage can be achieved.",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "河南 2026 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-湖北-2026",
+          "province": "湖北",
+          "year": "2026",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "假如你是新华学院的学生李华，请用英文给已回英国的交换生Sarah发信息，介绍学校最近的变化。内容包括：",
+          "requirements": [
+            "表达对她的想念；",
+            "介绍学校的变化；",
+            "欢迎她有机会再回来看看。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "湖北 2026 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-甘肃-2026",
+          "province": "甘肃",
+          "year": "2026",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "",
+          "requirements": [
+            "大学生了解社会的必要性",
+            "大学生了解社会的途径",
+            "你的打算 Getting to Know the World Outside the Campus."
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "甘肃 2026 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-贵州-2026",
+          "province": "贵州",
+          "year": "2026",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "假设你是班长，请你以“校园安全”为主题，为班级拟定一份校园安全主题活动方案。\n内容要点必须包括：",
+          "requirements": [
+            "校园安全的重要性",
+            "如何实施这个方案"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "贵州 2026 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-山东-2025",
+          "province": "山东",
+          "year": "2025",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "Suppose you are Li Hua, a student at Hong Xing College. Write a letter to apply for a membership of the International Cultural Tourism Innovation Team.\n\nYour letter should include: 1) a brief introduction 2) the reason for application\n\nYou should write at least 100 words in English.",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "山东 2025 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-广西-2025",
+          "province": "广西",
+          "year": "2025",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "请以“My favourite season”为题写一篇短文，内容包括：\n你最喜欢的季节\n对该季节进行简单的描述\n该季节中你最喜欢的活动",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "广西 2025 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-江西-2025",
+          "province": "江西",
+          "year": "2025",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "在参加完学校组织的科技文化节之后，同学们很感兴趣，在英语课上，同学们就未来生活进行了讨论请以“<b>Life in the future</b>”为主题写一篇不少于100词的英语短文。\n\n关键词：无人驾驶技术(self- driving cars technology)、\n\n智能机器人(intelligent robot)、\n\n太空旅行(travel in space)\n\n要求：1.短文中至少要有一个提示关键词，可适当扩充。",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "江西 2025 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河南-2025",
+          "province": "河南",
+          "year": "2025",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "With a growing number of libraries, museums, culture centers, art galleries and other public cultural facilities being built, young people now enjoy numerous public services for the improvement of cultural literacy(素养), for example, by the end of 2020, the number of registered museums had reached 5788 across the country, with one new museum being opened every two days on average during the period of 2016-2020.",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "河南 2025 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-湖南-2025",
+          "province": "湖南",
+          "year": "2025",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "内容包括：你对这句话的看法，并用具体事例进行说明。\n\nLeave nothing for tomorrow which can be done today.\n\n注意：（1）除诗歌外，文体不限；（2）文中不得透露个人姓名和学校名称",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "湖南 2025 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-内蒙古-2024",
+          "province": "内蒙古",
+          "year": "2024",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "Healthy eating\n\nkeep healthy, important, An apple a day keeps the doctor away, good hobby.",
+          "requirements": [
+            "健康饮食的重要性；",
+            "良好的饮食习惯；",
+            "健康饮食的好处。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "内蒙古 2024 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-天津-2024",
+          "province": "天津",
+          "year": "2024",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "",
+          "requirements": [
+            "感谢史密斯在实习中的帮助；",
+            "谈谈在实习中的收获；",
+            "表达毕业后想去公司。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "天津 2024 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-宁夏-2024",
+          "province": "宁夏",
+          "year": "2024",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "请以 “What Does Music Bring Us” 为题写一篇文章，内容包括：",
+          "requirements": [
+            "音乐在我们校园生活中发挥的重要作用；",
+            "音乐给我们的生活带来的影响；",
+            "请对此主题发表个人的观点。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "宁夏 2024 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-安徽-2024",
+          "province": "安徽",
+          "year": "2024",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "当今时代，知识不断更新。我们如何跟上时代前进的步伐？请以“活到老，学到老”的话题谈谈自己的看法。\n\n内容要求：",
+          "requirements": [
+            "话题引入；",
+            "为什么要终身学习？ <b>Never Too Old To Learn</b>"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "安徽 2024 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-山东-2024",
+          "province": "山东",
+          "year": "2024",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "Suppose you are Li Hua. Write a letter to Chris, a foreign friend of yours, to introduce a creative cultural gift(文化创意礼品) made by yourself. Your letter should include:",
+          "requirements": [
+            "a description of the gift;",
+            "the reasons for making the gift."
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "山东 2024 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-海南-2024",
+          "province": "海南",
+          "year": "2024",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "假设你是李红，globe mirror 报刊的忠实读者，报刊最近在进行五周年活动，然后希望你能：",
+          "requirements": [
+            "对报纸进行表扬：该报刊有很多国内外信息以及有很多成功的名人故事。",
+            "对该报纸提建议：该报纸上关于指导英语的文章太少，希望报刊可以增加一些帮助英语学习的内容。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "海南 2024 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-甘肃-2024",
+          "province": "甘肃",
+          "year": "2024",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "",
+          "requirements": [
+            "你就读的专业和学校；",
+            "你的学习情况；",
+            "你的课余生活。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "甘肃 2024 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-辽宁-2024",
+          "province": "辽宁",
+          "year": "2024",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "假如你是汉学院学生会主席李明，代表学生会为即将举办的“外国留学生入学教育”活动招十名志愿者，帮助留学生熟悉环境，了解中国文化，请面向全院写一则招募海报。\n\n内容：",
+          "requirements": [
+            "交代清楚写作目的",
+            "志愿者的条件需要热爱、熟悉中国文化，熟知学院规章制度",
+            "要求志愿者英语口语强，“外国留学生入学教育”活动主要内容：校园参观；学院制度讲解；中国文化介绍。",
+            "联系方式"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "辽宁 2024 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-内蒙古-2023",
+          "province": "内蒙古",
+          "year": "2023",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "<c><b>A Day of My Mother</b></c>",
+          "requirements": [
+            "三段论",
+            "文章逻辑 第一段：介绍你的母亲是一个怎样的人 第二段：介绍母亲一天都干什么事情 第三段：表达最目前的爱意",
+            "时态和主谓一致，一般现在时，第三人称单数。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "内蒙古 2023 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-山东-2023",
+          "province": "山东",
+          "year": "2023",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "In this section, write an essay on <b>How to Play a Leading Role in the National Reading Campaign</b> based on the following information:\n\nDigital literacy (数字素养) skills are important for language learners to find, evaluate, and communicate information by using technology. As a college student, how should you improve your digital literacy skills for English learning?\n\nYour essay should include:",
+          "requirements": [
+            "the use of digital technology for English learning;",
+            "the ways of improving digital literacy skills for English learning."
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "山东 2023 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河北-2023",
+          "province": "河北",
+          "year": "2023",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "My Dream in the New Era\n不少于 100 词。",
+          "requirements": [
+            "新时代你的理想是什么；",
+            "请具体加以解释；",
+            "你如何为实现梦想而奋斗。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "河北 2023 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河南-2023",
+          "province": "河南",
+          "year": "2023",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "",
+          "requirements": [
+            "自古以来就有人性善恶之争，但善良一直是人类所推崇的；",
+            "请列举一些生活中你所经历或了解到的有关善良的事例；",
+            "请谈谈你对“善良的力量”的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "河南 2023 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-浙江-2023",
+          "province": "浙江",
+          "year": "2023",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "",
+          "requirements": [
+            "请阐明你对学生在教室里吃东西的看法。",
+            "陈述你的理由。"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "浙江 2023 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-湖北-2023",
+          "province": "湖北",
+          "year": "2023",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "围绕 “It is wise to take advice, so learn to listen to others and become wiser.” 展开，不少于 60 词。",
+          "requirements": [
+            "对这句话的理解；",
+            "听取别人意见的好处；",
+            "我的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "约 60 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "湖北 2023 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-辽宁-2023",
+          "province": "辽宁",
+          "year": "2023",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "假设你是王强，邀请 Jack 到你们学校参加以“中国文化日”为主题的中华文化传播活动，活动于这周六下午 1 点在学生活动中心举办。活动内容包括：“京剧表演”，“国画展览会”和“讲好中国故事”系列讲座。",
+          "requirements": [
+            "内容包括：",
+            "活动目的；②活动内容；③活动时间和地点；④期待尽快回信。",
+            "写作要求：",
+            "符合应用文的基本格式；②字数 80—100 词。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "辽宁 2023 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-天津-2022",
+          "province": "天津",
+          "year": "2022",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "You are supposed to write a composition on the topic \"The Clear Your Plate Campaign\". You should write no less than 100 words in three paragraphs and you should base your composition on the outline given below in Chinese.",
+          "requirements": [
+            "开展“光盘行动”的意义",
+            "开展“光盘行动”的措施",
+            "我对“光盘行动”看法"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "天津 2022 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-宁夏-2022",
+          "province": "宁夏",
+          "year": "2022",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "Part V Writing (20 points)\n要求：1.结构完整，句法正确，语意连贯；",
+          "requirements": [
+            "表达准确，格式规范，书写工整；",
+            "可以根据提示适当增加细节，以使行文连贯；",
+            "按照字数要求完成,文中不得出现自己姓名、学校等个人信息。"
+          ],
+          "hints": [],
+          "wordLimit": "约 80 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "宁夏 2022 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-山东-2022",
+          "province": "山东",
+          "year": "2022",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "Directions: In this section, write an essay on <b>How to Play a Leading Role in the National Reading Campaign</b> based on the following information:\n\nThe First National Conference on Reading was held in Beijing on 23 April and a national campaign was launched to promote people's love of reading. As a college student, how should you play a leading role in this campaign?\n\nYour essay should include:",
+          "requirements": [
+            "your understanding of the national reading campaign;",
+            "how to play a leading role in the campaign."
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "山东 2022 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-江西-2022",
+          "province": "江西",
+          "year": "2022",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "假设你是光明学院大二学生李华，有英国学生来学校参观，你要向教务处申请导游的职位，说明你的优点。\n\n<table>\n<tr><td>姓名</td><td>李华</td></tr>\n<tr><td>个人优势</td><td>1. 了解学校文化<br>2. 性格外向，乐于助人<br>3. 英语口语流利</td></tr>\n</table>\n\n注意：1. 100 词左右，开头结尾已经给出，不计总词数；",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "江西 2022 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河北-2022",
+          "province": "河北",
+          "year": "2022",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "Relieving Stress\n不少于 100 词。",
+          "requirements": [
+            "人们对失败的态度与看法；",
+            "你对失败的理解；",
+            "从失败中获得了什么。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "河北 2022 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河南-2022",
+          "province": "河南",
+          "year": "2022",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "Part VI Writing (20 points)\n请阅读提炼观点,实际举例论证,题目自拟。\nSuccess is the ability to go from failure to failure without losing enthusiasm. J. K. Rowling, the author of the famous Harry Potter novels, wrote her books during her work breaks. Tapping into her vivid imagination, she created a world that sold more than 500 million books and became hit movies. She is regarded as one of the most successful fiction authors in history, with an estimated net worth of $ 650 million. However, her success didn't come easy. She was rejected by publishers for dozens of times before one took a chance on her.",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "河南 2022 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-浙江-2022",
+          "province": "浙江",
+          "year": "2022",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "",
+          "requirements": [
+            "传播中国文化的重要性",
+            "你认为传播中国文化最好的方式（如建网站、写书、拍电影、举办活动等）及理由。"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "浙江 2022 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-甘肃-2022",
+          "province": "甘肃",
+          "year": "2022",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "Write a short composition of about 120 to 150 words (non-English majors) or 150 to 180 (English majors) based on the topic given below.\n\n<b>My plan of the undergraduate</b>\n(Why do you want to go to college/Why do you want to improve your education?)\n提示词：undergraduate 本科生\n[1]你为什么要专升本？\n[2]进入本科后，你的目标是那些？\n[3]还会有些方面的发展？",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "甘肃 2022 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-贵州-2022",
+          "province": "贵州",
+          "year": "2022",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "<c><b>The Importance of Time Management</b></c>\n\n要求：",
+          "requirements": [
+            "管理时间的重要性，可以节约我们的时间和精力；",
+            "作为大学生，我们应该怎么管理时间，管理好时间有助于我们学习、工作、生活；",
+            "只有管理好时间，才容易获得成功；"
+          ],
+          "hints": [],
+          "wordLimit": "约 90 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "贵州 2022 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-宁夏-2021",
+          "province": "宁夏",
+          "year": "2021",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "要求：",
+          "requirements": [
+            "结构完整，句法正确，语意连贯",
+            "表达准确，格式规范，书写工整",
+            "可以根据提示适当增加细节，以使行文连贯",
+            "按照字数要求完成 假定你是王军，你的新西兰朋友 Terry 将去中国朋友家做客，发邮件向你咨询有关中国的习俗，请你回复他邮件，邮件内容包括： 【1】 表示收到邮件，明确 Terry 的咨询内容；"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "宁夏 2021 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-山东-2021",
+          "province": "山东",
+          "year": "2021",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "The digital gap (数字鸿沟) has reduced the social participation of the elderly in recent years. Many of them have difficulties in using smart devices.\nYour essay should include:",
+          "requirements": [
+            "your understanding of this phenomenon, and",
+            "measures that should be taken to help the elderly."
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "山东 2021 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-江西-2021",
+          "province": "江西",
+          "year": "2021",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "假设你是光明学院大二学生李华，你校正在招募暑假假期中外学生交流活动的志愿者。请根据下面信息，写一封 e-mail，向学校外事办公室提出申请。\n\n<table>\n<tr><td colspan=\"2\">姓名：李华</td></tr>\n<tr><td>个人优势</td><td>1.英语口语流利；2.有相关工作经历；3.了解中国文化</td></tr>\n</table>\n\n注意：1.100 词左右；2.可以适当增加细节。以使行文连贯。",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "江西 2021 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河北-2021",
+          "province": "河北",
+          "year": "2021",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "My View on Happiness\n不少于 100 词。",
+          "requirements": [
+            "你对幸福的理解；",
+            "生活中你觉得幸福的一件事情；",
+            "影响幸福的重要因素。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "河北 2021 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-浙江-2021",
+          "province": "浙江",
+          "year": "2021",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "Write a composition on the topic <b>My Favorite Application</b>. You should write about 120 words following the outline given below.",
+          "requirements": [
+            "介绍一种你最喜爱的应用软件（APP）；",
+            "陈述你的理由。"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "浙江 2021 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-甘肃-2021",
+          "province": "甘肃",
+          "year": "2021",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "",
+          "requirements": [
+            "你认为传统的师生关系是什么样的？",
+            "你觉得的师生关系是什么样的？",
+            "为什么会这么认为？ <c><b>Relationship Between Students and Teachers</b></c>"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "甘肃 2021 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-福建-2021",
+          "province": "福建",
+          "year": "2021",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "常言道：早起的鸟儿有虫吃 (The early bird catches the worm.)。请以此为题，写一篇短文。\n内容包括：",
+          "requirements": [
+            "你对这句话的理解；",
+            "描述一个相关的经历；",
+            "恰当的结尾。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "福建 2021 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-贵州-2021",
+          "province": "贵州",
+          "year": "2021",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "请以“阅读的益处”为题，写一篇短文，主要内容包括：",
+          "requirements": [
+            "培养良好的阅读习惯，提高阅读能力；",
+            "开阔视野，获取更多的知识；",
+            "感受文字魅力，享受阅读乐趣；",
+            "提升写作水平。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "贵州 2021 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-陕西-2021",
+          "province": "陕西",
+          "year": "2021",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "For this part, you are required to write a composition of 120 to 180 words. Your writing should be based on the title and outline given below.\n\n<b>On Dreams</b>",
+          "requirements": [
+            "你有什么梦想？",
+            "你为什么有这样的梦想？",
+            "你如何实现梦想？"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "陕西 2021 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-天津-2020",
+          "province": "天津",
+          "year": "2020",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "",
+          "requirements": [
+            "工作和生活中处处体现团队合作精神；",
+            "有些人觉得团队合作无法显现个人的能力；",
+            "我的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "天津 2020 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-宁夏-2020",
+          "province": "宁夏",
+          "year": "2020",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "要求：1.结构完整，句法正确，语意连贯",
+          "requirements": [
+            "表达准确，格式规范，书写工整",
+            "可以根据提示适当增加细节，以使行文连贯",
+            "按照字数要求完成 假如你叫李华，是一名中国上海光华中学的学生，担任学校学生会主席，将负责与下个月来你校访问的英国中学生代表团联系，请发邮件告知英方团长 Mr. Smith 有关细节. 提示词汇：代表团 delegation；学生会 Student Union；联欢会 gala。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "宁夏 2020 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-山东-2020",
+          "province": "山东",
+          "year": "2020",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "It is time for students to go back to school. Suppose you are Li Hua. Write a letter to your classmate Wang Hong to give your suggestions about the prevention and control of the COVID-19 (新冠肺炎). Your letter should include:",
+          "requirements": [
+            "What measures should be taken after students return to school?",
+            "Why are these measures necessary? You should write neatly on the ANSWER SHEET."
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "山东 2020 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河北-2020",
+          "province": "河北",
+          "year": "2020",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "My View on Online Courses\n不少于 100 词。",
+          "requirements": [
+            "疫情期间网络课程愈发普及；",
+            "网络课程的优势及弊端；",
+            "对网课的建议。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "河北 2020 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河南-2020",
+          "province": "河南",
+          "year": "2020",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "For this part, you are supposed to write a composition on the topic: How to Relieve My Pressure. You should write at least 120 words, and base your composition on the outline given in Chinese below.",
+          "requirements": [
+            "目前大学生面临各种压力，如学习压力、经济压力、就业压力等等；",
+            "请列举你生活中有哪些压力，并举例说明；",
+            "你通常是如何缓解这些压力的。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "河南 2020 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-浙江-2020",
+          "province": "浙江",
+          "year": "2020",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "For this part, you are allowed 30 minutes to write a composition on the topic <b><i>My Favorite Application</i></b>. You should write about 120 words following the outline given below. Please write your composition on <i>The Answer Sheet</i>. (30 marks)",
+          "requirements": [
+            "介绍一种你最喜爱的中国传统艺术形式（戏曲、诗词、书画……）；",
+            "陈述你的理由。"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "浙江 2020 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-贵州-2020",
+          "province": "贵州",
+          "year": "2020",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "请根据以下内容要求，用英文写一篇关于你最喜欢的季节，字数不少于 90 词。\n\n内容要求：该季节的风景、气候、活动、你的感受和你对它到来的期待\n\n<b>The Season I Like Best</b>",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "约 90 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "贵州 2020 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-重庆-2020",
+          "province": "重庆",
+          "year": "2020",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "说明：根据以下信息拟写一则房屋出租广告。",
+          "requirements": [
+            "房屋类型：公寓套房；",
+            "房屋面积：900 平方英尺；",
+            "房屋情况：一间客房，两间卧室，一间浴室，可入住两位客人；",
+            "配套设施：有家具，不带家电，配有一个车库；",
+            "周边环境：靠近地铁站，附近有医院，公园和学校；",
+            "房屋状况：良好；",
+            "可入住时间：2020 年 9 月 16 号；",
+            "押金：950 美元；",
+            "租金：950 美元 / 月；"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "重庆 2020 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-陕西-2020",
+          "province": "陕西",
+          "year": "2020",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "<b>Finding a Job or Pursuing Further Studies</b>",
+          "requirements": [
+            "有些同学想大学毕业立刻就业，有些想继续深造；",
+            "列举以上两种想法的理由；",
+            "谈谈你的想法和理由。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "陕西 2020 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-宁夏-2019",
+          "province": "宁夏",
+          "year": "2019",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "要求：1. 结构完整，句法正确，语意连贯；",
+          "requirements": [
+            "表达准确，格式规范，书写工整；",
+            "按照字数要求完成。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "宁夏 2019 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-山西-2019",
+          "province": "山西",
+          "year": "2019",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "",
+          "requirements": [
+            "绿色生活方式已被人们广泛接受。",
+            "介绍你在家的具体做法(如节能节水、环保购物等)",
+            "提出倡议。(40 分)"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "山西 2019 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河北-2019",
+          "province": "河北",
+          "year": "2019",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "Relieving Stress\n不少于 100 词。",
+          "requirements": [
+            "现代生活中普遍存在着压力；",
+            "我的压力；",
+            "缓解压力的建议。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "河北 2019 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-山西-2018",
+          "province": "山西",
+          "year": "2018",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "",
+          "requirements": [
+            "网上购物( shopping online)越来越普遍。",
+            "你对网购的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "山西 2018 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河北-2018",
+          "province": "河北",
+          "year": "2018",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "Electronic Books\n不少于 100 词。",
+          "requirements": [
+            "越来越多的人选择阅读电子书籍；",
+            "电子书籍有优势，同时也存在弊端；"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "河北 2018 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河南-2018",
+          "province": "河南",
+          "year": "2018",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "For this part, you are supposed 10 write a composition on the topic: On Lifelong Learning. You should write at least 120 words, and base you composition on the outline given in Chinese below.",
+          "requirements": [
+            "什么是终身学习？",
+            "为什么要终身学习？",
+            "我的打算。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "河南 2018 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-浙江-2018",
+          "province": "浙江",
+          "year": "2018",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "题表：Population Transformation in China\n\n<table>\n<tr><td>Major indexes</td><td>Year of transition</td><td>Trend</td></tr>\n<tr><td>Population below 15</td><td>1975</td><td>decrease</td></tr>\n<tr><td>Population of labor between 15 and 64</td><td>2015</td><td>decrease</td></tr>\n<tr><td>Population above 65</td><td>1975</td><td>increase</td></tr>\n</table>",
+          "requirements": [
+            "简述表格内容，概括中国人口变化趋势。",
+            "简要说明中国人口变化可能带来的社会影响，如居民养老、代际关系、劳动力人口下降等。",
+            "提出相应的建议和措施。"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "浙江 2018 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-福建-2018",
+          "province": "福建",
+          "year": "2018",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "4月16日晚上7点在学校大礼堂将举办一场民族音乐会。请你以学校学生会主席的名义写一封邀请函,邀请喜欢中国传统文化的外籍教师 Mr.Big 参加。\n\nTo: Mr.Big\nFrom: Alex Wang, Chair of the Student Union\nFor: Chinese folk music concert\nPlace: School stadium\nTime: 7:00p.m., April 16th\n\n<r>March 24th, 2018</r>\n\nDear Mr. Big,\n\n<r>Sincerely yours,</r>\n<r>Alex Wang, Chair of the Student Union</r>",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "To: Mr.Big From: Alex Wang, Chair of the Student Union For: Chinese folk music concert",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "福建 2018 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-陕西-2018",
+          "province": "陕西",
+          "year": "2018",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "<b>On a Harmonious Dormitory Life</b>",
+          "requirements": [
+            "宿舍生活有时会出现不和谐的现象；",
+            "和谐宿舍生活的重要性；",
+            "如何创造和谐的宿舍生活。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "陕西 2018 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-黑龙江-2018",
+          "province": "黑龙江",
+          "year": "2018",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "<b>Directions:</b> Write a letter to your best friend describe the holiday you have just taken. You should write in no less than 60 words according to the following information given below.\nSender of the letter: Christine\nReceiver of the letter: Julie\n\n<r>Use today's date</r>",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "约 60 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "黑龙江 2018 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-宁夏-2017",
+          "province": "宁夏",
+          "year": "2017",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "In this part,you are required to write a composition of 120 to 150 words(非英语专业学生做)or 150 to 180 words(英语专业学生做).You should base your composition on the title and outline given below.\n\n<b>Diligence is the Key to Success</b>",
+          "requirements": [
+            "勤奋的重要性",
+            "懒惰是有害的",
+            "勤奋是成功的关键"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "宁夏 2017 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-山东-2017",
+          "province": "山东",
+          "year": "2017",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "",
+          "requirements": [
+            "有人认为学生的成绩应该由考试来决定。",
+            "有人认为学生的成绩应该由学习态度和课堂表现来定。",
+            "我的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "山东 2017 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河南-2017",
+          "province": "河南",
+          "year": "2017",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "For this part, you are supposed to write a composition on the topic Is Frustration a Bad Thing? You should write at least 120 words, and base your composition on the outline given in Chinese below.",
+          "requirements": [
+            "有些人认为挫折是坏事；",
+            "更多的人并不认为挫折是坏事；",
+            "我的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "河南 2017 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-浙江-2017",
+          "province": "浙江",
+          "year": "2017",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "For this part you are allowed 30 minutes to write a composition on the title: <b>Why is Online Shopping so Popular?</b> You should write about 120 words following the Chinese outline given below.",
+          "requirements": [
+            "越来越多的人在网上购物（如淘宝、亚马逊等）；",
+            "网上购物为什么受欢迎？",
+            "我的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "浙江 2017 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-贵州-2017",
+          "province": "贵州",
+          "year": "2017",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "Task 1 (10 points, each of 2 points)\n发件人：greetings@reply.hotmail.com\n日期：2017 年 4 月 10 日\n收件人：kongqy@hotmail.com\n主题：武晶已经收到来自 hotmail 的祝福\n你于 2017 年 4 月 8 日寄给武晶(wujing@online.com)的问候卡已经收到。\n如果你希望发出另一份问候，可以访问 http://greetings.hotmail.com. 你可以在 http://view.greetings.hotmail.com/greet/view 看到你发给武晶的问候。\n感谢使用 Hotmail 问候！\nHotmail 问候团队\n\nFrom: （82）______\nDate: 2017/4/10\nTo: （83）______\nSubject: Wu Jing has picked up your Hotmail Greeting\n\nThe Hotmail Greeting that you sent to Wu Jing （84）______ on April 10th, 2017 has been picked up.\n\nIf you'd like to send another greeting, you can do so at （85）______.\n\nYou can view the greeting that you sent to WuJing at （86）______.\n\nThanks for using Hotmail Greetings!\n\nThe Hotmail Greetings Team.",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "From: （82）______ Date: 2017/4/10 To: （83）______",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "贵州 2017 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-重庆-2017",
+          "province": "重庆",
+          "year": "2017",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "说明：重庆大学电气工程学院赵阳老师准备暑期期间出国旅游。因办理出国签证需要提供英文在职证明。请按以下信息为赵阳老师拟写一份英文在职证明。\n【1】 个人信息：姓名：赵阳，出生年月日：1980 年 9 月 23 日，护照号码：E02110336，婚姻状况：已婚；\n【2】工作单位，年限及职务：从 2010 年 9 月至今在重庆大学电气工程学院担任教学工作；\n【3】收入：月薪 6000 元（人民币，税后净收入）；\n【4】旅行期间的费用：由本人承担；\n【5】如需进一步了解相关信息，请致电：023-66897352；\n【6】保证赵阳会按期回国。\n\n<b>Words for reference:</b>\n在职证明 certificate of employment\n电气工程学院 School of Electrical Engineering\n保证 guarantee",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "重庆 2017 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-黑龙江-2017",
+          "province": "黑龙江",
+          "year": "2017",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "Recipient of the letter: Mr.Anderson\n\nSender of the letter : Gao Keming\n\nDate: (use today's date)\n\nContent:祝贺他被公司提升为经理",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "约 60 词",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "黑龙江 2017 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河南-2016",
+          "province": "河南",
+          "year": "2016",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "In this part, you're required to write a composition with at least 120 words on the topic of The Attitude Toward Crisis. Please write it on the Answer Sheet.",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "河南 2016 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-贵州-2016",
+          "province": "贵州",
+          "year": "2016",
+          "genre": "argument",
+          "title": "议论文",
+          "scenario": "江淮明，男，未婚，身体健康，1980 年 3 月出生于山东省青岛市，2003 年 7 月从西南职业技术学院环境工程（Environmental Engineering）专业毕业。爱好读书、足球和旅游。\n\n2003 年 7 月至 2005 年 2 月在黄河发电厂任助理工程师，负责污水的控制。2005 年 3 月至 7 月，在东京大学进行关于污水分析(analysis)的专业培训，获培训证书(certificate)。2005 年 9 月至今，在河南农业研究所( Agriculture Research Institute)工作。\n\n欲寻求与环境保护有关的工作。\n\n地址：中国河南省郑州市黄河路 37 号\n\n电话：0371-4587902\n\nJiang Huaiming\n\n37 Huanghe Street, Zhengzhou\n\nHenan Province, China\n\nTele: 0371-4587902\n\n<table>\n<tr><td>Job Objective:</td><td></td></tr>\n<tr><td>Education and Training:</td><td></td></tr>\n<tr><td>Work Experience:</td><td></td></tr>\n<tr><td>Personal Data:</td><td></td></tr>\n<tr><td>Born:</td><td></td></tr>\n<tr><td>Sex:</td><td></td></tr>\n<tr><td>Health:</td><td></td></tr>\n<tr><td>Marital status:</td><td></td></tr>\n<tr><td>Interests:</td><td></td></tr>\n<tr><td>References:</td><td></td></tr>\n</table>",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "议论文",
+          "kind": "argument",
+          "source": "贵州 2016 真题",
+          "genreReason": ""
+        }
+      ]
     },
     "opinion": {
       "count": 16,
       "kind": "argument",
+      "label": "观点选择型议论文",
       "provinces": 6,
       "topProvinces": [
         [
@@ -133,133 +3404,332 @@
         "2017",
         "2016"
       ],
-      "latestYear": "2026"
-    },
-    "invitation": {
-      "count": 10,
-      "kind": "practical",
-      "provinces": 7,
-      "topProvinces": [
-        [
-          "安徽",
-          2
-        ],
-        [
-          "山西",
-          2
-        ],
-        [
-          "广东",
-          2
-        ],
-        [
-          "内蒙古",
-          1
-        ],
-        [
-          "四川",
-          1
-        ],
-        [
-          "辽宁",
-          1
-        ]
-      ],
-      "years": [
-        "2026",
-        "2025",
-        "2024",
-        "2023",
-        "2022",
-        "2020",
-        "2018"
-      ],
-      "latestYear": "2026"
-    },
-    "notice": {
-      "count": 10,
-      "kind": "practical",
-      "provinces": 6,
-      "topProvinces": [
-        [
-          "广东",
-          3
-        ],
-        [
-          "重庆",
-          3
-        ],
-        [
-          "宁夏",
-          1
-        ],
-        [
-          "湖北",
-          1
-        ],
-        [
-          "贵州",
-          1
-        ],
-        [
-          "辽宁",
-          1
-        ]
-      ],
-      "years": [
-        "2025",
-        "2024",
-        "2023",
-        "2022",
-        "2020",
-        "2019",
-        "2018"
-      ],
-      "latestYear": "2025"
-    },
-    "speech": {
-      "count": 9,
-      "kind": "practical",
-      "provinces": 8,
-      "topProvinces": [
-        [
-          "山西",
-          2
-        ],
-        [
-          "四川",
-          1
-        ],
-        [
-          "江西",
-          1
-        ],
-        [
-          "海南",
-          1
-        ],
-        [
-          "福建",
-          1
-        ],
-        [
-          "贵州",
-          1
-        ]
-      ],
-      "years": [
-        "2026",
-        "2025",
-        "2024",
-        "2022",
-        "2020",
-        "2019"
-      ],
-      "latestYear": "2026"
+      "latestYear": "2026",
+      "tasks": [
+        {
+          "id": "exam-浙江-2026",
+          "province": "浙江",
+          "year": "2026",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "",
+          "requirements": [
+            "现在有越来越多的人喜欢睡前在手机上刷短视频，也有很多人喜欢在睡前阅读。",
+            "有些人认为睡前阅读可以使他们放松，更好的入眠；也有人认为睡前阅读让人兴奋，难以入睡。",
+            "你的观点。"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "浙江 2026 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-陕西-2026",
+          "province": "陕西",
+          "year": "2026",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "<b>On Labor Education</b>",
+          "requirements": [
+            "如今劳动教育越来越受到重视",
+            "劳动教育实践形式多种多样(如做家务，打扫校园，植树等)",
+            "你的观点"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "陕西 2026 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-浙江-2025",
+          "province": "浙江",
+          "year": "2025",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "",
+          "requirements": [
+            "限时考试是要求学生在规定时间内完成考试的一种传统方式。有人认为这种考试方式是公平的，所有学生都面临同等挑战和压力；有人认为这种考试方式不够公平，有些学生不能发挥正常水平。",
+            "请阐述你的观点和理由。"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "浙江 2025 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-陕西-2025",
+          "province": "陕西",
+          "year": "2025",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "<b>The Importance of Time Management</b>",
+          "requirements": [
+            "现如今，越来越多的人意识到时间管理对我们的学习生活有着深远的影响；",
+            "时间管理的重要性；",
+            "你的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "陕西 2025 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河南-2024",
+          "province": "河南",
+          "year": "2024",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "",
+          "requirements": [
+            "有人说机不可失，时不再来；",
+            "有人说天道酬勤；",
+            "请说出你的观点，题目自拟。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "河南 2024 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-浙江-2024",
+          "province": "浙江",
+          "year": "2024",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "",
+          "requirements": [
+            "相互影响在家人，朋友，同学之间非常普遍；",
+            "这种影响可能是积极的，也可能是消极的。请谈谈你的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "浙江 2024 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-陕西-2024",
+          "province": "陕西",
+          "year": "2024",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "<b>The Benefits of Learning a Foreign Language</b>",
+          "requirements": [
+            "如今越来越多的人重视外语学习；",
+            "学习外语（在升学、就业、旅游等方面）的好处；",
+            "你的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "陕西 2024 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-陕西-2023",
+          "province": "陕西",
+          "year": "2023",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "<b>The Importance of Skills Learning</b>",
+          "requirements": [
+            "越来越多的人重视学习一门新技能（如：驾驶、烹饪、急救等）；",
+            "学习新技能的重要性；",
+            "你的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "陕西 2023 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河南-2021",
+          "province": "河南",
+          "year": "2021",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "",
+          "requirements": [
+            "人们的购物态度不同；",
+            "有人把购物看成一种乐趣,有人把购物看成一种任务；",
+            "你的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "河南 2021 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-山东-2019",
+          "province": "山东",
+          "year": "2019",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "",
+          "requirements": [
+            "随着网络的发达和普及，越来越多的人通过网络获取信息，喜欢网络阅读，去书店买书阅读的人越来越少。",
+            "读纸板书籍给我们带来的乐趣是网络阅读达不到的。",
+            "你的观点。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "山东 2019 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-陕西-2019",
+          "province": "陕西",
+          "year": "2019",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "<b>College Students' Doing Part-time Jobs</b>",
+          "requirements": [
+            "大学生做兼职的益处；",
+            "大学生做兼职的弊端；",
+            "你的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "陕西 2019 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-山东-2018",
+          "province": "山东",
+          "year": "2018",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "",
+          "requirements": [
+            "当前微信成为人们生活中不可或缺的部分；",
+            "微信给我们生活带来怎样的影响和改变；",
+            "你的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "山东 2018 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河北-2017",
+          "province": "河北",
+          "year": "2017",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "To Learn or to Practice\n不少于 120 词。",
+          "requirements": [
+            "学习与实践的关系；",
+            "二者的重要性；",
+            "你的观点。"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "河北 2017 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-陕西-2017",
+          "province": "陕西",
+          "year": "2017",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "For this part, you are required to write a composition of 120 to 180 words. Your writing should be based on the title and outline given below.\n\n<b>Addiction to Smartphones</b>",
+          "requirements": [
+            "迷恋智能手机的人越来越多；",
+            "迷恋智能手机所带来的后果；",
+            "你的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "陕西 2017 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-天津-2016",
+          "province": "天津",
+          "year": "2016",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "",
+          "requirements": [
+            "是否允许手机进课堂引起人们的普遍关注。",
+            "对于手机进课堂，人们有不同的解释。",
+            "你的观点。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "天津 2016 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-陕西-2016",
+          "province": "陕西",
+          "year": "2016",
+          "genre": "opinion",
+          "title": "观点选择型议论文",
+          "scenario": "Write a composition of 120 to 180 words.\n\n<b>Reusing Textbooks</b>",
+          "requirements": [
+            "有人认为课本应当反复使用；",
+            "这样做的好处和影响；",
+            "你的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "观点选择型议论文",
+          "kind": "argument",
+          "source": "陕西 2016 真题",
+          "genreReason": ""
+        }
+      ]
     },
     "cause": {
       "count": 9,
       "kind": "argument",
+      "label": "原因分析型议论文",
       "provinces": 5,
       "topProvinces": [
         [
@@ -291,50 +3761,190 @@
         "2017",
         "2016"
       ],
-      "latestYear": "2026"
-    },
-    "application": {
-      "count": 7,
-      "kind": "practical",
-      "provinces": 6,
-      "topProvinces": [
-        [
-          "广东",
-          2
-        ],
-        [
-          "安徽",
-          1
-        ],
-        [
-          "山西",
-          1
-        ],
-        [
-          "广西",
-          1
-        ],
-        [
-          "福建",
-          1
-        ],
-        [
-          "黑龙江",
-          1
-        ]
-      ],
-      "years": [
-        "2026",
-        "2025",
-        "2023",
-        "2022",
-        "2016"
-      ],
-      "latestYear": "2026"
+      "latestYear": "2026",
+      "tasks": [
+        {
+          "id": "exam-河北-2026",
+          "province": "河北",
+          "year": "2026",
+          "genre": "cause",
+          "title": "原因分析型议论文",
+          "scenario": "",
+          "requirements": [
+            "请你列举一个或几个河北元素，简单介绍；",
+            "选择河北元素的原因；",
+            "不只有名胜古迹，美食，文化艺术，还有很多。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "原因分析型议论文",
+          "kind": "argument",
+          "source": "河北 2026 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河北-2025",
+          "province": "河北",
+          "year": "2025",
+          "genre": "cause",
+          "title": "原因分析型议论文",
+          "scenario": "My Major\n不少于 100 词。",
+          "requirements": [
+            "简单描述你所学的专业；",
+            "你选择该专业的原因；",
+            "你的努力方向。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "原因分析型议论文",
+          "kind": "argument",
+          "source": "河北 2025 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-甘肃-2025",
+          "province": "甘肃",
+          "year": "2025",
+          "genre": "cause",
+          "title": "原因分析型议论文",
+          "scenario": "College Students' Mental Health\n近年来，大学生的心理健康状况越来越受到人们的关注。作为一所大学生，你应该如何改善你的心理健康状况？\n你的文章应该包括：",
+          "requirements": [
+            "目前大学生心理健康现状",
+            "大学生出现心理问题的主要原因",
+            "大学生改善心理健康状况的途径"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "原因分析型议论文",
+          "kind": "argument",
+          "source": "甘肃 2025 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-甘肃-2023",
+          "province": "甘肃",
+          "year": "2023",
+          "genre": "cause",
+          "title": "原因分析型议论文",
+          "scenario": "Write a composition of 100 to 120 words on the topic of \"Emphasize Oral English Learning\" according to the outline. Remember that the contents of the outline should be included in your composition.",
+          "requirements": [
+            "现在的学生在英语学习中不注重英语口语；",
+            "导致这一问题的原因是什么？",
+            "你认为应该怎么做？"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "原因分析型议论文",
+          "kind": "argument",
+          "source": "甘肃 2023 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-天津-2018",
+          "province": "天津",
+          "year": "2018",
+          "genre": "cause",
+          "title": "原因分析型议论文",
+          "scenario": "",
+          "requirements": [
+            "一些大学生越来越追求高消费",
+            "出现这种现象的原因",
+            "我的观点"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "原因分析型议论文",
+          "kind": "argument",
+          "source": "天津 2018 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-天津-2017",
+          "province": "天津",
+          "year": "2017",
+          "genre": "cause",
+          "title": "原因分析型议论文",
+          "scenario": "",
+          "requirements": [
+            "如今电视选秀类节目众多",
+            "这类节目热播的原因",
+            "我对此类节目的看法"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "原因分析型议论文",
+          "kind": "argument",
+          "source": "天津 2017 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-山西-2017",
+          "province": "山西",
+          "year": "2017",
+          "genre": "cause",
+          "title": "原因分析型议论文",
+          "scenario": "1．如今大学生毕业了也难找工作。\n2．出现这种情况的原因。\n3．解决办法。",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "原因分析型议论文",
+          "kind": "argument",
+          "source": "山西 2017 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河北-2016",
+          "province": "河北",
+          "year": "2016",
+          "genre": "cause",
+          "title": "原因分析型议论文",
+          "scenario": "Haze and Air pollution\n不少于 100 词。",
+          "requirements": [
+            "当前环境污染问题日益严重，原因何在",
+            "解决该问题的措施",
+            "保护环境利人利己，人人有责"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "原因分析型议论文",
+          "kind": "argument",
+          "source": "河北 2016 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-浙江-2016",
+          "province": "浙江",
+          "year": "2016",
+          "genre": "cause",
+          "title": "原因分析型议论文",
+          "scenario": "",
+          "requirements": [
+            "城市里越来越多的人以车代步；",
+            "而我决定不再开车，其原因是……",
+            "结论或者建议"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "原因分析型议论文",
+          "kind": "argument",
+          "source": "浙江 2016 真题",
+          "genreReason": ""
+        }
+      ]
     },
     "pros-cons": {
       "count": 5,
       "kind": "argument",
+      "label": "利弊型议论文",
       "provinces": 3,
       "topProvinces": [
         [
@@ -356,11 +3966,114 @@
         "2021",
         "2019"
       ],
-      "latestYear": "2023"
+      "latestYear": "2023",
+      "tasks": [
+        {
+          "id": "exam-天津-2023",
+          "province": "天津",
+          "year": "2023",
+          "genre": "pros-cons",
+          "title": "利弊型议论文",
+          "scenario": "",
+          "requirements": [
+            "短视频流行的原因",
+            "短视频的利与弊",
+            "对短视频的看法"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "利弊型议论文",
+          "kind": "argument",
+          "source": "天津 2023 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-陕西-2022",
+          "province": "陕西",
+          "year": "2022",
+          "genre": "pros-cons",
+          "title": "利弊型议论文",
+          "scenario": "<b>Keeping Pets on Campus</b>",
+          "requirements": [
+            "如今越来越多的大学生喜欢养宠物；",
+            "大学生在校园内养宠物的利弊；",
+            "你的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "利弊型议论文",
+          "kind": "argument",
+          "source": "陕西 2022 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-天津-2021",
+          "province": "天津",
+          "year": "2021",
+          "genre": "pros-cons",
+          "title": "利弊型议论文",
+          "scenario": "",
+          "requirements": [
+            "网上购物十分普遍；",
+            "网上购物的利与弊；",
+            "你对网上购物的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "利弊型议论文",
+          "kind": "argument",
+          "source": "天津 2021 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-天津-2019",
+          "province": "天津",
+          "year": "2019",
+          "genre": "pros-cons",
+          "title": "利弊型议论文",
+          "scenario": "",
+          "requirements": [
+            "城市化进程越来越快",
+            "城市化带来的利与弊",
+            "我的看法"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "利弊型议论文",
+          "kind": "argument",
+          "source": "天津 2019 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河南-2019",
+          "province": "河南",
+          "year": "2019",
+          "genre": "pros-cons",
+          "title": "利弊型议论文",
+          "scenario": "",
+          "requirements": [
+            "目前，越来越多的大学生做兼职；",
+            "大学生做兼职的利弊；",
+            "你的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "利弊型议论文",
+          "kind": "argument",
+          "source": "河南 2019 真题",
+          "genreReason": ""
+        }
+      ]
     },
     "narrative": {
       "count": 4,
       "kind": "argument",
+      "label": "记叙类议论文",
       "provinces": 2,
       "topProvinces": [
         [
@@ -378,11 +4091,96 @@
         "2020",
         "2016"
       ],
-      "latestYear": "2026"
+      "latestYear": "2026",
+      "tasks": [
+        {
+          "id": "exam-福建-2026",
+          "province": "福建",
+          "year": "2026",
+          "genre": "narrative",
+          "title": "记叙类议论文",
+          "scenario": "Your writing should be based on the title and outline given below.\n\n周末，有些同学喜欢在家“充电”，有些想去玩，有些选择发展兴趣爱好(eg.健身、绘画、义工)。有些选择去兼职。你倾向于如何度过周末?请参考一下提示写一篇英语短文描述你的某个典型周末。\n\n写作思路参考：",
+          "requirements": [
+            "开头：表明倾向；",
+            "主题：描述你所度过的某个典型周末，并解释你为什么喜欢这种方式；",
+            "结尾：总结自己从中有什么收获。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "记叙类议论文",
+          "kind": "argument",
+          "source": "福建 2026 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-河北-2024",
+          "province": "河北",
+          "year": "2024",
+          "genre": "narrative",
+          "title": "记叙类议论文",
+          "scenario": "My Travel\nIn this part you are required to write a composition entitled My Travel in no less than 100 words according to the following Chinese outline. Please remember to write it on the Answer Sheet.",
+          "requirements": [
+            "你是否喜欢旅行；",
+            "请简单描述你的一次旅行；",
+            "你认为旅行的意义或影响。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "记叙类议论文",
+          "kind": "argument",
+          "source": "河北 2024 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-福建-2020",
+          "province": "福建",
+          "year": "2020",
+          "genre": "narrative",
+          "title": "记叙类议论文",
+          "scenario": "三年的大学生活即将结束，请你以经历过的志愿者活动或其他社会实践活动为主题，写一篇100词左右的英语短文，重点描写你所亲身经历且印象深刻的一次活动，并简要描述你参加活动的体会。注意:文中不得出现自己的真实姓名。\n参考词汇：",
+          "requirements": [
+            "志愿者 (volunteer)",
+            "社会实践 (social practice)",
+            "印象深刻的 (impressive)"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "记叙类议论文",
+          "kind": "argument",
+          "source": "福建 2020 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-福建-2016",
+          "province": "福建",
+          "year": "2016",
+          "genre": "narrative",
+          "title": "记叙类议论文",
+          "scenario": "母亲节将至，请以“My Mother”为题写一篇 100 词左右的短文，从性格、爱好等方面简略描述你的母亲，重点描述一件发生在你和母亲之间难忘感人的事，并简要说明你应如何回报母亲的爱。\n\n注意：文中不能出现考生的真实姓名。\n\n参考词汇：(1)勤劳善良(hard-working and kind-hearted)",
+          "requirements": [
+            "坚强不屈(strong-willed)",
+            "热爱生活(be enthusiastic about life)",
+            "难忘的(unforgettable)"
+          ],
+          "hints": [
+            "(1)勤劳善良(hard-working and kind-hearted)"
+          ],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "记叙类议论文",
+          "kind": "argument",
+          "source": "福建 2016 真题",
+          "genreReason": ""
+        }
+      ]
     },
     "problem-solution": {
       "count": 3,
       "kind": "argument",
+      "label": "问题解决型议论文",
       "provinces": 3,
       "topProvinces": [
         [
@@ -402,110 +4200,72 @@
         "2017",
         "2016"
       ],
-      "latestYear": "2017"
-    },
-    "recommendation": {
-      "count": 2,
-      "kind": "practical",
-      "provinces": 2,
-      "topProvinces": [
-        [
-          "安徽",
-          1
-        ],
-        [
-          "黑龙江",
-          1
-        ]
-      ],
-      "years": [
-        "2022",
-        "2019"
-      ],
-      "latestYear": "2022"
-    },
-    "apology": {
-      "count": 2,
-      "kind": "practical",
-      "provinces": 2,
-      "topProvinces": [
-        [
-          "山西",
-          1
-        ],
-        [
-          "辽宁",
-          1
-        ]
-      ],
-      "years": [
-        "2023",
-        "2018"
-      ],
-      "latestYear": "2023"
-    },
-    "suggestion": {
-      "count": 2,
-      "kind": "practical",
-      "provinces": 2,
-      "topProvinces": [
-        [
-          "广东",
-          1
-        ],
-        [
-          "重庆",
-          1
-        ]
-      ],
-      "years": [
-        "2026"
-      ],
-      "latestYear": "2026"
-    },
-    "complaint": {
-      "count": 2,
-      "kind": "practical",
-      "provinces": 2,
-      "topProvinces": [
-        [
-          "广东",
-          1
-        ],
-        [
-          "黑龙江",
-          1
-        ]
-      ],
-      "years": [
-        "2020",
-        "2017"
-      ],
-      "latestYear": "2020"
-    },
-    "thanks": {
-      "count": 2,
-      "kind": "practical",
-      "provinces": 2,
-      "topProvinces": [
-        [
-          "江西",
-          1
-        ],
-        [
-          "辽宁",
-          1
-        ]
-      ],
-      "years": [
-        "2026",
-        "2021"
-      ],
-      "latestYear": "2026"
+      "latestYear": "2017",
+      "tasks": [
+        {
+          "id": "exam-辽宁-2017",
+          "province": "辽宁",
+          "year": "2017",
+          "genre": "problem-solution",
+          "title": "问题解决型议论文",
+          "scenario": "兹致函告知我方苹果汁订单 2017-15 号货已到。检验报告表明苹果汁每桶短重 1-5 公斤，共计短重 300 公斤。鉴于此，我方不得不向卖方提出 1000 美元的索赔，另加检验费用。现随函附寄 SY2017-312 号检验报告，望该问题得以早日解决。\n\n写作要求：",
+          "requirements": [
+            "符合应用文的基本格式"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "问题解决型议论文",
+          "kind": "argument",
+          "source": "辽宁 2017 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-宁夏-2016",
+          "province": "宁夏",
+          "year": "2016",
+          "genre": "problem-solution",
+          "title": "问题解决型议论文",
+          "scenario": "<b>Taking Care of Your Old Parents</b>",
+          "requirements": [
+            "现在有很多人关心下一代超过关心年老的父母。",
+            "这一现象带来什么问题。",
+            "你认为应该怎么做。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "问题解决型议论文",
+          "kind": "argument",
+          "source": "宁夏 2016 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-山东-2016",
+          "province": "山东",
+          "year": "2016",
+          "genre": "problem-solution",
+          "title": "问题解决型议论文",
+          "scenario": "",
+          "requirements": [
+            "有人认为解决能源危机的方法是节约。",
+            "有人则认为开发新的能源是最好的方法。",
+            "我的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "问题解决型议论文",
+          "kind": "argument",
+          "source": "山东 2016 真题",
+          "genreReason": ""
+        }
+      ]
     },
     "picture-chart": {
       "count": 2,
       "kind": "argument",
+      "label": "图片图表类议论文",
       "provinces": 2,
       "topProvinces": [
         [
@@ -521,22 +4281,114 @@
         "2019",
         "2016"
       ],
-      "latestYear": "2019"
+      "latestYear": "2019",
+      "tasks": [
+        {
+          "id": "exam-浙江-2019",
+          "province": "浙江",
+          "year": "2019",
+          "genre": "picture-chart",
+          "title": "图片图表类议论文",
+          "scenario": "<c><b>Chinese Students Studying Abroad and Returning</b></c>\n\n<figure>https://img.studyflow.com.cn/questions/a618e730-3a2b-4f94-8c02-e522dab6ca6e/content/1794223434162.png</figure>",
+          "requirements": [
+            "根据图表简述中国学生赴国外学习及学成归国的总体情况。",
+            "分析原因（中国经济发展、全球化等）。",
+            "探究大量中国学生学成归国对中国的影响（行业发展、人才储备、国际交流等）。"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "",
+          "genreLabel": "图片图表类议论文",
+          "kind": "argument",
+          "source": "浙江 2019 真题",
+          "genreReason": ""
+        },
+        {
+          "id": "exam-重庆-2016",
+          "province": "重庆",
+          "year": "2016",
+          "genre": "picture-chart",
+          "title": "图片图表类议论文",
+          "scenario": "说明：下图是关于网络购物原因的调查结果，假定你是调查员，请根据下图信息你写一份书面汇报。\n\n<c><b>Reasons for Shopping Online</b></c>\n\n<figure>https://img.studyflow.com.cn/questions/a9c20499-cf98-4f79-8b9a-bf641a86d971/content/1795069156293.jpeg</figure>",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "图片图表类议论文",
+          "kind": "argument",
+          "source": "重庆 2016 真题",
+          "genreReason": ""
+        }
+      ]
     },
-    "introduction": {
-      "count": 1,
-      "kind": "practical",
-      "provinces": 1,
+    "other": {
+      "count": 2,
+      "kind": "other",
+      "label": "简历 / 表格",
+      "provinces": 2,
       "topProvinces": [
         [
-          "四川",
+          "广东",
+          1
+        ],
+        [
+          "广西",
           1
         ]
       ],
       "years": [
-        "2022"
+        "2026",
+        "2016"
       ],
-      "latestYear": "2022"
+      "latestYear": "2026",
+      "tasks": [
+        {
+          "id": "exam-广西-2026",
+          "province": "广西",
+          "year": "2026",
+          "genre": "other",
+          "title": "简历 / 表格",
+          "scenario": "假设你是思明职业技术学院的学生王明，即将毕业，想应聘 Y 公司技术员的职位。请根据以下信息填写申请表并完成自我评价。",
+          "requirements": [
+            "填表日期:2026年4月25日",
+            "家庭住址:N市北京路26号",
+            "手机号码:12345678910",
+            "电子邮箱:wangming202604@163.com",
+            "期望月薪:约6000元",
+            "自我评价:请用一段话对自己进行评价,包括性格特征,学业成就,实习或社会实践经历,个人能力及核心竞争力等,字数不少于80词。"
+          ],
+          "hints": [
+            "自信的 confident",
+            "专业 major",
+            "毕业 graduate",
+            "实习 internship",
+            "解决问题 problem-solving",
+            "胜任 be qualified for(注意:词汇仅供参考,可酌情选用)"
+          ],
+          "wordLimit": "约 80 词",
+          "givenOpening": "",
+          "genreLabel": "简历 / 表格",
+          "kind": "other",
+          "source": "广西 2026 真题",
+          "genreReason": "填写求职申请表并用一段话完成自我评价"
+        },
+        {
+          "id": "exam-广东-2016",
+          "province": "广东",
+          "year": "2016",
+          "genre": "other",
+          "title": "简历 / 表格",
+          "scenario": "请根据自己的具体情况写一份简历去谋求一份教师职业，内容包括个人信息、教育背景和工作经历。还可包含事业目标（objective 或 career objective）、获奖情况（awards）和特长（special skills）等。",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "简历 / 表格",
+          "kind": "other",
+          "source": "广东 2016 真题",
+          "genreReason": "根据自身情况写一份求职简历"
+        }
+      ]
     }
   },
   "byProvince": {
@@ -544,6 +4396,7 @@
       "total": 11,
       "practical": 2,
       "argument": 9,
+      "other": 0,
       "practicalRatio": 0.18,
       "genres": [
         [
@@ -555,12 +4408,16 @@
           3
         ],
         [
-          "letter",
+          "cause",
           2
         ],
         [
-          "cause",
-          2
+          "apology",
+          1
+        ],
+        [
+          "application",
+          1
         ],
         [
           "opinion",
@@ -585,6 +4442,7 @@
       "total": 11,
       "practical": 0,
       "argument": 11,
+      "other": 0,
       "practicalRatio": 0.0,
       "genres": [
         [
@@ -616,8 +4474,9 @@
     },
     "广东": {
       "total": 11,
-      "practical": 11,
+      "practical": 10,
       "argument": 0,
+      "other": 1,
       "practicalRatio": 1.0,
       "genres": [
         [
@@ -625,19 +4484,19 @@
           3
         ],
         [
-          "letter",
-          2
-        ],
-        [
-          "application",
-          2
-        ],
-        [
           "invitation",
-          2
+          3
         ],
         [
           "suggestion",
+          1
+        ],
+        [
+          "application",
+          1
+        ],
+        [
+          "introduction",
           1
         ],
         [
@@ -663,6 +4522,7 @@
       "total": 11,
       "practical": 0,
       "argument": 11,
+      "other": 0,
       "practicalRatio": 0.0,
       "genres": [
         [
@@ -700,6 +4560,7 @@
       "total": 11,
       "practical": 0,
       "argument": 11,
+      "other": 0,
       "practicalRatio": 0.0,
       "genres": [
         [
@@ -733,6 +4594,7 @@
       "total": 11,
       "practical": 0,
       "argument": 11,
+      "other": 0,
       "practicalRatio": 0.0,
       "genres": [
         [
@@ -770,10 +4632,11 @@
       "total": 11,
       "practical": 6,
       "argument": 5,
+      "other": 0,
       "practicalRatio": 0.55,
       "genres": [
         [
-          "letter",
+          "introduction",
           4
         ],
         [
@@ -811,6 +4674,7 @@
       "total": 11,
       "practical": 5,
       "argument": 6,
+      "other": 0,
       "practicalRatio": 0.45,
       "genres": [
         [
@@ -818,11 +4682,15 @@
           6
         ],
         [
-          "letter",
-          3
+          "introduction",
+          2
         ],
         [
-          "speech",
+          "application",
+          1
+        ],
+        [
+          "recommendation",
           1
         ],
         [
@@ -848,6 +4716,7 @@
       "total": 11,
       "practical": 0,
       "argument": 11,
+      "other": 0,
       "practicalRatio": 0.0,
       "genres": [
         [
@@ -881,18 +4750,27 @@
       "total": 11,
       "practical": 9,
       "argument": 2,
+      "other": 0,
       "practicalRatio": 0.82,
       "genres": [
         [
-          "letter",
-          4
+          "introduction",
+          2
         ],
         [
           "argument",
           2
         ],
         [
-          "speech",
+          "notice",
+          1
+        ],
+        [
+          "thanks",
+          1
+        ],
+        [
+          "help",
           1
         ],
         [
@@ -930,6 +4808,7 @@
       "total": 10,
       "practical": 7,
       "argument": 3,
+      "other": 0,
       "practicalRatio": 0.7,
       "genres": [
         [
@@ -953,7 +4832,7 @@
           1
         ],
         [
-          "letter",
+          "introduction",
           1
         ],
         [
@@ -978,6 +4857,7 @@
       "total": 9,
       "practical": 2,
       "argument": 7,
+      "other": 0,
       "practicalRatio": 0.22,
       "genres": [
         [
@@ -985,7 +4865,7 @@
           6
         ],
         [
-          "letter",
+          "introduction",
           1
         ],
         [
@@ -1013,6 +4893,7 @@
       "total": 9,
       "practical": 6,
       "argument": 3,
+      "other": 0,
       "practicalRatio": 0.67,
       "genres": [
         [
@@ -1020,11 +4901,11 @@
           2
         ],
         [
-          "invitation",
-          1
+          "notice",
+          2
         ],
         [
-          "speech",
+          "invitation",
           1
         ],
         [
@@ -1032,11 +4913,7 @@
           1
         ],
         [
-          "notice",
-          1
-        ],
-        [
-          "letter",
+          "application",
           1
         ],
         [
@@ -1064,6 +4941,7 @@
       "total": 9,
       "practical": 6,
       "argument": 3,
+      "other": 0,
       "practicalRatio": 0.67,
       "genres": [
         [
@@ -1071,7 +4949,7 @@
           3
         ],
         [
-          "letter",
+          "suggestion",
           2
         ],
         [
@@ -1079,7 +4957,7 @@
           2
         ],
         [
-          "suggestion",
+          "help",
           1
         ],
         [
@@ -1101,12 +4979,13 @@
     },
     "安徽": {
       "total": 7,
-      "practical": 6,
-      "argument": 1,
-      "practicalRatio": 0.86,
+      "practical": 5,
+      "argument": 2,
+      "other": 0,
+      "practicalRatio": 0.71,
       "genres": [
         [
-          "letter",
+          "argument",
           2
         ],
         [
@@ -1114,15 +4993,15 @@
           2
         ],
         [
-          "argument",
-          1
-        ],
-        [
           "application",
           1
         ],
         [
           "recommendation",
+          1
+        ],
+        [
+          "introduction",
           1
         ]
       ],
@@ -1140,18 +5019,27 @@
       "total": 7,
       "practical": 5,
       "argument": 2,
+      "other": 0,
       "practicalRatio": 0.71,
       "genres": [
-        [
-          "letter",
-          4
-        ],
         [
           "argument",
           2
         ],
         [
           "notice",
+          2
+        ],
+        [
+          "invitation",
+          1
+        ],
+        [
+          "help",
+          1
+        ],
+        [
+          "introduction",
           1
         ]
       ],
@@ -1169,6 +5057,7 @@
       "total": 6,
       "practical": 3,
       "argument": 3,
+      "other": 0,
       "practicalRatio": 0.5,
       "genres": [
         [
@@ -1184,7 +5073,7 @@
           1
         ],
         [
-          "letter",
+          "recommendation",
           1
         ]
       ],
@@ -1201,6 +5090,7 @@
       "total": 6,
       "practical": 0,
       "argument": 6,
+      "other": 0,
       "practicalRatio": 0.0,
       "genres": [
         [
@@ -1225,18 +5115,19 @@
       "total": 5,
       "practical": 5,
       "argument": 0,
+      "other": 0,
       "practicalRatio": 1.0,
       "genres": [
         [
-          "letter",
+          "invitation",
           2
         ],
         [
-          "speech",
+          "suggestion",
           1
         ],
         [
-          "invitation",
+          "speech",
           1
         ],
         [
@@ -1256,6 +5147,7 @@
       "total": 4,
       "practical": 1,
       "argument": 3,
+      "other": 0,
       "practicalRatio": 0.25,
       "genres": [
         [
@@ -1278,18 +5170,23 @@
       "total": 4,
       "practical": 3,
       "argument": 1,
+      "other": 0,
       "practicalRatio": 0.75,
       "genres": [
-        [
-          "letter",
-          2
-        ],
         [
           "speech",
           1
         ],
         [
+          "invitation",
+          1
+        ],
+        [
           "argument",
+          1
+        ],
+        [
+          "complaint",
           1
         ]
       ],
@@ -1304,14 +5201,19 @@
       "total": 3,
       "practical": 2,
       "argument": 1,
+      "other": 0,
       "practicalRatio": 0.67,
       "genres": [
         [
-          "letter",
-          2
+          "introduction",
+          1
         ],
         [
           "argument",
+          1
+        ],
+        [
+          "invitation",
           1
         ]
       ],
@@ -1323,14 +5225,11 @@
     },
     "广西": {
       "total": 2,
-      "practical": 1,
+      "practical": 0,
       "argument": 1,
-      "practicalRatio": 0.5,
+      "other": 1,
+      "practicalRatio": 0.0,
       "genres": [
-        [
-          "application",
-          1
-        ],
         [
           "argument",
           1
@@ -1343,13 +5242,13 @@
     }
   },
   "conventions": {
-    "应用文占比": 0.419,
-    "议论文占比": 0.581,
-    "给出开头结尾比例": 0.073,
-    "明确字数要求比例": 0.351,
-    "带编号提纲比例": 0.838,
-    "提供参考词汇比例": 0.052,
-    "平均提纲条数": 2.68,
+    "应用文占比": 0.407,
+    "议论文占比": 0.593,
+    "给出开头结尾比例": 0.074,
+    "明确字数要求比例": 0.349,
+    "带编号提纲比例": 0.841,
+    "提供参考词汇比例": 0.048,
+    "平均提纲条数": 2.67,
     "最常见词数要求": [
       [
         "100",
@@ -1361,7 +5260,7 @@
       ],
       [
         "80",
-        6
+        5
       ],
       [
         "60",
@@ -1376,6 +5275,6 @@
         1
       ]
     ],
-    "平均题面长度(字)": 268
+    "平均题面长度(字)": 267
   }
 }
