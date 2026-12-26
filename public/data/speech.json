@@ -6,7 +6,7 @@
     "emoji": "🎤",
     "group": "speech",
     "cue": "题目出现 speech / 演讲（或要求以演讲形式分享某个话题）",
-    "priority": 9,
+    "priority": 8,
     "structure": [
       {
         "label": "称呼",

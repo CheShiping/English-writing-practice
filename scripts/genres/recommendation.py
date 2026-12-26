@@ -21,8 +21,8 @@ def build():
     ]
     return {
         "meta": meta(
-            "recommendation", "推荐信", "Letter of Recommendation", "🌟", "letter",
-            "题目出现 recommend / 推荐（推荐某人去某公司/学校，或推荐某本书/某个地方）", 7,
+            "recommendation", "推荐信（介绍信）", "Letter of Recommendation", "🌟", "letter",
+            "题目出现 recommend / 推荐（推荐某人去某公司/学校，或推荐某本书/某个地方）；介绍信也归入此类", 9,
             [
                 ("第一段", "自我介绍 + 表明写信目的：推荐"),
                 ("第二段", "推荐理由（优点：表现、技能、品质）"),

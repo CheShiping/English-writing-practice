@@ -22,11 +22,11 @@ import { readStorage, STORAGE_KEYS } from "@/lib/storage";
 import type { GenreData } from "@/lib/writing";
 
 const SICHUAN_HISTORY = [
-  { year: "2026", type: "书信", topic: "给大一新生的一封信" },
+  { year: "2026", type: "建议信", topic: "给大一新生的一封信" },
   { year: "2025", type: "演讲稿", topic: "没手机度过一天" },
   { year: "2024", type: "邀请信", topic: "国际交流会活动" },
   { year: "2023", type: "邀请信", topic: "登山活动" },
-  { year: "2022", type: "介绍信", topic: "介绍四川景点" },
+  { year: "2022", type: "推荐信", topic: "介绍四川景点" },
 ];
 
 const STEPS = [

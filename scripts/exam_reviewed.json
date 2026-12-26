@@ -291,68 +291,81 @@
  },
  {
   "id": "山西-2021",
-  "genre": "introduction",
-  "reason": "捡到钱包后致信失主 Mr. Hardin，告知拾获情况并商定归还事宜"
+  "genre": "recommendation",
+  "reason": "捡到钱包后致信失主 Mr. Hardin，告知拾获情况并商定归还事宜（按 10 大应用文口径，介绍信归入推荐信）",
+  "titleGenre": "introduction"
  },
  {
   "id": "四川-2022",
-  "genre": "introduction",
-  "reason": "为大运会运动员介绍四川知名景点"
+  "genre": "recommendation",
+  "reason": "为大运会运动员介绍四川知名景点（按 10 大应用文口径，介绍信归入推荐信）",
+  "titleGenre": "introduction"
  },
  {
   "id": "安徽-2021",
-  "genre": "introduction",
-  "reason": "回复 David：介绍英语课开设情况与学习方法"
+  "genre": "recommendation",
+  "reason": "回复 David：介绍英语课开设情况与学习方法（按 10 大应用文口径，介绍信归入推荐信）",
+  "titleGenre": "introduction"
  },
  {
   "id": "广东-2021",
-  "genre": "introduction",
-  "reason": "回复 Tom 学校健身房的基本情况"
+  "genre": "recommendation",
+  "reason": "回复 Tom 学校健身房的基本情况（按 10 大应用文口径，介绍信归入推荐信）",
+  "titleGenre": "introduction"
  },
  {
   "id": "宁夏-2025",
-  "genre": "introduction",
-  "reason": "回复 Eric，介绍中国人的日常文明礼仪"
+  "genre": "recommendation",
+  "reason": "回复 Eric，介绍中国人的日常文明礼仪（按 10 大应用文口径，介绍信归入推荐信）",
+  "titleGenre": "introduction"
  },
  {
   "id": "福建-2019",
-  "genre": "introduction",
-  "reason": "回复 Jack Smith：介绍旅行社接机、当地游等服务"
+  "genre": "recommendation",
+  "reason": "回复 Jack Smith：介绍旅行社接机、当地游等服务（按 10 大应用文口径，介绍信归入推荐信）",
+  "titleGenre": "introduction"
  },
  {
   "id": "福建-2023",
-  "genre": "introduction",
-  "reason": "回复 Peter：介绍学校劳动周活动的目的与内容"
+  "genre": "recommendation",
+  "reason": "回复 Peter：介绍学校劳动周活动的目的与内容（按 10 大应用文口径，介绍信归入推荐信）",
+  "titleGenre": "introduction"
  },
  {
   "id": "福建-2022",
-  "genre": "introduction",
-  "reason": "向 Peter 分享市图书馆志愿活动的工作内容"
+  "genre": "recommendation",
+  "reason": "向 Peter 分享市图书馆志愿活动的工作内容（按 10 大应用文口径，介绍信归入推荐信）",
+  "titleGenre": "introduction"
  },
  {
   "id": "福建-2017",
-  "genre": "introduction",
-  "reason": "告诉 Peter 自己尝试共享单车的经历与骑行感受"
+  "genre": "recommendation",
+  "reason": "告诉 Peter 自己尝试共享单车的经历与骑行感受（按 10 大应用文口径，介绍信归入推荐信）",
+  "titleGenre": "introduction"
  },
  {
   "id": "湖南-2026",
-  "genre": "introduction",
-  "reason": "向 Jenny 分享班级 10 公里徒步活动的经历与感受"
+  "genre": "recommendation",
+  "reason": "向 Jenny 分享班级 10 公里徒步活动的经历与感受（按 10 大应用文口径，介绍信归入推荐信）",
+  "titleGenre": "introduction"
  },
  {
   "id": "贵州-2023",
-  "genre": "introduction",
-  "reason": "致英国代表史密斯先生：告知当天的活动安排"
+  "genre": "recommendation",
+  "reason": "致英国代表史密斯先生：告知当天的活动安排（按 10 大应用文口径，介绍信归入推荐信）",
+  "titleGenre": "introduction"
  },
  {
   "id": "贵州-2019",
-  "genre": "introduction",
-  "reason": "致来访学生领队 Junar：告知在贵州的日程安排"
+  "genre": "recommendation",
+  "reason": "致来访学生领队 Junar：告知在贵州的日程安排（按 10 大应用文口径，介绍信归入推荐信）",
+  "titleGenre": "introduction"
  },
  {
   "id": "湖北-2020",
-  "genre": "introduction",
-  "reason": "项目经理致 John Smith：告知工程进度与员工培训情况"
+  "genre": "recommendation",
+  "reason": "项目经理致 John Smith：告知工程进度与员工培训情况（按 10 大应用文口径，介绍信归入推荐信）",
+  "titleGenre": "introduction"
  },
  {
   "id": "湖北-2021",
@@ -361,8 +374,9 @@
  },
  {
   "id": "黑龙江-2021",
-  "genre": "introduction",
-  "reason": "回复好友杰克：介绍家乡环境与人文"
+  "genre": "recommendation",
+  "reason": "回复好友杰克：介绍家乡环境与人文（按 10 大应用文口径，介绍信归入推荐信）",
+  "titleGenre": "introduction"
  },
  {
   "id": "黑龙江-2024",
@@ -371,8 +385,9 @@
  },
  {
   "id": "黑龙江-2016",
-  "genre": "introduction",
-  "reason": "无法亲自到场，写信祝好友布朗先生生日快乐"
+  "genre": "recommendation",
+  "reason": "无法亲自到场，写信祝好友布朗先生生日快乐（按 10 大应用文口径，介绍信归入推荐信）",
+  "titleGenre": "introduction"
  },
  {
   "id": "辽宁-2019",

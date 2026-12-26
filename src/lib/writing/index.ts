@@ -2,10 +2,10 @@ import type { GenreData, ParagraphRole } from "./types";
 
 export type { GenreData, ParagraphRole, PhraseGroup, PracticePrompt, TemplateLine, TemplateParagraph, WritingTemplate } from "./types";
 
-/** All genres, ordered by recommended preparation priority. */
+/** All genres, ordered by recommended preparation priority: the top 3 are 高频. */
 export const GENRE_ORDER = [
-  "invitation", "speech", "suggestion", "recommendation",
-  "thanks", "complaint", "help", "application", "apology", "notice",
+  "invitation", "recommendation", "notice", "application", "speech",
+  "suggestion", "thanks", "complaint", "help", "apology",
   "pros-cons", "problem-solution", "opinion", "picture-chart", "cause", "proverb",
 ] as const;
 

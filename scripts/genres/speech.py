@@ -15,7 +15,7 @@ def build():
     return {
         "meta": meta(
             "speech", "演讲稿", "Speech", "🎤", "speech",
-            "题目出现 speech / 演讲（或要求以演讲形式分享某个话题）", 9,
+            "题目出现 speech / 演讲（或要求以演讲形式分享某个话题）", 8,
             [
                 ("称呼", "Ladies and gentlemen / dear students"),
                 ("第一段", "开场白 + 点出主题"),

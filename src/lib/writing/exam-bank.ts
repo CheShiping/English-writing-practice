@@ -11,11 +11,14 @@
  * practical task has no verdict. There is no catch-all "letter" genre.
  */
 
-/** The 11 practical genres the chart shows: the handout's 10 + 介绍信. */
+/** The 10 practical genres, in display order; 介绍信 is folded into 推荐信. */
 export const PRACTICAL_GENRES = [
-  "invitation", "application", "notice", "speech", "suggestion",
-  "recommendation", "thanks", "apology", "complaint", "help", "introduction",
+  "invitation", "recommendation", "notice", "application", "speech",
+  "suggestion", "thanks", "complaint", "help", "apology",
 ] as const;
+
+/** The top three practical genres, marked 高频 across the site. */
+export const HIGH_FREQ_GENRES: readonly string[] = PRACTICAL_GENRES.slice(0, 3);
 
 export type ExamGenre =
   | (typeof PRACTICAL_GENRES)[number]
@@ -36,7 +39,7 @@ export const EXAM_GENRE_LABEL: Record<string, string> = {
   notice: "通知",
   speech: "演讲稿",
   suggestion: "建议信",
-  recommendation: "推荐信",
+  recommendation: "推荐信（介绍信）",
   thanks: "感谢信",
   apology: "道歉信",
   complaint: "投诉信",
@@ -109,6 +112,7 @@ export interface ExamGenreStat {
   count: number;
   kind: "practical" | "argument" | "other";
   label: string;
+  highFreq?: boolean;
   provinces: number;
   topProvinces: [string, number][];
   years: string[];

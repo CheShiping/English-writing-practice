@@ -6,6 +6,7 @@ import { BarChart3, ChevronDown, Info, MapPin, PenLine, ScrollText, TrendingUp }
 import { PageHead } from "@/components/writing/page-head";
 import {
   EXAM_GENRE_LABEL,
+  HIGH_FREQ_GENRES,
   PRACTICAL_GENRES,
   fetchExamStats,
   isPracticalGenre,
@@ -279,7 +280,14 @@ function GenreRow({
         <ChevronDown
           className={cn("size-4 shrink-0 text-muted-foreground transition-transform duration-150", open && "rotate-180")}
         />
-        <span className="w-[88px] shrink-0 text-sm font-bold">{label}</span>
+        <span className="flex w-[172px] shrink-0 items-center gap-1.5">
+          <span className="text-sm font-bold">{label}</span>
+          {isPrac && HIGH_FREQ_GENRES.includes(id) ? (
+            <span className="rounded-[var(--radius-md)] bg-primary/15 px-1.5 py-0.5 text-[10px] font-extrabold text-primary">
+              高频
+            </span>
+          ) : null}
+        </span>
         <span className="h-5 min-w-0 flex-1 overflow-hidden rounded-[var(--radius-md)] bg-muted">
           <span
             className={cn("block h-full rounded-full", tone === "practical" ? "bg-primary" : "bg-[#6cb6ff]")}

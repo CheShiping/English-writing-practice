@@ -9,6 +9,7 @@
       "count": 15,
       "kind": "practical",
       "label": "邀请信",
+      "highFreq": true,
       "provinces": 10,
       "topProvinces": [
         [
@@ -362,200 +363,422 @@
         }
       ]
     },
-    "application": {
-      "count": 8,
+    "recommendation": {
+      "count": 19,
       "kind": "practical",
-      "label": "申请信",
-      "provinces": 8,
+      "label": "推荐信（介绍信）",
+      "highFreq": true,
+      "provinces": 11,
       "topProvinces": [
         [
-          "天津",
-          1
-        ],
-        [
-          "安徽",
-          1
-        ],
-        [
-          "山西",
-          1
-        ],
-        [
-          "广东",
-          1
-        ],
-        [
           "福建",
-          1
+          4
         ],
         [
           "贵州",
+          3
+        ],
+        [
+          "黑龙江",
+          3
+        ],
+        [
+          "安徽",
+          2
+        ],
+        [
+          "四川",
+          1
+        ],
+        [
+          "宁夏",
           1
         ]
       ],
       "years": [
+        "2026",
         "2025",
+        "2024",
         "2023",
         "2022",
-        "2020"
+        "2021",
+        "2020",
+        "2019",
+        "2017",
+        "2016"
       ],
-      "latestYear": "2025",
+      "latestYear": "2026",
       "tasks": [
         {
-          "id": "exam-天津-2025",
-          "province": "天津",
-          "year": "2025",
-          "genre": "application",
-          "title": "申请信",
-          "scenario": "You should write no less than 100 words in three paragraphs and you should base your composition on the outline given below in Chinese.\n一个外国人想找一个人帮他提升他的普通话水平，请你给他写一封信\n1 表达你的意愿，希望他选择你\n2 他选择你的原因",
-          "requirements": [
-            "你提议见面谈教学计划"
-          ],
+          "id": "exam-湖南-2026",
+          "province": "湖南",
+          "year": "2026",
+          "genre": "recommendation",
+          "title": "介绍信",
+          "scenario": "假定你是湘江学院的肖潇，请给你的外国朋友 Jenny 写一封不少于 80 词的邮件，分享你上周末参加班级 10 公里徒步活动的经历与感受。",
+          "requirements": [],
           "hints": [],
-          "wordLimit": "约 100 词",
+          "wordLimit": "约 80 词",
           "givenOpening": "",
-          "genreLabel": "申请信",
+          "genreLabel": "推荐信（介绍信）",
           "kind": "practical",
-          "source": "天津 2025 真题",
-          "genreReason": "向外国人表达愿做其普通话老师、希望对方选择自己（自荐应聘）"
+          "source": "湖南 2026 真题",
+          "genreReason": "向 Jenny 分享班级 10 公里徒步活动的经历与感受（按 10 大应用文口径，介绍信归入推荐信）"
         },
         {
-          "id": "exam-山西-2025",
-          "province": "山西",
+          "id": "exam-宁夏-2025",
+          "province": "宁夏",
           "year": "2025",
-          "genre": "application",
-          "title": "申请信",
-          "scenario": "假如你是毕业生李华，在网上看到某公司一则招聘信息，并对该公司翻译这一职位很感兴趣，因此向该公司经理写一封求职信。\n内容包括：",
+          "genre": "recommendation",
+          "title": "介绍信",
+          "scenario": "假定你是李玲，你的英国朋友Eric对中国文化很感兴趣。他之前给你发来邮件，询问中国人日常生活中的基本文明礼仪，如待人接物、餐桌礼仪、礼物馈赠、文明交往等方面。请你用英语给他回复一封邮件，介绍你所知道的相关礼仪。\n内容提示：",
           "requirements": [
-            "你的优势和经历：",
-            "请求面试机会：",
-            "期待回复。"
+            "What do Chinese people do when we meet people for the first time?",
+            "How do we behave properly at dining table?",
+            "When your parents or friends celebrate their birthdays, what should you do? 写作要求：",
+            "结构完整，词语及句法正确，语意连贯；",
+            "根据提示适当增加细节，以使行文连贯；",
+            "信件开头和结尾已给出，不计入总词数；",
+            "在答题卡上作答，试卷上作答视为无效；",
+            "文中不得出现自己姓名、学校等个人信息。"
           ],
           "hints": [],
-          "wordLimit": "约 100 词",
-          "givenOpening": "",
-          "genreLabel": "申请信",
+          "wordLimit": "约 80 词",
+          "givenOpening": "Dear Eric,",
+          "genreLabel": "推荐信（介绍信）",
           "kind": "practical",
-          "source": "山西 2025 真题",
-          "genreReason": "对翻译职位感兴趣，向公司经理写求职信"
+          "source": "宁夏 2025 真题",
+          "genreReason": "回复 Eric，介绍中国人的日常文明礼仪（按 10 大应用文口径，介绍信归入推荐信）"
         },
         {
-          "id": "exam-福建-2025",
-          "province": "福建",
-          "year": "2025",
-          "genre": "application",
-          "title": "申请信",
-          "scenario": "假设你是李华，你正在找工作。请根据下面的中文提示，写一封英文求职信。\n\n内容包括以下事项：",
+          "id": "exam-贵州-2024",
+          "province": "贵州",
+          "year": "2024",
+          "genre": "recommendation",
+          "title": "推荐信",
+          "scenario": "假定你是一个大学生李华，你的英国朋友 David 下个月将要来贵州旅游，想参观一些贵州知名的旅游景点。请你给 David 写一封邮件，推荐两个贵州的旅游景点并给出推荐的理由，词数 100 词左右，且文中不能出现真实的人名和校名。\n\n要求：",
           "requirements": [
-            "你的竞争优势；",
-            "团队合作精神；",
-            "未来工作愿景。"
+            "表示欢迎；",
+            "介绍两个以上景点或两个项目；"
           ],
           "hints": [],
           "wordLimit": "100 词左右",
           "givenOpening": "",
-          "genreLabel": "申请信",
+          "genreLabel": "推荐信（介绍信）",
           "kind": "practical",
-          "source": "福建 2025 真题",
-          "genreReason": "写一封英文求职信"
+          "source": "贵州 2024 真题",
+          "genreReason": "推荐两个贵州旅游景点并给出理由"
         },
         {
-          "id": "exam-贵州-2025",
+          "id": "exam-江西-2023",
+          "province": "江西",
+          "year": "2023",
+          "genre": "recommendation",
+          "title": "推荐信",
+          "scenario": "假如你的朋友想来你的城市旅游，请你用英语写一封信，为他推荐一家酒店，要点如下：",
+          "requirements": [
+            "酒店名称：光明酒店",
+            "酒店地址：中山大道 99 号",
+            "酒店优势：交通便利，服务良好，设备齐全。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "推荐信（介绍信）",
+          "kind": "practical",
+          "source": "江西 2023 真题",
+          "genreReason": "为来旅游的朋友推荐一家酒店"
+        },
+        {
+          "id": "exam-福建-2023",
+          "province": "福建",
+          "year": "2023",
+          "genre": "recommendation",
+          "title": "介绍信：劳动周",
+          "scenario": "假设你是李华，你们学校上周举办了“劳动周”活动，你的好友 Peter 对此很感兴趣，想了解劳动周的大致情况。请根据下面的中文提示，写一封英文回信（110-130 词）。\n内容包括以下事项：",
+          "requirements": [
+            "活动目的；",
+            "活动内容；",
+            "你和你的同学对这项活动的看法。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "To: Peter From; Li Hua Subject: Reply to the inquiry about the \"Labor Week\"",
+          "genreLabel": "推荐信（介绍信）",
+          "kind": "practical",
+          "source": "福建 2023 真题",
+          "genreReason": "回复 Peter：介绍学校劳动周活动的目的与内容（按 10 大应用文口径，介绍信归入推荐信）"
+        },
+        {
+          "id": "exam-贵州-2023",
           "province": "贵州",
-          "year": "2025",
-          "genre": "application",
-          "title": "申请信",
-          "scenario": "数博会“Big Data Expo”将于 2025 年 8 月在贵州贵阳举办。需要招募 50 名志愿者，假如你是张华，请写一封自荐信向组委会申请作为贵阳数博会的志愿者。\n\n写作要点：\n [1] 表明写信来意。\n [2] 简单介绍你的个人基本信息、工作以及学习经历。\n [3] 表达希望收到回信。\n\n注意：\n [1] 语言通顺，意思连贯，条理清楚，书写规范；\n [2] 词数：不少于 100 词。",
+          "year": "2023",
+          "genre": "recommendation",
+          "title": "介绍信",
+          "scenario": "假如你是你们学校的学生会主席张华，5月10号英国代表团要来你校访问，请你写一封电子邮件与英国代表史密斯先生联系，告知当天的活动安排。内容如下：",
+          "requirements": [
+            "早上9:30参观校园，句型座谈会，欢迎会；",
+            "下午14:00茶艺表演，国画展；",
+            "晚上19:30晚宴，联欢会。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "推荐信（介绍信）",
+          "kind": "practical",
+          "source": "贵州 2023 真题",
+          "genreReason": "致英国代表史密斯先生：告知当天的活动安排（按 10 大应用文口径，介绍信归入推荐信）"
+        },
+        {
+          "id": "exam-四川-2022",
+          "province": "四川",
+          "year": "2022",
+          "genre": "recommendation",
+          "title": "介绍信",
+          "scenario": "假设你是李夏，是第三十一届世界大学生运动会的一名志愿者，组委会安排你用英文为来自世界各地的运动员介绍四川一个知名景点,需要包括以下内容：",
+          "requirements": [
+            "景点介绍",
+            "推荐理由"
+          ],
+          "hints": [
+            "volunteer 志愿者",
+            "recommend 推荐，介绍",
+            "scenic spot 景区"
+          ],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear friends,",
+          "genreLabel": "推荐信（介绍信）",
+          "kind": "practical",
+          "source": "四川 2022 真题",
+          "genreReason": "为大运会运动员介绍四川知名景点（按 10 大应用文口径，介绍信归入推荐信）"
+        },
+        {
+          "id": "exam-安徽-2022",
+          "province": "安徽",
+          "year": "2022",
+          "genre": "recommendation",
+          "title": "推荐信：全民阅读，有我参与",
+          "scenario": "在今年的全民读书日活动中，你校英文报组织了主题为“全民阅读，有我参与”的征文比赛，推荐你喜欢的书，并说明原因。",
           "requirements": [],
           "hints": [],
-          "wordLimit": "约 100 词",
+          "wordLimit": "100 词左右",
           "givenOpening": "",
-          "genreLabel": "申请信",
+          "genreLabel": "推荐信（介绍信）",
           "kind": "practical",
-          "source": "贵州 2025 真题",
-          "genreReason": "写自荐信向数博会组委会申请做志愿者"
+          "source": "安徽 2022 真题",
+          "genreReason": "征文比赛：推荐你喜欢的书并说明原因"
         },
         {
-          "id": "exam-安徽-2023",
-          "province": "安徽",
-          "year": "2023",
-          "genre": "application",
-          "title": "申请信",
-          "scenario": "假设你是王林，第 31 届世界大学生运动会(the 31st FISU World University Games) 将于今年七月在成都举办，组委会面向全球招募志愿者，你对这项活动很感兴趣，根据以下内容写一封申请信，不少于 120 词，开头和结尾已经写好，不算入字数。",
+          "id": "exam-福建-2022",
+          "province": "福建",
+          "year": "2022",
+          "genre": "recommendation",
+          "title": "介绍信",
+          "scenario": "假设你是李华，上周末参加了学校在市图书馆组织的志愿工作。请你给你的美国朋友 Peter 写一封信，与他分享此次志愿活动。内容包括：",
           "requirements": [
-            "你对志愿者工作的认识；",
-            "你具备的优势；",
-            "如果被录取了，你会怎么做？ Dear Sir or Madam,"
+            "工作内容；",
+            "个人感受。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "推荐信（介绍信）",
+          "kind": "practical",
+          "source": "福建 2022 真题",
+          "genreReason": "向 Peter 分享市图书馆志愿活动的工作内容（按 10 大应用文口径，介绍信归入推荐信）"
+        },
+        {
+          "id": "exam-安徽-2021",
+          "province": "安徽",
+          "year": "2021",
+          "genre": "recommendation",
+          "title": "介绍信",
+          "scenario": "说明：假设你是王华，外国朋友 David 发电子邮件询问你的英语学习情况，根据以下内容给 David 回信，不少于 120 词，开头和结尾已经写好，不算入字数。",
+          "requirements": [
+            "英语课开设情况",
+            "你学习英语的方法",
+            "你对英语学习的认识 Dear David,"
           ],
           "hints": [],
           "wordLimit": "约 120 词",
-          "givenOpening": "Dear Sir or Madam, Yours, Wang Lin",
-          "genreLabel": "申请信",
+          "givenOpening": "Dear David,",
+          "genreLabel": "推荐信（介绍信）",
           "kind": "practical",
-          "source": "安徽 2023 真题",
-          "genreReason": "向大运会组委会写申请信申请志愿者"
+          "source": "安徽 2021 真题",
+          "genreReason": "回复 David：介绍英语课开设情况与学习方法（按 10 大应用文口径，介绍信归入推荐信）"
         },
         {
-          "id": "exam-广东-2023",
-          "province": "广东",
-          "year": "2023",
-          "genre": "application",
-          "title": "申请信",
-          "scenario": "你是李华。Mr. Smith 要帮他女儿找一个中文家教。请给他写一封电子邮件应聘，内容包括以下要点：",
+          "id": "exam-山西-2021",
+          "province": "山西",
+          "year": "2021",
+          "genre": "recommendation",
+          "title": "介绍信",
+          "scenario": "说明：假定你是李平，你在中心公园捡到一个钱包，里面有一些现金，还有一张名片，上面有姓名 Mr. Hardin，电话，E-mail 等。请给 Mr. Hardin 写封邮件。内容包括：",
           "requirements": [
-            "自我介绍；",
-            "自荐理由；",
-            "希望得到这份工作。"
+            "你捡到了一个钱包；",
+            "和他商定归还钱包事宜。"
           ],
-          "hints": [
-            "tutor(家教)"
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "From: Li Ping To: Mr. Hardin Subject :Your lost wallet found",
+          "genreLabel": "推荐信（介绍信）",
+          "kind": "practical",
+          "source": "山西 2021 真题",
+          "genreReason": "捡到钱包后致信失主 Mr. Hardin，告知拾获情况并商定归还事宜（按 10 大应用文口径，介绍信归入推荐信）"
+        },
+        {
+          "id": "exam-广东-2021",
+          "province": "广东",
+          "year": "2021",
+          "genre": "recommendation",
+          "title": "介绍信",
+          "scenario": "你是李华，你班新来的留学生 Tom 想健身，发邮件询问你有关学校健身房的情况。请写一封电子邮件回复他，内容包括以下要点：",
+          "requirements": [
+            "健身房的基本情况，如开放时间、位置、教练、培训等；",
+            "预订和收费情况等。"
           ],
+          "hints": [],
           "wordLimit": "100 词左右",
           "givenOpening": "",
-          "genreLabel": "申请信",
+          "genreLabel": "推荐信（介绍信）",
           "kind": "practical",
-          "source": "广东 2023 真题",
-          "genreReason": "给 Mr. Smith 写邮件应聘中文家教"
+          "source": "广东 2021 真题",
+          "genreReason": "回复 Tom 学校健身房的基本情况（按 10 大应用文口径，介绍信归入推荐信）"
         },
         {
-          "id": "exam-黑龙江-2022",
+          "id": "exam-黑龙江-2021",
           "province": "黑龙江",
-          "year": "2022",
-          "genre": "application",
-          "title": "申请信",
-          "scenario": "假定你是王丽，想应聘一家外资企业的文秘工作岗位，请你用英文写一封 80~120 字的求职信。",
+          "year": "2021",
+          "genre": "recommendation",
+          "title": "介绍信",
+          "scenario": "假如你是李明，你的好友杰克给你写信表示想要来到你的家乡，请你给杰克写一封回复信。内容要求：",
+          "requirements": [
+            "环境优美，青山绿水",
+            "人文环境，交通便利",
+            "开头和落款已给出",
+            "80~120字 Dear Jack,"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear Jack, <r>Yours Sincerely,</r> <r>Li Ming</r>",
+          "genreLabel": "推荐信（介绍信）",
+          "kind": "practical",
+          "source": "黑龙江 2021 真题",
+          "genreReason": "回复好友杰克：介绍家乡环境与人文（按 10 大应用文口径，介绍信归入推荐信）"
+        },
+        {
+          "id": "exam-湖北-2020",
+          "province": "湖北",
+          "year": "2020",
+          "genre": "recommendation",
+          "title": "介绍信",
+          "scenario": "说明：假如你是项目经理 Jane Hart。根据以下内容给 John Smith 先生写封信。写信时间为 2020 年 7 月 25 日。信的内容包含：",
+          "requirements": [
+            "感谢他上周发来的邮件；",
+            "告诉他工程进度很顺利，有可能提前完成；",
+            "对当地员工的培训还未完成，预计下月底可结束；",
+            "随后附上一份参加培训的员工名单。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "推荐信（介绍信）",
+          "kind": "practical",
+          "source": "湖北 2020 真题",
+          "genreReason": "项目经理致 John Smith：告知工程进度与员工培训情况（按 10 大应用文口径，介绍信归入推荐信）"
+        },
+        {
+          "id": "exam-福建-2019",
+          "province": "福建",
+          "year": "2019",
+          "genre": "recommendation",
+          "title": "介绍信",
+          "scenario": "Jack Smith 两周后去厦门访问，向你了解旅行社的一些相关服务。请根据下面的中文提示，写一封英文回信。\n\n内容包括以下事项：",
+          "requirements": [
+            "从厦门机场到厦门市中心可以乘坐公交车（票价 2 元）、BRT（票价 5 元）、机场快线（Airline Express）（票价 10 元）、出租车（费用 20 元左右）。也可以提供接机和送机服务；如果航班延误，司机会等候。",
+            "如有需要，可以安排当地游，参观厦门的著名景点。",
+            "如需进一步了解，可拨打电话：0592-XXXXXXX。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "To: Jack Smith <Jack Smith @ hotmail. com> From: Dave Wang <ABCTA. SE@hotmail. com> Subject: Reply to the Enquiry",
+          "genreLabel": "推荐信（介绍信）",
+          "kind": "practical",
+          "source": "福建 2019 真题",
+          "genreReason": "回复 Jack Smith：介绍旅行社接机、当地游等服务（按 10 大应用文口径，介绍信归入推荐信）"
+        },
+        {
+          "id": "exam-贵州-2019",
+          "province": "贵州",
+          "year": "2019",
+          "genre": "recommendation",
+          "title": "介绍信",
+          "scenario": "假设你叫李华，在贵州某职院学习。最近你院将接待一批来自泰国的学生，请根据下表用英文给来访学生领队 Junar 写封信，告知他们在贵州的日程安排。\n\n<table>\n<tr><td>4月10日</td><td>上午</td><td>10:00</td><td>校长致欢迎词</td></tr>\n<tr><td></td><td>上午</td><td>11:00-12:30</td><td>学生食堂就餐</td></tr>\n<tr><td></td><td>下午</td><td>11:00-12:30</td><td>参观校园及学院实训中心</td></tr>\n<tr><td></td><td>晚上</td><td>18:30</td><td>举行欢迎晚宴</td></tr>\n<tr><td>4月11日</td><td>上午</td><td>9:00-12:00</td><td>交流学习经验</td></tr>\n<tr><td></td><td>下午</td><td>14:00-17:00</td><td>学习中国文化</td></tr>\n<tr><td></td><td>晚上</td><td>19:00-21:00</td><td>与中国学生联欢</td></tr>\n<tr><td>4月12日</td><td>上午</td><td>10:00-12:00</td><td>参观贵州博物馆</td></tr>\n<tr><td></td><td>下午</td><td>10:00</td><td>乘火车前往广州</td></tr>\n</table>\n\nDear Junar,\n\nI'm writing to tell you about the arrangement for your stay here. When you arrive at our college 81______, our president will give you a welcome speech, After that, you will be taken to students' canteen and have lunch there. We are going to 82______ from 14:00 to 17:00 and then a dinner will be given in your honor at 18:30 in the evening. On April 11, you will stay in our college to exchange learning experience with us and 83______ in the daytime. After that, we will 84______ in the evening. On the last day, we will 85______ in the morning. You will leave for Guangzhou by train at 15:00.\n\nLook forward to your coming.\n\n<r>Yours sincerely,</r>\n<r>Li Hua</r>",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear Junar,",
+          "genreLabel": "推荐信（介绍信）",
+          "kind": "practical",
+          "source": "贵州 2019 真题",
+          "genreReason": "致来访学生领队 Junar：告知在贵州的日程安排（按 10 大应用文口径，介绍信归入推荐信）"
+        },
+        {
+          "id": "exam-黑龙江-2019",
+          "province": "黑龙江",
+          "year": "2019",
+          "genre": "recommendation",
+          "title": "推荐信",
+          "scenario": "假定你是李伟，王鹏是你的好朋友，他打算到 Green 先生的公司谋职。请用英语给 Green 先生写一封 80 - 120 词左右的推荐信。",
           "requirements": [
             "要点提示：",
-            "自我介绍；②学习经历；③性格特点及专长；④联系方式。",
-            "语言流畅，书写规范，卷面整洁，信的开头和结尾已给出，不计入总字数。"
-          ],
-          "hints": [],
-          "wordLimit": "100 词左右",
-          "givenOpening": "Dear Sir/Madam,",
-          "genreLabel": "申请信",
-          "kind": "practical",
-          "source": "黑龙江 2022 真题",
-          "genreReason": "应聘外资企业文秘岗位"
-        },
-        {
-          "id": "exam-辽宁-2020",
-          "province": "辽宁",
-          "year": "2020",
-          "genre": "application",
-          "title": "申请信",
-          "scenario": "假定你是王明，在招聘网站上看到医院的招聘启事，对此工作很感兴趣，现在给医院人事处的张先生写一份求职邮件。\n内容包括：",
-          "requirements": [
-            "毕业于临床医学专业，非常热爱医生这一职业；",
-            "有丰富的社会实践经验，善于与患者沟通；",
-            "希望得到面试的机会。"
+            "你和王鹏已相识十余年,中学毕业后一起上大学,又在同公司工作了三年。",
+            "王鹏擅长英语，计算机，并懂些日语，工作认真，做事细心，对人诚恳，与人和睦相处。",
+            "他对 Green 先生的公司很感兴趣，如蒙录用，他一定会尽力工作，相信王鹏能够胜任。",
+            "语言流畅，书写规范，卷面整洁。信的开头已给，不计入总字数。"
           ],
           "hints": [],
           "wordLimit": "100 词左右",
           "givenOpening": "",
-          "genreLabel": "申请信",
+          "genreLabel": "推荐信（介绍信）",
           "kind": "practical",
-          "source": "辽宁 2020 真题",
-          "genreReason": "看到招聘启事后给医院人事写求职邮件"
+          "source": "黑龙江 2019 真题",
+          "genreReason": "向 Green 先生推荐好友王鹏到其公司谋职"
+        },
+        {
+          "id": "exam-福建-2017",
+          "province": "福建",
+          "year": "2017",
+          "genre": "recommendation",
+          "title": "介绍信",
+          "scenario": "假定你是王宁,给你的朋友 Peter 写一封信,告诉他你昨天尝试了共享单车,并讲述你骑车的感受。信件正文需包含以下两个方面内容：",
+          "requirements": [
+            "骑车对健康的益处；",
+            "骑车对环境的益处。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear Peter,",
+          "genreLabel": "推荐信（介绍信）",
+          "kind": "practical",
+          "source": "福建 2017 真题",
+          "genreReason": "告诉 Peter 自己尝试共享单车的经历与骑行感受（按 10 大应用文口径，介绍信归入推荐信）"
+        },
+        {
+          "id": "exam-黑龙江-2016",
+          "province": "黑龙江",
+          "year": "2016",
+          "genre": "recommendation",
+          "title": "介绍信",
+          "scenario": "你叫鲁明，你和你的好朋友布朗先生分隔两岸，因此无法亲自过来为他庆贺即将到来的生日，所以写信祝福他生日快乐。",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "约 60 词",
+          "givenOpening": "",
+          "genreLabel": "推荐信（介绍信）",
+          "kind": "practical",
+          "source": "黑龙江 2016 真题",
+          "genreReason": "无法亲自到场，写信祝好友布朗先生生日快乐（按 10 大应用文口径，介绍信归入推荐信）"
         }
       ]
     },
@@ -563,6 +786,7 @@
       "count": 13,
       "kind": "practical",
       "label": "通知",
+      "highFreq": true,
       "provinces": 7,
       "topProvinces": [
         [
@@ -875,10 +1099,209 @@
         }
       ]
     },
+    "application": {
+      "count": 8,
+      "kind": "practical",
+      "label": "申请信",
+      "highFreq": false,
+      "provinces": 8,
+      "topProvinces": [
+        [
+          "天津",
+          1
+        ],
+        [
+          "安徽",
+          1
+        ],
+        [
+          "山西",
+          1
+        ],
+        [
+          "广东",
+          1
+        ],
+        [
+          "福建",
+          1
+        ],
+        [
+          "贵州",
+          1
+        ]
+      ],
+      "years": [
+        "2025",
+        "2023",
+        "2022",
+        "2020"
+      ],
+      "latestYear": "2025",
+      "tasks": [
+        {
+          "id": "exam-天津-2025",
+          "province": "天津",
+          "year": "2025",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "You should write no less than 100 words in three paragraphs and you should base your composition on the outline given below in Chinese.\n一个外国人想找一个人帮他提升他的普通话水平，请你给他写一封信\n1 表达你的意愿，希望他选择你\n2 他选择你的原因",
+          "requirements": [
+            "你提议见面谈教学计划"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "天津 2025 真题",
+          "genreReason": "向外国人表达愿做其普通话老师、希望对方选择自己（自荐应聘）"
+        },
+        {
+          "id": "exam-山西-2025",
+          "province": "山西",
+          "year": "2025",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "假如你是毕业生李华，在网上看到某公司一则招聘信息，并对该公司翻译这一职位很感兴趣，因此向该公司经理写一封求职信。\n内容包括：",
+          "requirements": [
+            "你的优势和经历：",
+            "请求面试机会：",
+            "期待回复。"
+          ],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "山西 2025 真题",
+          "genreReason": "对翻译职位感兴趣，向公司经理写求职信"
+        },
+        {
+          "id": "exam-福建-2025",
+          "province": "福建",
+          "year": "2025",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "假设你是李华，你正在找工作。请根据下面的中文提示，写一封英文求职信。\n\n内容包括以下事项：",
+          "requirements": [
+            "你的竞争优势；",
+            "团队合作精神；",
+            "未来工作愿景。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "福建 2025 真题",
+          "genreReason": "写一封英文求职信"
+        },
+        {
+          "id": "exam-贵州-2025",
+          "province": "贵州",
+          "year": "2025",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "数博会“Big Data Expo”将于 2025 年 8 月在贵州贵阳举办。需要招募 50 名志愿者，假如你是张华，请写一封自荐信向组委会申请作为贵阳数博会的志愿者。\n\n写作要点：\n [1] 表明写信来意。\n [2] 简单介绍你的个人基本信息、工作以及学习经历。\n [3] 表达希望收到回信。\n\n注意：\n [1] 语言通顺，意思连贯，条理清楚，书写规范；\n [2] 词数：不少于 100 词。",
+          "requirements": [],
+          "hints": [],
+          "wordLimit": "约 100 词",
+          "givenOpening": "",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "贵州 2025 真题",
+          "genreReason": "写自荐信向数博会组委会申请做志愿者"
+        },
+        {
+          "id": "exam-安徽-2023",
+          "province": "安徽",
+          "year": "2023",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "假设你是王林，第 31 届世界大学生运动会(the 31st FISU World University Games) 将于今年七月在成都举办，组委会面向全球招募志愿者，你对这项活动很感兴趣，根据以下内容写一封申请信，不少于 120 词，开头和结尾已经写好，不算入字数。",
+          "requirements": [
+            "你对志愿者工作的认识；",
+            "你具备的优势；",
+            "如果被录取了，你会怎么做？ Dear Sir or Madam,"
+          ],
+          "hints": [],
+          "wordLimit": "约 120 词",
+          "givenOpening": "Dear Sir or Madam, Yours, Wang Lin",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "安徽 2023 真题",
+          "genreReason": "向大运会组委会写申请信申请志愿者"
+        },
+        {
+          "id": "exam-广东-2023",
+          "province": "广东",
+          "year": "2023",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "你是李华。Mr. Smith 要帮他女儿找一个中文家教。请给他写一封电子邮件应聘，内容包括以下要点：",
+          "requirements": [
+            "自我介绍；",
+            "自荐理由；",
+            "希望得到这份工作。"
+          ],
+          "hints": [
+            "tutor(家教)"
+          ],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "广东 2023 真题",
+          "genreReason": "给 Mr. Smith 写邮件应聘中文家教"
+        },
+        {
+          "id": "exam-黑龙江-2022",
+          "province": "黑龙江",
+          "year": "2022",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "假定你是王丽，想应聘一家外资企业的文秘工作岗位，请你用英文写一封 80~120 字的求职信。",
+          "requirements": [
+            "要点提示：",
+            "自我介绍；②学习经历；③性格特点及专长；④联系方式。",
+            "语言流畅，书写规范，卷面整洁，信的开头和结尾已给出，不计入总字数。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "Dear Sir/Madam,",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "黑龙江 2022 真题",
+          "genreReason": "应聘外资企业文秘岗位"
+        },
+        {
+          "id": "exam-辽宁-2020",
+          "province": "辽宁",
+          "year": "2020",
+          "genre": "application",
+          "title": "申请信",
+          "scenario": "假定你是王明，在招聘网站上看到医院的招聘启事，对此工作很感兴趣，现在给医院人事处的张先生写一份求职邮件。\n内容包括：",
+          "requirements": [
+            "毕业于临床医学专业，非常热爱医生这一职业；",
+            "有丰富的社会实践经验，善于与患者沟通；",
+            "希望得到面试的机会。"
+          ],
+          "hints": [],
+          "wordLimit": "100 词左右",
+          "givenOpening": "",
+          "genreLabel": "申请信",
+          "kind": "practical",
+          "source": "辽宁 2020 真题",
+          "genreReason": "看到招聘启事后给医院人事写求职邮件"
+        }
+      ]
+    },
     "speech": {
       "count": 6,
       "kind": "practical",
       "label": "演讲稿",
+      "highFreq": false,
       "provinces": 5,
       "topProvinces": [
         [
@@ -1031,6 +1454,7 @@
       "count": 4,
       "kind": "practical",
       "label": "建议信",
+      "highFreq": false,
       "provinces": 3,
       "topProvinces": [
         [
@@ -1125,120 +1549,11 @@
         }
       ]
     },
-    "recommendation": {
-      "count": 4,
-      "kind": "practical",
-      "label": "推荐信",
-      "provinces": 4,
-      "topProvinces": [
-        [
-          "安徽",
-          1
-        ],
-        [
-          "江西",
-          1
-        ],
-        [
-          "贵州",
-          1
-        ],
-        [
-          "黑龙江",
-          1
-        ]
-      ],
-      "years": [
-        "2024",
-        "2023",
-        "2022",
-        "2019"
-      ],
-      "latestYear": "2024",
-      "tasks": [
-        {
-          "id": "exam-贵州-2024",
-          "province": "贵州",
-          "year": "2024",
-          "genre": "recommendation",
-          "title": "推荐信",
-          "scenario": "假定你是一个大学生李华，你的英国朋友 David 下个月将要来贵州旅游，想参观一些贵州知名的旅游景点。请你给 David 写一封邮件，推荐两个贵州的旅游景点并给出推荐的理由，词数 100 词左右，且文中不能出现真实的人名和校名。\n\n要求：",
-          "requirements": [
-            "表示欢迎；",
-            "介绍两个以上景点或两个项目；"
-          ],
-          "hints": [],
-          "wordLimit": "100 词左右",
-          "givenOpening": "",
-          "genreLabel": "推荐信",
-          "kind": "practical",
-          "source": "贵州 2024 真题",
-          "genreReason": "推荐两个贵州旅游景点并给出理由"
-        },
-        {
-          "id": "exam-江西-2023",
-          "province": "江西",
-          "year": "2023",
-          "genre": "recommendation",
-          "title": "推荐信",
-          "scenario": "假如你的朋友想来你的城市旅游，请你用英语写一封信，为他推荐一家酒店，要点如下：",
-          "requirements": [
-            "酒店名称：光明酒店",
-            "酒店地址：中山大道 99 号",
-            "酒店优势：交通便利，服务良好，设备齐全。"
-          ],
-          "hints": [],
-          "wordLimit": "100 词左右",
-          "givenOpening": "",
-          "genreLabel": "推荐信",
-          "kind": "practical",
-          "source": "江西 2023 真题",
-          "genreReason": "为来旅游的朋友推荐一家酒店"
-        },
-        {
-          "id": "exam-安徽-2022",
-          "province": "安徽",
-          "year": "2022",
-          "genre": "recommendation",
-          "title": "推荐信：全民阅读，有我参与",
-          "scenario": "在今年的全民读书日活动中，你校英文报组织了主题为“全民阅读，有我参与”的征文比赛，推荐你喜欢的书，并说明原因。",
-          "requirements": [],
-          "hints": [],
-          "wordLimit": "100 词左右",
-          "givenOpening": "",
-          "genreLabel": "推荐信",
-          "kind": "practical",
-          "source": "安徽 2022 真题",
-          "genreReason": "征文比赛：推荐你喜欢的书并说明原因"
-        },
-        {
-          "id": "exam-黑龙江-2019",
-          "province": "黑龙江",
-          "year": "2019",
-          "genre": "recommendation",
-          "title": "推荐信",
-          "scenario": "假定你是李伟，王鹏是你的好朋友，他打算到 Green 先生的公司谋职。请用英语给 Green 先生写一封 80 - 120 词左右的推荐信。",
-          "requirements": [
-            "要点提示：",
-            "你和王鹏已相识十余年,中学毕业后一起上大学,又在同公司工作了三年。",
-            "王鹏擅长英语，计算机，并懂些日语，工作认真，做事细心，对人诚恳，与人和睦相处。",
-            "他对 Green 先生的公司很感兴趣，如蒙录用，他一定会尽力工作，相信王鹏能够胜任。",
-            "语言流畅，书写规范，卷面整洁。信的开头已给，不计入总字数。"
-          ],
-          "hints": [],
-          "wordLimit": "100 词左右",
-          "givenOpening": "",
-          "genreLabel": "推荐信",
-          "kind": "practical",
-          "source": "黑龙江 2019 真题",
-          "genreReason": "向 Green 先生推荐好友王鹏到其公司谋职"
-        }
-      ]
-    },
     "thanks": {
       "count": 3,
       "kind": "practical",
       "label": "感谢信",
+      "highFreq": false,
       "provinces": 3,
       "topProvinces": [
         [
@@ -1326,96 +1641,11 @@
         }
       ]
     },
-    "apology": {
-      "count": 3,
-      "kind": "practical",
-      "label": "道歉信",
-      "provinces": 3,
-      "topProvinces": [
-        [
-          "天津",
-          1
-        ],
-        [
-          "山西",
-          1
-        ],
-        [
-          "辽宁",
-          1
-        ]
-      ],
-      "years": [
-        "2026",
-        "2023",
-        "2018"
-      ],
-      "latestYear": "2026",
-      "tasks": [
-        {
-          "id": "exam-天津-2026",
-          "province": "天津",
-          "year": "2026",
-          "genre": "apology",
-          "title": "道歉信",
-          "scenario": "假设你是李津，你公司的客户下周三从英国坐飞机到天津来，你有事没有办法去机场接他，请提前一周给他发 E-mail 表示歉意。需要包括以下内容：",
-          "requirements": [
-            "表示歉意；",
-            "说明无法接机的原因；",
-            "告诉对方已经安排好人接机。"
-          ],
-          "hints": [],
-          "wordLimit": "100 词左右",
-          "givenOpening": "",
-          "genreLabel": "道歉信",
-          "kind": "practical",
-          "source": "天津 2026 真题",
-          "genreReason": "有事无法去机场接客户，发邮件表示歉意"
-        },
-        {
-          "id": "exam-山西-2023",
-          "province": "山西",
-          "year": "2023",
-          "genre": "apology",
-          "title": "道歉信",
-          "scenario": "说明：假定你是李平，你的好友 Jack 上周借给你笔记本电脑，本周你在图书馆学习时不慎将其丢失。请给他写一封道歉信。内容包括：",
-          "requirements": [
-            "你对此感到很抱歉；",
-            "说明丢失的原因；",
-            "商讨如何赔偿。"
-          ],
-          "hints": [],
-          "wordLimit": "100 词左右",
-          "givenOpening": "Dear Jack,",
-          "genreLabel": "道歉信",
-          "kind": "practical",
-          "source": "山西 2023 真题",
-          "genreReason": "丢失好友的笔记本电脑，写道歉信并商讨赔偿"
-        },
-        {
-          "id": "exam-辽宁-2018",
-          "province": "辽宁",
-          "year": "2018",
-          "genre": "apology",
-          "title": "道歉信：答题卡",
-          "scenario": "根据下面给出的提示写一封英文道歉信。文章写在“答题卡”上相应的位置。\n\n由于你要参加学校的期末考试，不能接受露西邀你于7月7日（星期六）晚上与她及其家人共进晚餐的邀请。为此写一封道歉信：对不能前往聚会表示遗憾，并希望他们能过的愉快。同时提出考试后你们是否可以见面。可以的话，请随时打电话，非常期待能与她聊天。\n\n写信日期：2018年6月24日\n\n写作要求：",
-          "requirements": [
-            "符合应用文的基本格式"
-          ],
-          "hints": [],
-          "wordLimit": "100 词左右",
-          "givenOpening": "",
-          "genreLabel": "道歉信",
-          "kind": "practical",
-          "source": "辽宁 2018 真题",
-          "genreReason": "因期末考试无法赴 Lucy 的晚餐邀请，写道歉信"
-        }
-      ]
-    },
     "complaint": {
       "count": 3,
       "kind": "practical",
       "label": "投诉信",
+      "highFreq": false,
       "provinces": 3,
       "topProvinces": [
         [
@@ -1502,6 +1732,7 @@
       "count": 3,
       "kind": "practical",
       "label": "求助信",
+      "highFreq": false,
       "provinces": 3,
       "topProvinces": [
         [
@@ -1591,343 +1822,90 @@
         }
       ]
     },
-    "introduction": {
-      "count": 15,
+    "apology": {
+      "count": 3,
       "kind": "practical",
-      "label": "介绍信",
-      "provinces": 10,
+      "label": "道歉信",
+      "highFreq": false,
+      "provinces": 3,
       "topProvinces": [
         [
-          "福建",
-          4
-        ],
-        [
-          "贵州",
-          2
-        ],
-        [
-          "黑龙江",
-          2
-        ],
-        [
-          "四川",
+          "天津",
           1
         ],
         [
-          "宁夏",
+          "山西",
           1
         ],
         [
-          "安徽",
+          "辽宁",
           1
         ]
       ],
       "years": [
         "2026",
-        "2025",
         "2023",
-        "2022",
-        "2021",
-        "2020",
-        "2019",
-        "2017",
-        "2016"
+        "2018"
       ],
       "latestYear": "2026",
       "tasks": [
         {
-          "id": "exam-湖南-2026",
-          "province": "湖南",
+          "id": "exam-天津-2026",
+          "province": "天津",
           "year": "2026",
-          "genre": "introduction",
-          "title": "介绍信",
-          "scenario": "假定你是湘江学院的肖潇，请给你的外国朋友 Jenny 写一封不少于 80 词的邮件，分享你上周末参加班级 10 公里徒步活动的经历与感受。",
-          "requirements": [],
-          "hints": [],
-          "wordLimit": "约 80 词",
-          "givenOpening": "",
-          "genreLabel": "介绍信",
-          "kind": "practical",
-          "source": "湖南 2026 真题",
-          "genreReason": "向 Jenny 分享班级 10 公里徒步活动的经历与感受"
-        },
-        {
-          "id": "exam-宁夏-2025",
-          "province": "宁夏",
-          "year": "2025",
-          "genre": "introduction",
-          "title": "介绍信",
-          "scenario": "假定你是李玲，你的英国朋友Eric对中国文化很感兴趣。他之前给你发来邮件，询问中国人日常生活中的基本文明礼仪，如待人接物、餐桌礼仪、礼物馈赠、文明交往等方面。请你用英语给他回复一封邮件，介绍你所知道的相关礼仪。\n内容提示：",
+          "genre": "apology",
+          "title": "道歉信",
+          "scenario": "假设你是李津，你公司的客户下周三从英国坐飞机到天津来，你有事没有办法去机场接他，请提前一周给他发 E-mail 表示歉意。需要包括以下内容：",
           "requirements": [
-            "What do Chinese people do when we meet people for the first time?",
-            "How do we behave properly at dining table?",
-            "When your parents or friends celebrate their birthdays, what should you do? 写作要求：",
-            "结构完整，词语及句法正确，语意连贯；",
-            "根据提示适当增加细节，以使行文连贯；",
-            "信件开头和结尾已给出，不计入总词数；",
-            "在答题卡上作答，试卷上作答视为无效；",
-            "文中不得出现自己姓名、学校等个人信息。"
-          ],
-          "hints": [],
-          "wordLimit": "约 80 词",
-          "givenOpening": "Dear Eric,",
-          "genreLabel": "介绍信",
-          "kind": "practical",
-          "source": "宁夏 2025 真题",
-          "genreReason": "回复 Eric，介绍中国人的日常文明礼仪"
-        },
-        {
-          "id": "exam-福建-2023",
-          "province": "福建",
-          "year": "2023",
-          "genre": "introduction",
-          "title": "介绍信：劳动周",
-          "scenario": "假设你是李华，你们学校上周举办了“劳动周”活动，你的好友 Peter 对此很感兴趣，想了解劳动周的大致情况。请根据下面的中文提示，写一封英文回信（110-130 词）。\n内容包括以下事项：",
-          "requirements": [
-            "活动目的；",
-            "活动内容；",
-            "你和你的同学对这项活动的看法。"
-          ],
-          "hints": [],
-          "wordLimit": "100 词左右",
-          "givenOpening": "To: Peter From; Li Hua Subject: Reply to the inquiry about the \"Labor Week\"",
-          "genreLabel": "介绍信",
-          "kind": "practical",
-          "source": "福建 2023 真题",
-          "genreReason": "回复 Peter：介绍学校劳动周活动的目的与内容"
-        },
-        {
-          "id": "exam-贵州-2023",
-          "province": "贵州",
-          "year": "2023",
-          "genre": "introduction",
-          "title": "介绍信",
-          "scenario": "假如你是你们学校的学生会主席张华，5月10号英国代表团要来你校访问，请你写一封电子邮件与英国代表史密斯先生联系，告知当天的活动安排。内容如下：",
-          "requirements": [
-            "早上9:30参观校园，句型座谈会，欢迎会；",
-            "下午14:00茶艺表演，国画展；",
-            "晚上19:30晚宴，联欢会。"
+            "表示歉意；",
+            "说明无法接机的原因；",
+            "告诉对方已经安排好人接机。"
           ],
           "hints": [],
           "wordLimit": "100 词左右",
           "givenOpening": "",
-          "genreLabel": "介绍信",
+          "genreLabel": "道歉信",
           "kind": "practical",
-          "source": "贵州 2023 真题",
-          "genreReason": "致英国代表史密斯先生：告知当天的活动安排"
+          "source": "天津 2026 真题",
+          "genreReason": "有事无法去机场接客户，发邮件表示歉意"
         },
         {
-          "id": "exam-四川-2022",
-          "province": "四川",
-          "year": "2022",
-          "genre": "introduction",
-          "title": "介绍信",
-          "scenario": "假设你是李夏，是第三十一届世界大学生运动会的一名志愿者，组委会安排你用英文为来自世界各地的运动员介绍四川一个知名景点,需要包括以下内容：",
-          "requirements": [
-            "景点介绍",
-            "推荐理由"
-          ],
-          "hints": [
-            "volunteer 志愿者",
-            "recommend 推荐，介绍",
-            "scenic spot 景区"
-          ],
-          "wordLimit": "100 词左右",
-          "givenOpening": "Dear friends,",
-          "genreLabel": "介绍信",
-          "kind": "practical",
-          "source": "四川 2022 真题",
-          "genreReason": "为大运会运动员介绍四川知名景点"
-        },
-        {
-          "id": "exam-福建-2022",
-          "province": "福建",
-          "year": "2022",
-          "genre": "introduction",
-          "title": "介绍信",
-          "scenario": "假设你是李华，上周末参加了学校在市图书馆组织的志愿工作。请你给你的美国朋友 Peter 写一封信，与他分享此次志愿活动。内容包括：",
-          "requirements": [
-            "工作内容；",
-            "个人感受。"
-          ],
-          "hints": [],
-          "wordLimit": "100 词左右",
-          "givenOpening": "",
-          "genreLabel": "介绍信",
-          "kind": "practical",
-          "source": "福建 2022 真题",
-          "genreReason": "向 Peter 分享市图书馆志愿活动的工作内容"
-        },
-        {
-          "id": "exam-安徽-2021",
-          "province": "安徽",
-          "year": "2021",
-          "genre": "introduction",
-          "title": "介绍信",
-          "scenario": "说明：假设你是王华，外国朋友 David 发电子邮件询问你的英语学习情况，根据以下内容给 David 回信，不少于 120 词，开头和结尾已经写好，不算入字数。",
-          "requirements": [
-            "英语课开设情况",
-            "你学习英语的方法",
-            "你对英语学习的认识 Dear David,"
-          ],
-          "hints": [],
-          "wordLimit": "约 120 词",
-          "givenOpening": "Dear David,",
-          "genreLabel": "介绍信",
-          "kind": "practical",
-          "source": "安徽 2021 真题",
-          "genreReason": "回复 David：介绍英语课开设情况与学习方法"
-        },
-        {
-          "id": "exam-山西-2021",
+          "id": "exam-山西-2023",
           "province": "山西",
-          "year": "2021",
-          "genre": "introduction",
-          "title": "介绍信",
-          "scenario": "说明：假定你是李平，你在中心公园捡到一个钱包，里面有一些现金，还有一张名片，上面有姓名 Mr. Hardin，电话，E-mail 等。请给 Mr. Hardin 写封邮件。内容包括：",
+          "year": "2023",
+          "genre": "apology",
+          "title": "道歉信",
+          "scenario": "说明：假定你是李平，你的好友 Jack 上周借给你笔记本电脑，本周你在图书馆学习时不慎将其丢失。请给他写一封道歉信。内容包括：",
           "requirements": [
-            "你捡到了一个钱包；",
-            "和他商定归还钱包事宜。"
+            "你对此感到很抱歉；",
+            "说明丢失的原因；",
+            "商讨如何赔偿。"
           ],
           "hints": [],
           "wordLimit": "100 词左右",
-          "givenOpening": "From: Li Ping To: Mr. Hardin Subject :Your lost wallet found",
-          "genreLabel": "介绍信",
+          "givenOpening": "Dear Jack,",
+          "genreLabel": "道歉信",
           "kind": "practical",
-          "source": "山西 2021 真题",
-          "genreReason": "捡到钱包后致信失主 Mr. Hardin，告知拾获情况并商定归还事宜"
+          "source": "山西 2023 真题",
+          "genreReason": "丢失好友的笔记本电脑，写道歉信并商讨赔偿"
         },
         {
-          "id": "exam-广东-2021",
-          "province": "广东",
-          "year": "2021",
-          "genre": "introduction",
-          "title": "介绍信",
-          "scenario": "你是李华，你班新来的留学生 Tom 想健身，发邮件询问你有关学校健身房的情况。请写一封电子邮件回复他，内容包括以下要点：",
+          "id": "exam-辽宁-2018",
+          "province": "辽宁",
+          "year": "2018",
+          "genre": "apology",
+          "title": "道歉信：答题卡",
+          "scenario": "根据下面给出的提示写一封英文道歉信。文章写在“答题卡”上相应的位置。\n\n由于你要参加学校的期末考试，不能接受露西邀你于7月7日（星期六）晚上与她及其家人共进晚餐的邀请。为此写一封道歉信：对不能前往聚会表示遗憾，并希望他们能过的愉快。同时提出考试后你们是否可以见面。可以的话，请随时打电话，非常期待能与她聊天。\n\n写信日期：2018年6月24日\n\n写作要求：",
           "requirements": [
-            "健身房的基本情况，如开放时间、位置、教练、培训等；",
-            "预订和收费情况等。"
-          ],
-          "hints": [],
-          "wordLimit": "100 词左右",
-          "givenOpening": "",
-          "genreLabel": "介绍信",
-          "kind": "practical",
-          "source": "广东 2021 真题",
-          "genreReason": "回复 Tom 学校健身房的基本情况"
-        },
-        {
-          "id": "exam-黑龙江-2021",
-          "province": "黑龙江",
-          "year": "2021",
-          "genre": "introduction",
-          "title": "介绍信",
-          "scenario": "假如你是李明，你的好友杰克给你写信表示想要来到你的家乡，请你给杰克写一封回复信。内容要求：",
-          "requirements": [
-            "环境优美，青山绿水",
-            "人文环境，交通便利",
-            "开头和落款已给出",
-            "80~120字 Dear Jack,"
-          ],
-          "hints": [],
-          "wordLimit": "100 词左右",
-          "givenOpening": "Dear Jack, <r>Yours Sincerely,</r> <r>Li Ming</r>",
-          "genreLabel": "介绍信",
-          "kind": "practical",
-          "source": "黑龙江 2021 真题",
-          "genreReason": "回复好友杰克：介绍家乡环境与人文"
-        },
-        {
-          "id": "exam-湖北-2020",
-          "province": "湖北",
-          "year": "2020",
-          "genre": "introduction",
-          "title": "介绍信",
-          "scenario": "说明：假如你是项目经理 Jane Hart。根据以下内容给 John Smith 先生写封信。写信时间为 2020 年 7 月 25 日。信的内容包含：",
-          "requirements": [
-            "感谢他上周发来的邮件；",
-            "告诉他工程进度很顺利，有可能提前完成；",
-            "对当地员工的培训还未完成，预计下月底可结束；",
-            "随后附上一份参加培训的员工名单。"
+            "符合应用文的基本格式"
           ],
           "hints": [],
           "wordLimit": "100 词左右",
           "givenOpening": "",
-          "genreLabel": "介绍信",
+          "genreLabel": "道歉信",
           "kind": "practical",
-          "source": "湖北 2020 真题",
-          "genreReason": "项目经理致 John Smith：告知工程进度与员工培训情况"
-        },
-        {
-          "id": "exam-福建-2019",
-          "province": "福建",
-          "year": "2019",
-          "genre": "introduction",
-          "title": "介绍信",
-          "scenario": "Jack Smith 两周后去厦门访问，向你了解旅行社的一些相关服务。请根据下面的中文提示，写一封英文回信。\n\n内容包括以下事项：",
-          "requirements": [
-            "从厦门机场到厦门市中心可以乘坐公交车（票价 2 元）、BRT（票价 5 元）、机场快线（Airline Express）（票价 10 元）、出租车（费用 20 元左右）。也可以提供接机和送机服务；如果航班延误，司机会等候。",
-            "如有需要，可以安排当地游，参观厦门的著名景点。",
-            "如需进一步了解，可拨打电话：0592-XXXXXXX。"
-          ],
-          "hints": [],
-          "wordLimit": "约 100 词",
-          "givenOpening": "To: Jack Smith <Jack Smith @ hotmail. com> From: Dave Wang <ABCTA. SE@hotmail. com> Subject: Reply to the Enquiry",
-          "genreLabel": "介绍信",
-          "kind": "practical",
-          "source": "福建 2019 真题",
-          "genreReason": "回复 Jack Smith：介绍旅行社接机、当地游等服务"
-        },
-        {
-          "id": "exam-贵州-2019",
-          "province": "贵州",
-          "year": "2019",
-          "genre": "introduction",
-          "title": "介绍信",
-          "scenario": "假设你叫李华，在贵州某职院学习。最近你院将接待一批来自泰国的学生，请根据下表用英文给来访学生领队 Junar 写封信，告知他们在贵州的日程安排。\n\n<table>\n<tr><td>4月10日</td><td>上午</td><td>10:00</td><td>校长致欢迎词</td></tr>\n<tr><td></td><td>上午</td><td>11:00-12:30</td><td>学生食堂就餐</td></tr>\n<tr><td></td><td>下午</td><td>11:00-12:30</td><td>参观校园及学院实训中心</td></tr>\n<tr><td></td><td>晚上</td><td>18:30</td><td>举行欢迎晚宴</td></tr>\n<tr><td>4月11日</td><td>上午</td><td>9:00-12:00</td><td>交流学习经验</td></tr>\n<tr><td></td><td>下午</td><td>14:00-17:00</td><td>学习中国文化</td></tr>\n<tr><td></td><td>晚上</td><td>19:00-21:00</td><td>与中国学生联欢</td></tr>\n<tr><td>4月12日</td><td>上午</td><td>10:00-12:00</td><td>参观贵州博物馆</td></tr>\n<tr><td></td><td>下午</td><td>10:00</td><td>乘火车前往广州</td></tr>\n</table>\n\nDear Junar,\n\nI'm writing to tell you about the arrangement for your stay here. When you arrive at our college 81______, our president will give you a welcome speech, After that, you will be taken to students' canteen and have lunch there. We are going to 82______ from 14:00 to 17:00 and then a dinner will be given in your honor at 18:30 in the evening. On April 11, you will stay in our college to exchange learning experience with us and 83______ in the daytime. After that, we will 84______ in the evening. On the last day, we will 85______ in the morning. You will leave for Guangzhou by train at 15:00.\n\nLook forward to your coming.\n\n<r>Yours sincerely,</r>\n<r>Li Hua</r>",
-          "requirements": [],
-          "hints": [],
-          "wordLimit": "100 词左右",
-          "givenOpening": "Dear Junar,",
-          "genreLabel": "介绍信",
-          "kind": "practical",
-          "source": "贵州 2019 真题",
-          "genreReason": "致来访学生领队 Junar：告知在贵州的日程安排"
-        },
-        {
-          "id": "exam-福建-2017",
-          "province": "福建",
-          "year": "2017",
-          "genre": "introduction",
-          "title": "介绍信",
-          "scenario": "假定你是王宁,给你的朋友 Peter 写一封信,告诉他你昨天尝试了共享单车,并讲述你骑车的感受。信件正文需包含以下两个方面内容：",
-          "requirements": [
-            "骑车对健康的益处；",
-            "骑车对环境的益处。"
-          ],
-          "hints": [],
-          "wordLimit": "100 词左右",
-          "givenOpening": "Dear Peter,",
-          "genreLabel": "介绍信",
-          "kind": "practical",
-          "source": "福建 2017 真题",
-          "genreReason": "告诉 Peter 自己尝试共享单车的经历与骑行感受"
-        },
-        {
-          "id": "exam-黑龙江-2016",
-          "province": "黑龙江",
-          "year": "2016",
-          "genre": "introduction",
-          "title": "介绍信",
-          "scenario": "你叫鲁明，你和你的好朋友布朗先生分隔两岸，因此无法亲自过来为他庆贺即将到来的生日，所以写信祝福他生日快乐。",
-          "requirements": [],
-          "hints": [],
-          "wordLimit": "约 60 词",
-          "givenOpening": "",
-          "genreLabel": "介绍信",
-          "kind": "practical",
-          "source": "黑龙江 2016 真题",
-          "genreReason": "无法亲自到场，写信祝好友布朗先生生日快乐"
+          "source": "辽宁 2018 真题",
+          "genreReason": "因期末考试无法赴 Lucy 的晚餐邀请，写道歉信"
         }
       ]
     },
@@ -1935,6 +1913,7 @@
       "count": 73,
       "kind": "argument",
       "label": "议论文",
+      "highFreq": false,
       "provinces": 21,
       "topProvinces": [
         [
@@ -3366,6 +3345,7 @@
       "count": 16,
       "kind": "argument",
       "label": "观点选择型议论文",
+      "highFreq": false,
       "provinces": 6,
       "topProvinces": [
         [
@@ -3730,6 +3710,7 @@
       "count": 9,
       "kind": "argument",
       "label": "原因分析型议论文",
+      "highFreq": false,
       "provinces": 5,
       "topProvinces": [
         [
@@ -3945,6 +3926,7 @@
       "count": 5,
       "kind": "argument",
       "label": "利弊型议论文",
+      "highFreq": false,
       "provinces": 3,
       "topProvinces": [
         [
@@ -4074,6 +4056,7 @@
       "count": 4,
       "kind": "argument",
       "label": "记叙类议论文",
+      "highFreq": false,
       "provinces": 2,
       "topProvinces": [
         [
@@ -4181,6 +4164,7 @@
       "count": 3,
       "kind": "argument",
       "label": "问题解决型议论文",
+      "highFreq": false,
       "provinces": 3,
       "topProvinces": [
         [
@@ -4266,6 +4250,7 @@
       "count": 2,
       "kind": "argument",
       "label": "图片图表类议论文",
+      "highFreq": false,
       "provinces": 2,
       "topProvinces": [
         [
@@ -4325,6 +4310,7 @@
       "count": 2,
       "kind": "other",
       "label": "简历 / 表格",
+      "highFreq": false,
       "provinces": 2,
       "topProvinces": [
         [
@@ -4496,7 +4482,7 @@
           1
         ],
         [
-          "introduction",
+          "recommendation",
           1
         ],
         [
@@ -4636,7 +4622,7 @@
       "practicalRatio": 0.55,
       "genres": [
         [
-          "introduction",
+          "recommendation",
           4
         ],
         [
@@ -4682,15 +4668,11 @@
           6
         ],
         [
-          "introduction",
-          2
+          "recommendation",
+          3
         ],
         [
           "application",
-          1
-        ],
-        [
-          "recommendation",
           1
         ],
         [
@@ -4754,8 +4736,8 @@
       "practicalRatio": 0.82,
       "genres": [
         [
-          "introduction",
-          2
+          "recommendation",
+          3
         ],
         [
           "argument",
@@ -4783,10 +4765,6 @@
         ],
         [
           "complaint",
-          1
-        ],
-        [
-          "recommendation",
           1
         ]
       ],
@@ -4832,7 +4810,7 @@
           1
         ],
         [
-          "introduction",
+          "recommendation",
           1
         ],
         [
@@ -4865,7 +4843,7 @@
           6
         ],
         [
-          "introduction",
+          "recommendation",
           1
         ],
         [
@@ -4993,15 +4971,11 @@
           2
         ],
         [
-          "application",
-          1
-        ],
-        [
           "recommendation",
-          1
+          2
         ],
         [
-          "introduction",
+          "application",
           1
         ]
       ],
@@ -5039,7 +5013,7 @@
           1
         ],
         [
-          "introduction",
+          "recommendation",
           1
         ]
       ],
@@ -5131,7 +5105,7 @@
           1
         ],
         [
-          "introduction",
+          "recommendation",
           1
         ]
       ],
@@ -5205,7 +5179,7 @@
       "practicalRatio": 0.67,
       "genres": [
         [
-          "introduction",
+          "recommendation",
           1
         ],
         [

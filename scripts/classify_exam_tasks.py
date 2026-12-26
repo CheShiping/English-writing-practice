@@ -25,7 +25,7 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from exam_classify import (  # noqa: E402
-    GENRE_LABEL, PRACTICAL_GENRES, analyze, kind_of, load_reviewed, split_task,
+    GENRE_LABEL, HIGH_FREQ_GENRES, PRACTICAL_GENRES, analyze, kind_of, load_reviewed, split_task,
 )
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -73,6 +73,7 @@ def main() -> None:
             "count": len(items),
             "kind": kind_of(g),
             "label": GENRE_LABEL.get(g, g),
+            "highFreq": g in HIGH_FREQ_GENRES,
             "provinces": len(provs),
             "topProvinces": provs.most_common(6),
             "years": years,

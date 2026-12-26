@@ -209,15 +209,16 @@ const chart = await evalJson(`(() => {
   return JSON.stringify({
     genres: bars.map((b) => b.dataset.genre),
     counts: Object.fromEntries(bars.map((b) => [b.dataset.genre, Number(b.dataset.count)])),
+    highFreq: bars.filter((b) => b.querySelector("button").innerText.includes("高频")).map((b) => b.dataset.genre),
     hasGenericLetter: /书信（通用）|通用书信/.test(document.body.innerText),
   });
 })()`).then((s) => JSON.parse(s));
 const chartIssues = [];
+const EXPECTED_ORDER = ["invitation", "recommendation", "notice", "application", "speech", "suggestion", "thanks", "complaint", "help", "apology"];
 if (chart.hasGenericLetter) chartIssues.push("catch-all 书信（通用） still shown");
-for (const g of ["invitation", "application", "notice", "speech", "suggestion", "recommendation", "thanks", "apology", "complaint", "help", "introduction"]) {
-  if (!chart.genres.includes(g)) chartIssues.push(`bar for ${g} missing`);
-}
-if (chart.counts.invitation !== 15 || chart.counts.introduction !== 15) chartIssues.push(`unexpected counts ${JSON.stringify(chart.counts)}`);
+if (chart.genres.slice(0, 10).join(",") !== EXPECTED_ORDER.join(",")) chartIssues.push(`practical order ${chart.genres.slice(0, 10).join(",")} != ${EXPECTED_ORDER.join(",")}`);
+if (chart.counts.invitation !== 15 || chart.counts.recommendation !== 19 || chart.counts.notice !== 13) chartIssues.push(`unexpected counts ${JSON.stringify(chart.counts)}`);
+if (chart.highFreq.join(",") !== "invitation,recommendation,notice") chartIssues.push(`高频 bars ${chart.highFreq.join(",")} != invitation,recommendation,notice`);
 
 // Open the 邀请信 bar: the 15 papers, each with its reason, plus a practice link.
 await evalJson(`(() => {
@@ -240,25 +241,56 @@ if (opened.n !== 15) chartIssues.push(`invitation expanded shows ${opened.n} tas
 if (opened.withReason !== opened.n) chartIssues.push(`${opened.n - opened.withReason} invitation tasks lack 归类依据`);
 if (opened.practiceLinks !== opened.n) chartIssues.push(`${opened.n - opened.practiceLinks} invitation tasks lack a practice link`);
 if (!opened.genreLink) chartIssues.push("去练习邀请信 link missing");
+
+// Open the 推荐信（介绍信） bar: 19 papers = 4 推荐 + 15 介绍信, all with reasons.
+await evalJson(`(() => {
+  document.querySelector('[data-testid="genre-chart"] li[data-genre="invitation"] > button').click();
+  document.querySelector('[data-testid="genre-chart"] li[data-genre="recommendation"] > button').click();
+  return true;
+})()`);
+await wait(500);
+const merged = await evalJson(`(() => {
+  const row = document.querySelector('[data-testid="genre-chart"] li[data-genre="recommendation"]');
+  const tasks = [...row.querySelectorAll('li[data-task]')];
+  return JSON.stringify({
+    n: tasks.length,
+    withReason: tasks.filter((t) => t.innerText.includes("归类依据：")).length,
+    withMergeNote: tasks.filter((t) => t.innerText.includes("介绍信归入推荐信")).length,
+  });
+})()`).then((s) => JSON.parse(s));
+if (merged.n !== 19) chartIssues.push(`推荐信 expanded shows ${merged.n} tasks, expected 19`);
+if (merged.withReason !== merged.n) chartIssues.push(`${merged.n - merged.withReason} 推荐信 tasks lack 归类依据`);
+if (merged.withMergeNote !== 15) chartIssues.push(`${merged.withMergeNote} 介绍信 tasks lack merge note, expected 15`);
 if (consoleErrors.length) chartIssues.push(`console errors: ${consoleErrors[0]}`);
 if (chartIssues.length) broken += 1;
-console.log(`${chartIssues.length ? "FAIL" : "PASS"}  考情条形图  bars=${chart.genres.length} 邀请信展开=${opened.n} 有依据=${opened.withReason} 练习链接=${opened.practiceLinks}${chartIssues.length ? "  → " + chartIssues.join(" | ") : ""}`);
+console.log(`${chartIssues.length ? "FAIL" : "PASS"}  考情条形图  bars=${chart.genres.length} 高频=${chart.highFreq.join("/")} 推荐信展开=${merged.n} 有依据=${merged.withReason} 练习链接=${opened.practiceLinks}${chartIssues.length ? "  → " + chartIssues.join(" | ") : ""}`);
 
-// ---- 模拟实战 · 历年真题：the 11 genres, and the 考情 → 练习 deep link ------
+// ---- 模拟实战 · 历年真题：the 10 genres, 高频 tags, and the 考情 → 练习 deep link ------
 consoleErrors.length = 0;
-await send("Page.navigate", { url: `${BASE}/mock/?source=exam&genre=introduction` });
+await send("Page.navigate", { url: `${BASE}/mock/?source=exam&genre=recommendation` });
 await wait(SETTLE + 600);
 const examList = await evalJson(`(() => {
   const list = document.querySelector('[data-testid="exam-list"]');
   const cards = [...(list?.querySelectorAll('[data-task]') ?? [])];
   const chips = [...document.querySelectorAll('[data-testid="exam-filters"] button')].map((b) => b.innerText.replace(/\\s+/g, " ").trim());
-  return JSON.stringify({ n: cards.length, chips, title: list?.querySelector("h2")?.innerText ?? "" });
+  const hot = [...document.querySelectorAll('[data-testid="exam-filters"] button[data-highfreq="true"]')].map((b) => b.innerText.replace(/\\s+/g, " ").trim());
+  return JSON.stringify({ n: cards.length, chips, hot, title: list?.querySelector("h2")?.innerText ?? "" });
 })()`).then((s) => JSON.parse(s));
 const examIssues = [];
-if (!/介绍信/.test(examList.title)) examIssues.push(`title "${examList.title}" does not name 介绍信`);
-if (examList.n !== 15) examIssues.push(`介绍信 shows ${examList.n} papers, expected 15`);
-if (!examList.chips.some((c) => c.startsWith("介绍信 15"))) examIssues.push("介绍信 filter chip missing");
+if (!/推荐信（介绍信）/.test(examList.title)) examIssues.push(`title "${examList.title}" does not name 推荐信（介绍信）`);
+if (examList.n !== 19) examIssues.push(`推荐信 shows ${examList.n} papers, expected 19`);
+if (!examList.chips.some((c) => c.startsWith("推荐信（介绍信） 19"))) examIssues.push("推荐信（介绍信） filter chip missing");
 if (!examList.chips.some((c) => c.startsWith("求助信 3"))) examIssues.push("求助信 filter chip missing");
+if (examList.hot.length !== 3 || !examList.hot.every((c) => /高频/.test(c))) examIssues.push(`high-frequency chips unexpected: ${examList.hot.join(" | ")}`);
+
+// The old ?genre=introduction deep link must still land on the merged 推荐信.
+await send("Page.navigate", { url: `${BASE}/mock/?source=exam&genre=introduction` });
+await wait(SETTLE + 400);
+const compat = await evalJson(`(() => JSON.stringify({
+  title: document.querySelector('[data-testid="exam-list"] h2')?.innerText ?? "",
+  n: document.querySelectorAll('[data-testid="exam-list"] [data-task]').length,
+}))()`).then((s) => JSON.parse(s));
+if (compat.n !== 19 || !/推荐信（介绍信）/.test(compat.title)) examIssues.push(`legacy introduction link did not map to 推荐信: ${JSON.stringify(compat)}`);
 
 // Deep link to one paper must open it in the writer.
 await send("Page.navigate", { url: `${BASE}/mock/?source=exam&task=exam-四川-2022` });
@@ -270,9 +302,22 @@ const deep = await evalJson(`(() => JSON.stringify({
 }))()`).then((s) => JSON.parse(s));
 if (!deep.writing) examIssues.push("task deep link did not open the writer");
 if (!deep.body) examIssues.push("writer does not show the task text");
+
+// Homepage 四川历年真题: 2026 is 建议信, 2022 follows the merged 推荐信 label.
+await send("Page.navigate", { url: `${BASE}/` });
+await wait(SETTLE + 400);
+const home = await evalJson(`(() => {
+  const text = document.body.innerText.replace(/\\s+/g, " ");
+  return JSON.stringify({
+    y2026: /2026[^0-9]{0,40}建议信/.test(text),
+    noBook: !/2026[^0-9]{0,40}书信/.test(text),
+    noIntro: !/2022[^0-9]{0,40}介绍信/.test(text),
+  });
+})()`).then((s) => JSON.parse(s));
+if (!home.y2026 || !home.noBook || !home.noIntro) examIssues.push(`首页四川历年真题标注不符: ${JSON.stringify(home)}`);
 if (consoleErrors.length) examIssues.push(`console errors: ${consoleErrors[0]}`);
 if (examIssues.length) broken += 1;
-console.log(`${examIssues.length ? "FAIL" : "PASS"}  真题练习入口  介绍信=${examList.n} 深链打开=${deep.writing}${examIssues.length ? "  → " + examIssues.join(" | ") : ""}`);
+console.log(`${examIssues.length ? "FAIL" : "PASS"}  真题练习入口  推荐信=${examList.n} 高频=${examList.hot.length} 兼容=${compat.n} 首页2026=${home.y2026} 深链打开=${deep.writing}${examIssues.length ? "  → " + examIssues.join(" | ") : ""}`);
 
 await close();
 if (broken) fail(`${broken} check(s) failed`);

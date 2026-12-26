@@ -6,7 +6,7 @@
     "emoji": "📌",
     "group": "notice",
     "cue": "题目出现 notice / 通知（代表社团、公司、学校发布活动或会议通知）",
-    "priority": 6,
+    "priority": 9,
     "structure": [
       {
         "label": "标题",

@@ -1,12 +1,12 @@
 {
   "meta": {
     "id": "recommendation",
-    "name": "推荐信",
+    "name": "推荐信（介绍信）",
     "englishName": "Letter of Recommendation",
     "emoji": "🌟",
     "group": "letter",
-    "cue": "题目出现 recommend / 推荐（推荐某人去某公司/学校，或推荐某本书/某个地方）",
-    "priority": 7,
+    "cue": "题目出现 recommend / 推荐（推荐某人去某公司/学校，或推荐某本书/某个地方）；介绍信也归入此类",
+    "priority": 9,
     "structure": [
       {
         "label": "第一段",

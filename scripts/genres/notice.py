@@ -8,7 +8,7 @@ def build():
     return {
         "meta": meta(
             "notice", "通知", "Notice", "📌", "notice",
-            "题目出现 notice / 通知（代表社团、公司、学校发布活动或会议通知）", 6,
+            "题目出现 notice / 通知（代表社团、公司、学校发布活动或会议通知）", 9,
             [
                 ("标题", "第一行居中写 Notice"),
                 ("称呼", "Dear club members / Dear students / Dear all colleagues"),

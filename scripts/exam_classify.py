@@ -29,12 +29,14 @@ import re
 _HERE = pathlib.Path(__file__).resolve().parent
 REVIEWED_FILE = _HERE / "exam_reviewed.json"
 
-# The 10 practical genres the handout teaches + 介绍信, which the handout's own
-# exam history cites (四川 2022) even though it has no template chapter.
+# The 10 practical genres, in the display order used across the site.
+# 介绍信 is folded into 推荐信 (shown as 推荐信（介绍信）), so there is no 11th bar.
 PRACTICAL_GENRES = [
-    "invitation", "application", "notice", "speech", "suggestion",
-    "recommendation", "thanks", "apology", "complaint", "help", "introduction",
+    "invitation", "recommendation", "notice", "application", "speech",
+    "suggestion", "thanks", "complaint", "help", "apology",
 ]
+# The top three in that order are the high-frequency types.
+HIGH_FREQ_GENRES = PRACTICAL_GENRES[:3]
 # A task that is not essay writing at all (résumé, form filling).
 OTHER_GENRE = "other"
 
@@ -54,6 +56,15 @@ def reviewed_genre(task_id: str, reviewed: dict[str, dict]) -> tuple[str, str]:
         return "", ""
     return row["genre"], row.get("reason", "")
 
+
+def reviewed_title_genre(task_id: str, reviewed: dict[str, dict]) -> str:
+    """Genre used for the task title, so a merged category keeps its original wording.
+
+    E.g. 介绍信 tasks are counted under 推荐信（介绍信）, but a paper that asks to
+    introduce Sichuan sights is still titled 介绍信 rather than 推荐信.
+    """
+    return reviewed.get(task_id, {}).get("titleGenre", "")
+
 # ---------------------------------------------------------------- genre rules
 # "strong" cues name the genre outright ("写一封邀请信"); generic cues like
 # 书信 must not fire on a mention inside the outline.
@@ -64,10 +75,9 @@ GENRE_RULES: list[tuple[str, str, list[str]]] = [
     ("speech", "practical", [r"演讲稿", r"演讲词", r"发言稿", r"欢迎词", r"开幕词", r"致辞", r"欢迎辞", r"演讲比赛", r"作文比赛", r"英语演讲", r"以.{0,12}为题.{0,14}(演讲|作文|比赛)", r"参赛作文"]),
     ("thanks", "practical", [r"感谢信", r"写信感谢", r"写一封.{0,4}感谢"]),
     ("help", "practical", [r"求助信", r"寻求帮助", r"向你求助", r"请求.{0,4}帮助"]),
-    ("recommendation", "practical", [r"推荐信", r"写一封推荐", r"推荐你喜欢的"]),
+    ("recommendation", "practical", [r"推荐信", r"写一封推荐", r"推荐你喜欢的", r"介绍信", r"介绍.{0,10}景点", r"介绍.{0,10}(景区|名胜|地方)", r"推荐.{0,4}景点", r"景点介绍", r"推荐游览"]),
     ("application", "practical", [r"写一封求职信", r"求职信", r"写一封申请信", r"申请信", r"应聘", r"申请担任", r"申请加入", r"申请.{0,6}志愿", r"谋求.{0,6}职业"]),
     ("suggestion", "practical", [r"写一封建议信", r"建议信", r"给.{0,6}建议", r"询问你的建议"]),
-    ("introduction", "practical", [r"介绍信", r"介绍.{0,10}景点", r"介绍.{0,10}(景区|名胜|地方)", r"推荐.{0,4}景点", r"景点介绍", r"推荐游览"]),
     ("notice", "practical", [r"通知", r"启事"]),
 ]
 
@@ -226,6 +236,7 @@ def analyze(prompt: str, task_id: str = "", reviewed: dict[str, dict] | None = N
         "genre": genre,
         "kind": kind,
         "genreReason": reason,
+        "titleGenre": reviewed_title_genre(task_id, reviewed) or genre,
         "outline": outline,
         "wordLimit": m.group(1) if m else "",
         "givenOpening": extract_given_opening(prompt),
@@ -277,7 +288,7 @@ GENRE_LABEL = {
     "apology": "道歉信",
     "thanks": "感谢信",
     "help": "求助信",
-    "recommendation": "推荐信",
+    "recommendation": "推荐信（介绍信）",
     "application": "申请信",
     "suggestion": "建议信",
     "introduction": "介绍信",
@@ -383,7 +394,7 @@ def split_task(t: dict) -> dict:
         "province": t["province"],
         "year": t["year"],
         "genre": t["genre"],
-        "title": build_title(t["genre"], t["prompt"]),
+        "title": build_title(t.get("titleGenre") or t["genre"], t["prompt"]),
         "scenario": head,
         "requirements": [r for r in t["outline"] if not NOT_A_CONTENT_POINT.match(r)],
         "hints": t["hints"],

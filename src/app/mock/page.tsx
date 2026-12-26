@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { BASE_PATH, fetchMany, GENRE_ORDER, countWords, dataUrl, splitParagraphs } from "@/lib/writing";
 import {
   EXAM_GENRE_LABEL,
+  HIGH_FREQ_GENRES,
   PRACTICAL_GENRES,
   fetchExamBank,
   type ExamPrompt,
@@ -74,18 +75,24 @@ function examToPrompt(p: ExamPrompt): PracticePrompt {
 }
 
 /** A small toggle used by the 真题 type / province filters. */
-function FilterChip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+function FilterChip({ active, onClick, highFreq, children }: { active: boolean; onClick: () => void; highFreq?: boolean; children: React.ReactNode }) {
     return (
         <button
             type="button"
             onClick={onClick}
             aria-pressed={active}
+            data-highfreq={highFreq ? "true" : undefined}
             className={cn(
-                "h-8 rounded-[var(--radius-md)] px-3 text-xs font-bold transition-colors",
+                "inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-md)] px-3 text-xs font-bold transition-colors",
                 active ? "bg-primary text-white" : "bg-muted text-muted-foreground hover:text-foreground",
             )}
         >
             {children}
+            {highFreq ? (
+                <span className={cn("rounded-[var(--radius-md)] px-1.5 py-0.5 text-[10px]", active ? "bg-white/25" : "bg-primary/15 text-primary")}>
+                    高频
+                </span>
+            ) : null}
         </button>
     );
 }
@@ -114,8 +121,7 @@ function MockPageBody() {
     const [reviewing, setReviewing] = useState<string | null>(null);
     const [source, setSource] = useState<Source>("handout");
     const [examTasks, setExamTasks] = useState<ExamPrompt[] | null>(null);
-    // The exam list filters by its own genre, not by the handout's GenreSwitcher:
-    // 介绍信 is a real-exam genre with no handout chapter, so it has no tab there.
+    // The exam list filters by its own 10-genre order (介绍信 folded into 推荐信).
     const [examGenre, setExamGenre] = useState<string>("");
     const [examProvince, setExamProvince] = useState("全部");
 
@@ -125,7 +131,8 @@ function MockPageBody() {
     const consumedLink = useRef(false);
     useEffect(() => {
         if (params.get("source") === "exam") setSource("exam");
-        const g = params.get("genre");
+        const raw = params.get("genre");
+        const g = raw === "introduction" ? "recommendation" : raw;
         if (g && (PRACTICAL_GENRES as readonly string[]).includes(g)) setExamGenre(g);
     }, [params]);
     useEffect(() => {
@@ -249,7 +256,12 @@ function MockPageBody() {
                                     {PRACTICAL_GENRES.map((g) => {
                                         const n = examTasks?.filter((p) => p.genre === g).length ?? 0;
                                         return (
-                                            <FilterChip key={g} active={examGenre === g} onClick={() => setExamGenre(g)}>
+                                            <FilterChip
+                                                key={g}
+                                                active={examGenre === g}
+                                                highFreq={HIGH_FREQ_GENRES.includes(g)}
+                                                onClick={() => setExamGenre(g)}
+                                            >
                                                 {EXAM_GENRE_LABEL[g]} {n}
                                             </FilterChip>
                                         );

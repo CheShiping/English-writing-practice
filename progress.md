@@ -2,11 +2,22 @@
 
 ## 当前状态
 
-**最后更新：** 2026-12-26 19:48
-**会话 ID：** 2026-12-26-readme-direction-a
-**当前功能：** feat-027 README 视觉与口径同步方向 A 与 feat-025，已交付
+**最后更新：** 2026-12-26 20:25
+**会话 ID：** 2026-12-26-10genres-highfreq
+**当前功能：** feat-028 介绍信并入推荐信 + 10 大应用文新顺序 + 前三高频 + 首页 2026 改判，已交付
 
-## 本轮（19:36–19:48）README 更新
+## 本轮（20:16–20:25）10 大应用文口径收敛
+
+- [x] 介绍信并入推荐信：15 道介绍信真题改判 `recommendation`，显示「推荐信（介绍信）」共 19 题；
+      单题标题用 `titleGenre` 保留「介绍信：…」原语义，归类依据注明「介绍信归入推荐信」
+- [x] 顺序统一为：邀请信、推荐信（介绍信）、通知、申请信、演讲稿、建议信、感谢信、投诉信、求助信、道歉信；
+      前三标「高频」（`HIGH_FREQ_GENRES`，讲义 priority>=9 同步，考情条形图 / 模拟筛选 / 首页轨道 / cycle / draft 全站一致）
+- [x] 首页四川历年真题：2026「书信」→「建议信」，2022「介绍信」→「推荐信」
+- [x] README 口径与 `assets/readme/patterns.png` 配图同步；旧 `?genre=introduction` 深链兼容映射到 `recommendation`
+- [x] 验证：`audit_exam_genre.py`、`audit_data.py`、`./init.sh` 全绿（18/18 静态页、14/14 路由 + 2 项新断言 PASS）；
+      截图证据 `build/shots/patterns-10genres-highfreq.png`、`mock-10genres-highfreq.png`、`home-sichuan-history.png`
+
+## 上一轮（19:36–19:48）README 更新
 
 - [x] 整篇 README 模式（用户选定）：重绘 `assets/readme/hero.svg`（1200×430 纯 SVG，晨光渐层 +
       摊开笔记本与光带 + 糖果色贴片 + 25/30/100+ 统计卡 + 四步循环），替换 `home.png` 为新首页真实截图，

@@ -272,6 +272,16 @@
       ],
       "status": "done",
       "evidence": "python scripts/audit_readme.py README.md → OK: 3 张本地图与 SVG 基础检查全过；hero.svg 在 900px 与 360px 渲染无裁字、正文 18–58 SVG 单位；README 900px Markdown 预览逐段检查通过（.shots/hero-preview.png、.shots/readme-preview.png，2026-12-26）"
+    },
+    {
+      "id": "feat-028",
+      "name": "介绍信并入推荐信 + 10 大应用文新顺序 + 前三高频 + 首页 2026 改判",
+      "description": "按用户口径把 15 道介绍信真题归入推荐信（显示「推荐信（介绍信）」，单题标题仍保留原介绍信语义，归类依据注明合并），应用文由 11 类收敛为 10 类；全站顺序统一为邀请信、推荐信（介绍信）、通知、申请信、演讲稿、建议信、感谢信、投诉信、求助信、道歉信；前三标「高频」（真题考情条形图、模拟实战筛选、首页体裁轨道、cycle/draft/体裁切换器均按 priority>=9 同步）。首页四川历年真题 2026 由「书信」改为「建议信」、2022 统一为「推荐信」。旧 ?genre=introduction 深链兼容映射到 recommendation。README 口径与考情配图同步。",
+      "dependencies": [
+        "feat-025"
+      ],
+      "status": "done",
+      "evidence": "scripts/exam_reviewed.json 15 条 introduction→recommendation（含 titleGenre 与合并说明）；python scripts/audit_exam_genre.py → OK（reviewed=80 practical=77，stats/prompts/review 一致，stats vs prompts 0 差异）；npm run extract + audit_data.py → OK；./init.sh 全绿：tsc 0、next build 18/18 静态页、verify_ui 14/14 PASS + 考情条形图（10 类应用文新顺序、高频=invitation/recommendation/notice、推荐信展开 19 题全有依据与合并说明）+ 真题练习入口（推荐信 19、高频 3、旧 introduction 兼容 19、首页 2026=建议信、深链打开写作）PASS；截图 build/shots/patterns-10genres-highfreq.png / mock-10genres-highfreq.png / home-sichuan-history.png，README 配图 assets/readme/patterns.png（2026-12-26）"
     }
   ]
 }
