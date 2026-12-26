@@ -203,7 +203,7 @@ export default function AiPage() {
                     onClick={() => setGenre(g.id)}
                     aria-pressed={genre === g.id}
                     className={cn(
-                      "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-bold whitespace-nowrap transition-colors duration-150",
+                      "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[var(--radius-md)] border px-3.5 text-sm font-bold whitespace-nowrap transition-colors duration-150",
                       genre === g.id
                         ? "border-primary bg-primary text-white"
                         : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground",
@@ -212,7 +212,7 @@ export default function AiPage() {
                     {labelOf(g.id)}
                     <span
                       className={cn(
-                        "rounded-full px-1.5 text-[10px]",
+                        "rounded-[var(--radius-md)] px-1.5 text-[10px]",
                         genre === g.id ? "bg-white/25" : "bg-primary/15 text-primary",
                       )}
                     >
@@ -223,7 +223,7 @@ export default function AiPage() {
               </div>
 
               <div className="mt-4 flex flex-wrap items-center gap-3">
-                <Button onClick={generate} disabled={busy === "gen"} className="h-11 rounded-full px-6">
+                <Button onClick={generate} disabled={busy === "gen"} className="h-11 rounded-[var(--radius-md)] px-6">
                   {busy === "gen" ? (
                     <Loader2 className="size-4 animate-spin" />
                   ) : (
@@ -357,11 +357,11 @@ export default function AiPage() {
                     setTask(null);
                     setText("");
                   }}
-                  className="h-11 rounded-full bg-card px-5 sm:h-10"
+                  className="h-11 rounded-[var(--radius-md)] bg-card px-5 sm:h-10"
                 >
                   放弃
                 </Button>
-                <Button onClick={grade} disabled={busy === "grade"} className="h-11 w-full rounded-full px-6 sm:h-10 sm:w-auto">
+                <Button onClick={grade} disabled={busy === "grade"} className="h-11 w-full rounded-[var(--radius-md)] px-6 sm:h-10 sm:w-auto">
                   {busy === "grade" ? <Loader2 className="size-4 animate-spin" /> : <FileText className="size-4" />}
                   交卷评分
                 </Button>
@@ -451,11 +451,11 @@ function GradePanel({
         ) : null}
 
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button onClick={onAgain} disabled={busy} className="rounded-full px-5">
+          <Button onClick={onAgain} disabled={busy} className="rounded-[var(--radius-md)] px-5">
             {busy ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
             再来一题
           </Button>
-          <Button variant="outline" onClick={onBack} className="rounded-full bg-card px-5">
+          <Button variant="outline" onClick={onBack} className="rounded-[var(--radius-md)] bg-card px-5">
             返回
           </Button>
         </div>

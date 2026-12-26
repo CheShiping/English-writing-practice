@@ -28,7 +28,7 @@ export function StructureView({ genre, onPractice }: { genre: GenreData; onPract
               type="button"
               onClick={() => setTplId(t.id)}
               className={cn(
-                "shrink-0 rounded-full px-3.5 py-1.5 text-sm font-bold whitespace-nowrap transition-colors",
+                "shrink-0 rounded-[var(--radius-md)] px-3.5 py-1.5 text-sm font-bold whitespace-nowrap transition-colors",
                 t.id === tplId ? "bg-primary text-white" : "bg-muted text-muted-foreground hover:bg-secondary"
               )}
             >
@@ -40,7 +40,7 @@ export function StructureView({ genre, onPractice }: { genre: GenreData; onPract
           <button
             type="button"
             onClick={() => setOpenAll((v) => !v)}
-            className="inline-flex h-8 items-center gap-1 rounded-full bg-muted px-3 text-xs font-bold text-muted-foreground hover:text-foreground"
+            className="inline-flex h-8 items-center gap-1 rounded-[var(--radius-md)] bg-muted px-3 text-xs font-bold text-muted-foreground hover:text-foreground"
           >
             {openAll ? "全部收起" : "全部展开"}
           </button>
@@ -49,7 +49,7 @@ export function StructureView({ genre, onPractice }: { genre: GenreData; onPract
             onClick={() => setShowZh((v) => !v)}
             aria-pressed={showZh}
             className={cn(
-              "inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-bold transition-colors",
+              "inline-flex h-8 items-center gap-1 rounded-[var(--radius-md)] px-3 text-xs font-bold transition-colors",
               showZh ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground"
             )}
           >
@@ -74,7 +74,7 @@ export function StructureView({ genre, onPractice }: { genre: GenreData; onPract
           <button
             type="button"
             onClick={() => onPractice(tpl.id)}
-            className="inline-flex h-9 items-center rounded-full bg-primary px-4 text-sm font-bold text-white hover:bg-primary/90"
+            className="inline-flex h-9 items-center rounded-[var(--radius-md)] bg-primary px-4 text-sm font-bold text-white hover:bg-primary/90"
           >
             用这个模板去挖空练习 →
           </button>
@@ -112,7 +112,7 @@ function ParagraphCard({
           type="button"
           onClick={onToggle}
           aria-expanded={expanded}
-          className="ml-auto inline-flex h-7 items-center gap-1 rounded-full px-2 text-xs font-bold text-muted-foreground hover:text-foreground"
+          className="ml-auto inline-flex h-7 items-center gap-1 rounded-[var(--radius-md)] px-2 text-xs font-bold text-muted-foreground hover:text-foreground"
         >
           {expanded ? "收起" : "展开"}
           <ChevronDown className={cn("size-3.5 transition-transform duration-200", expanded ? "rotate-180" : "")} />

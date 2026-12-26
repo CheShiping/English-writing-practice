@@ -86,7 +86,7 @@ export function ParagraphScaffold({
             onClick={() => setShowZh((v) => !v)}
             aria-pressed={showZh}
             className={cn(
-              "inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-bold transition-colors",
+              "inline-flex h-8 items-center gap-1 rounded-[var(--radius-md)] px-3 text-xs font-bold transition-colors",
               showZh ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground",
             )}
           >
@@ -95,7 +95,7 @@ export function ParagraphScaffold({
           <button
             type="button"
             onClick={reset}
-            className="inline-flex h-8 items-center gap-1 rounded-full bg-muted px-3 text-xs font-bold text-muted-foreground hover:text-foreground"
+            className="inline-flex h-8 items-center gap-1 rounded-[var(--radius-md)] bg-muted px-3 text-xs font-bold text-muted-foreground hover:text-foreground"
           >
             <RotateCcw className="size-3.5" /> 重来
           </button>
@@ -166,7 +166,7 @@ export function ParagraphScaffold({
                           <button
                             type="button"
                             onClick={() => setRevealed((s) => ({ ...s, [p.index]: !show }))}
-                            className="inline-flex h-7 items-center gap-1 rounded-full bg-muted px-3 text-xs font-bold text-muted-foreground hover:text-foreground"
+                            className="inline-flex h-7 items-center gap-1 rounded-[var(--radius-md)] bg-muted px-3 text-xs font-bold text-muted-foreground hover:text-foreground"
                           >
                             <Lightbulb className="size-3.5" />
                             {show ? "收起范文" : "看这篇怎么写"}

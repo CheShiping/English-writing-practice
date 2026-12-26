@@ -139,7 +139,7 @@ export default function MockPage() {
                             <span className="text-muted-foreground">/ 建议 1–2 次</span>
                         </div>
                         {weekCount >= 1 ? <span className="chip bg-[#e0f5ec] text-[#15755a] dark:bg-[#1f3d33] dark:text-[#8fe0c2]">达标</span> : null}
-                        <button type="button" onClick={() => { setReviewing(null); setStage("review"); }} className="inline-flex h-10 shrink-0 items-center gap-1 rounded-full bg-muted px-3.5 text-xs font-bold text-muted-foreground hover:text-foreground sm:ml-auto">
+                        <button type="button" onClick={() => { setReviewing(null); setStage("review"); }} className="inline-flex h-10 shrink-0 items-center gap-1 rounded-[var(--radius-md)] bg-muted px-3.5 text-xs font-bold text-muted-foreground hover:text-foreground sm:ml-auto">
                             <History className="size-3.5" /> 历史记录（{records.length}）
                         </button>
                     </div>
@@ -158,7 +158,7 @@ export default function MockPage() {
                                 aria-selected={source === t.id}
                                 onClick={() => setSource(t.id)}
                                 className={cn(
-                                    "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-bold transition-colors duration-150",
+                                    "inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-md)] px-4 text-sm font-bold transition-colors duration-150",
                                     source === t.id ? "bg-primary text-white" : "bg-muted text-muted-foreground hover:text-foreground",
                                 )}
                             >
@@ -179,7 +179,7 @@ export default function MockPage() {
                                         onClick={() => setExamProvince(p)}
                                         aria-pressed={examProvince === p}
                                         className={cn(
-                                            "h-8 rounded-full px-3.5 text-xs font-bold transition-colors",
+                                            "h-8 rounded-[var(--radius-md)] px-3.5 text-xs font-bold transition-colors",
                                             examProvince === p ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground hover:text-foreground",
                                         )}
                                     >
@@ -370,10 +370,10 @@ function Writer({ genre, prompt, onAbort, onSubmit }: { genre: GenreData; prompt
                     className="thin-scroll mt-3 h-[62vh] w-full resize-none rounded-2xl border border-input bg-background p-3.5 font-mono text-[16px] leading-[1.9] text-foreground outline-none transition-colors focus:border-primary sm:h-[520px] sm:p-4 sm:text-[15px]"
                 />
                 <div className="mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <button type="button" onClick={() => setConfirmAbort(true)} className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-muted px-4 text-sm font-bold text-muted-foreground hover:text-foreground sm:h-10 sm:justify-start">
+                    <button type="button" onClick={() => setConfirmAbort(true)} className="inline-flex h-11 items-center justify-center gap-1.5 rounded-[var(--radius-md)] bg-muted px-4 text-sm font-bold text-muted-foreground hover:text-foreground sm:h-10 sm:justify-start">
                         <X className="size-4" /> 放弃本次
                     </button>
-                    <Button onClick={() => finish(left)} className="h-11 w-full rounded-full px-6 sm:h-10 sm:w-auto">
+                    <Button onClick={() => finish(left)} className="h-11 w-full rounded-[var(--radius-md)] px-6 sm:h-10 sm:w-auto">
                         <Send className="size-4" /> 交卷
                     </Button>
                 </div>
@@ -381,8 +381,8 @@ function Writer({ genre, prompt, onAbort, onSubmit }: { genre: GenreData; prompt
                     <div className="pop-in mt-3 flex flex-col gap-3 rounded-2xl bg-[#ffe9e3] px-4 py-3 text-sm text-[#b3414f] dark:bg-[#4a2a30] dark:text-[#ffb3ba] sm:flex-row sm:items-center sm:justify-between">
                         <span className="flex items-center gap-2"><AlertTriangle className="size-4" /> 放弃后这次不会被记录，确定吗？</span>
                         <div className="flex gap-2">
-                            <button type="button" onClick={() => setConfirmAbort(false)} className="rounded-full bg-white/60 px-3 py-1 text-xs font-bold dark:bg-black/30">继续写</button>
-                            <button type="button" onClick={onAbort} className="rounded-full bg-[#b3414f] px-3 py-1 text-xs font-bold text-white dark:bg-[#ffb3ba] dark:text-[#4a2a30]">确定放弃</button>
+                            <button type="button" onClick={() => setConfirmAbort(false)} className="rounded-[var(--radius-md)] bg-white/60 px-3 py-1 text-xs font-bold dark:bg-black/30">继续写</button>
+                            <button type="button" onClick={onAbort} className="rounded-[var(--radius-md)] bg-[#b3414f] px-3 py-1 text-xs font-bold text-white dark:bg-[#ffb3ba] dark:text-[#4a2a30]">确定放弃</button>
                         </div>
                     </div>
                 ) : null}
@@ -464,7 +464,7 @@ function ReviewView({ record, onChange, onClose }: { record: MockRecord; onChang
                 <pre className="thin-scroll mt-3 max-h-[560px] overflow-auto whitespace-pre-wrap rounded-2xl bg-muted p-4 font-mono text-[13px] leading-relaxed">{record.text || "（本次没有写下内容）"}</pre>
                 {showEssay ? <EssayForPrompt record={record} /> : null}
                 <div className="mt-4 flex justify-end">
-                    <Button onClick={onClose} className="rounded-full px-6">完成自评</Button>
+                    <Button onClick={onClose} className="rounded-[var(--radius-md)] px-6">完成自评</Button>
                 </div>
             </div>
 

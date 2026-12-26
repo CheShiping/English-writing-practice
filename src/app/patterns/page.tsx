@@ -77,7 +77,7 @@ export default function PatternsPage() {
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
             className={cn(
-              "inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-bold transition-colors duration-150",
+              "inline-flex h-10 items-center gap-1.5 rounded-[var(--radius-md)] px-4 text-sm font-bold transition-colors duration-150",
               tab === t.id ? "bg-primary text-white" : "bg-card text-muted-foreground shadow-soft hover:text-foreground",
             )}
           >
@@ -158,7 +158,7 @@ export default function PatternsPage() {
               {Object.entries(stats.byGenre).map(([id, g]) => (
                 <li key={id} className="flex items-center gap-3">
                   <span className="w-[104px] shrink-0 text-sm font-bold">{GENRE_LABEL[id] ?? id}</span>
-                  <span className="h-5 flex-1 overflow-hidden rounded-full bg-muted">
+                  <span className="h-5 flex-1 overflow-hidden rounded-[var(--radius-md)] bg-muted">
                     <span
                       className={cn(
                         "block h-full rounded-full",

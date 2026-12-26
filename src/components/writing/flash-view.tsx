@@ -71,13 +71,13 @@ export function FlashView({ genre }: { genre: GenreData }) {
             onClick={() => { setOnlyUnknown((v) => !v); restart(); }}
             aria-pressed={onlyUnknown}
             className={cn(
-              "inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-bold transition-colors",
+              "inline-flex h-8 items-center gap-1 rounded-[var(--radius-md)] px-3 text-xs font-bold transition-colors",
               onlyUnknown ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground"
             )}
           >
             只练没记住的
           </button>
-          <button type="button" onClick={restart} className="inline-flex h-8 items-center gap-1 rounded-full bg-muted px-3 text-xs font-bold text-muted-foreground hover:text-foreground">
+          <button type="button" onClick={restart} className="inline-flex h-8 items-center gap-1 rounded-[var(--radius-md)] bg-muted px-3 text-xs font-bold text-muted-foreground hover:text-foreground">
             <RotateCcw className="size-3.5" /> 重新开始
           </button>
         </div>
@@ -90,7 +90,7 @@ export function FlashView({ genre }: { genre: GenreData }) {
           <span>{group === "all" ? "全部分组" : group}</span>
         </div>
         <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted">
-          <div className="h-full rounded-full bg-[#4fc3a1] transition-[width] duration-300" style={{ width: `${total ? (knownCount / total) * 100 : 0}%` }} />
+          <div className="h-full rounded-[var(--radius-md)] bg-[#4fc3a1] transition-[width] duration-300" style={{ width: `${total ? (knownCount / total) * 100 : 0}%` }} />
         </div>
       </div>
 
@@ -119,7 +119,7 @@ export function FlashView({ genre }: { genre: GenreData }) {
             <div className="mt-1 text-sm text-muted-foreground">
               {onlyUnknown ? "没记住的卡片都过了一遍。" : `本轮 ${total} 张，已掌握 ${knownCount} 张。`}
             </div>
-            <button type="button" onClick={restart} className="mt-4 inline-flex h-9 items-center gap-1 rounded-full bg-primary px-4 text-sm font-bold text-white">
+            <button type="button" onClick={restart} className="mt-4 inline-flex h-9 items-center gap-1 rounded-[var(--radius-md)] bg-primary px-4 text-sm font-bold text-white">
               <RotateCcw className="size-4" /> 再来一轮
             </button>
           </div>
@@ -130,14 +130,14 @@ export function FlashView({ genre }: { genre: GenreData }) {
             <button
               type="button"
               onClick={() => mark(false)}
-              className="inline-flex h-11 items-center gap-1.5 rounded-full bg-[#ffe9e3] px-5 text-sm font-bold text-[#b3414f] transition-transform hover:-translate-y-0.5 active:translate-y-0 dark:bg-[#4a2a30] dark:text-[#ffb3ba]"
+              className="inline-flex h-11 items-center gap-1.5 rounded-[var(--radius-md)] bg-[#ffe9e3] px-5 text-sm font-bold text-[#b3414f] transition-transform hover:-translate-y-0.5 active:translate-y-0 dark:bg-[#4a2a30] dark:text-[#ffb3ba]"
             >
               <X className="size-4" /> 还没记住
             </button>
             <button
               type="button"
               onClick={() => mark(true)}
-              className="inline-flex h-11 items-center gap-1.5 rounded-full bg-[#e0f5ec] px-5 text-sm font-bold text-[#15755a] transition-transform hover:-translate-y-0.5 active:translate-y-0 dark:bg-[#1f3d33] dark:text-[#8fe0c2]"
+              className="inline-flex h-11 items-center gap-1.5 rounded-[var(--radius-md)] bg-[#e0f5ec] px-5 text-sm font-bold text-[#15755a] transition-transform hover:-translate-y-0.5 active:translate-y-0 dark:bg-[#1f3d33] dark:text-[#8fe0c2]"
             >
               <Check className="size-4" /> 记住了
             </button>
@@ -155,7 +155,7 @@ function FilterPill({ active, onClick, children }: { active: boolean; onClick: (
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors",
+        "rounded-[var(--radius-md)] px-3.5 py-1.5 text-xs font-bold transition-colors",
         active ? "bg-primary text-white" : "bg-muted text-muted-foreground hover:bg-secondary"
       )}
     >

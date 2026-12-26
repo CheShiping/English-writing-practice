@@ -114,13 +114,13 @@ export default function HomePage() {
             次限时模拟。这个站把每一步都做成了可以动手的练习，还接了 23 省 191 道真题和 AI 出题评分。
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button size="lg" className="rounded-full px-6" onClick={() => router.push("/memorize")}>
+            <Button size="lg" className="rounded-[var(--radius-md)] px-6" onClick={() => router.push("/memorize")}>
               从背模板开始 <ArrowRight className="size-4" />
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="rounded-full bg-card px-6"
+              className="rounded-[var(--radius-md)] bg-card px-6"
               onClick={() => router.push("/mock")}
             >
               直接去实战
@@ -159,7 +159,7 @@ export default function HomePage() {
       {error ? (
         <div className="surface mt-8 flex items-center justify-between px-4 py-3 text-sm">
           <span>数据加载失败：{error}</span>
-          <Button size="sm" variant="outline" className="rounded-full" onClick={load}>重试</Button>
+          <Button size="sm" variant="outline" className="rounded-[var(--radius-md)]" onClick={load}>重试</Button>
         </div>
       ) : null}
 

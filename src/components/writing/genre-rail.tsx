@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Pause, Play } from "lucide-react";
 import type { GenreData } from "@/lib/writing";
 
 /** Continuous scroll speed in CSS px per 16.67ms frame (~54 px/s). */
@@ -15,10 +14,16 @@ const COPIES = 4;
  * Two rows of five full-size genre cards, gliding continuously in opposite directions.
  * Each row repeats its five cards 4x and wraps scrollLeft by one 5-card cycle, so the
  * motion never stops and never hits an edge. No snap, no timed pauses.
+ *
+ * Hovering does NOT pause the rail (2026-12 request): the row keeps gliding and the card
+ * under the cursor highlights itself via `.rail-card:hover`. Only a real drag pauses it,
+ * otherwise the rail would fight the user's own finger / scrollbar.
  */
 export function GenreRail({ genres }: { genres: GenreData[] }) {
   const router = useRouter();
-  const interactive = useRef(false);
+  const dragging = useRef(false);
+  // No visible pause control any more; motion is only switched off for users who asked the OS
+  // for reduced motion.
   const [auto, setAuto] = useState(true);
 
   useEffect(() => {
@@ -36,30 +41,13 @@ export function GenreRail({ genres }: { genres: GenreData[] }) {
       </div>
 
       <div
-        onMouseEnter={() => { interactive.current = true; }}
-        onMouseLeave={() => { interactive.current = false; }}
-        onPointerDown={() => { interactive.current = true; }}
-        onPointerUp={() => { interactive.current = false; }}
-        onPointerCancel={() => { interactive.current = false; }}
-        onFocusCapture={() => { interactive.current = true; }}
-        onBlurCapture={() => { interactive.current = false; }}
+        onPointerDown={() => { dragging.current = true; }}
+        onPointerUp={() => { dragging.current = false; }}
+        onPointerCancel={() => { dragging.current = false; }}
+        onPointerLeave={() => { dragging.current = false; }}
       >
-        <GlideRow items={firstRow} direction={-1} active={auto} interactive={interactive} onPick={(id) => router.push(`/memorize?genre=${id}`)} />
-        <GlideRow items={secondRow} direction={1} active={auto} interactive={interactive} onPick={(id) => router.push(`/memorize?genre=${id}`)} />
-      </div>
-
-      <div className="mt-2 flex items-center justify-between gap-3 text-xs text-muted-foreground">
-        <span>↔ 两排自动左右平滑滑动，点卡片开始练</span>
-        <button
-          type="button"
-          onClick={() => setAuto((v) => !v)}
-          aria-pressed={auto}
-          aria-label={auto ? "暂停自动滑动" : "继续自动滑动"}
-          className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-muted px-3 font-bold text-muted-foreground transition-colors hover:text-foreground"
-        >
-          {auto ? <Pause className="size-3" /> : <Play className="size-3" />}
-          {auto ? "暂停" : "继续"}
-        </button>
+        <GlideRow items={firstRow} direction={-1} active={auto} dragging={dragging} onPick={(id) => router.push(`/memorize?genre=${id}`)} />
+        <GlideRow items={secondRow} direction={1} active={auto} dragging={dragging} onPick={(id) => router.push(`/memorize?genre=${id}`)} />
       </div>
     </>
   );
@@ -69,13 +57,13 @@ function GlideRow({
   items,
   direction,
   active,
-  interactive,
+  dragging,
   onPick,
 }: {
   items: GenreData[];
   direction: -1 | 1;
   active: boolean;
-  interactive: React.RefObject<boolean>;
+  dragging: React.RefObject<boolean>;
   onPick: (id: string) => void;
 }) {
   const rail = useRef<HTMLDivElement>(null);
@@ -98,7 +86,8 @@ function GlideRow({
       const el = rail.current;
       const dt = Math.min(now - last, 64);
       last = now;
-      if (el && !interactive.current && !document.hidden) {
+      // Hovering no longer pauses the rail; only an actual drag (scrollbar / touch pan) does.
+      if (el && !dragging.current && !document.hidden) {
         // Bring a user-dragged position back into [cycle, 2*cycle) with plain modulo — no while loops.
         const pos = cycle + (((el.scrollLeft % cycle) + cycle) % cycle);
         let next = pos + direction * SPEED * (dt / 16.67);
@@ -110,7 +99,7 @@ function GlideRow({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [active, cycle, items.length]);
+  }, [active, cycle, items.length, dragging]);
 
   const repeated = Array.from({ length: COPIES }, () => items).flat();
 
@@ -130,7 +119,7 @@ function GlideRow({
             aria-hidden={duplicate || undefined}
             tabIndex={duplicate ? -1 : 0}
             onClick={() => onPick(g.meta.id)}
-            className="surface-flat w-[240px] shrink-0 p-4 text-left transition-colors duration-150 ease-out hover:border-primary/50 hover:bg-secondary/40"
+            className="rail-card surface-flat w-[240px] shrink-0 p-4 text-left"
           >
             <div className="flex items-center justify-between">
               <span className="text-2xl">{g.meta.emoji}</span>

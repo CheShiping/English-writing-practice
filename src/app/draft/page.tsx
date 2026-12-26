@@ -214,7 +214,7 @@ function DraftSession({
                     onClick={() => { setTplId(t.id); setChoices({}); setRevealed({}); }}
                     title={usable ? t.when : "这个模板和范文差异较大，请在对照模式查看"}
                     className={cn(
-                      "shrink-0 rounded-full px-3.5 py-1.5 text-sm font-bold whitespace-nowrap transition-colors",
+                      "shrink-0 rounded-[var(--radius-md)] px-3.5 py-1.5 text-sm font-bold whitespace-nowrap transition-colors",
                       t.id === tplId ? "bg-primary text-white" : usable ? "bg-muted text-muted-foreground hover:bg-secondary" : "cursor-not-allowed bg-muted/50 text-muted-foreground/60"
                     )}
                   >
@@ -240,7 +240,7 @@ function DraftSession({
                 aria-selected={mode === m.id}
                 onClick={() => setMode(m.id)}
                 className={cn(
-                  "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-bold transition-colors duration-150",
+                  "inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-md)] px-4 text-sm font-bold transition-colors duration-150",
                   mode === m.id ? "bg-primary text-white" : "bg-muted text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -310,7 +310,7 @@ function DraftSession({
                               setChoices((s) => ({ ...s, [activeKey]: o }));
                               setActiveKey(null);
                             }}
-                            className="rounded-full border border-border bg-card px-3 py-1 text-[13px] font-semibold transition-colors hover:border-primary hover:bg-secondary/50 active:scale-95"
+                            className="rounded-[var(--radius-md)] border border-border bg-card px-3 py-1 text-[13px] font-semibold transition-colors hover:border-primary hover:bg-secondary/50 active:scale-95"
                           >
                             {o}
                           </button>
@@ -325,14 +325,14 @@ function DraftSession({
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex gap-2">
-              <button type="button" onClick={() => setRevealed({})} className="inline-flex h-9 items-center gap-1 rounded-full bg-muted px-3.5 text-xs font-bold text-muted-foreground hover:text-foreground">
+              <button type="button" onClick={() => setRevealed({})} className="inline-flex h-9 items-center gap-1 rounded-[var(--radius-md)] bg-muted px-3.5 text-xs font-bold text-muted-foreground hover:text-foreground">
                 <RotateCcw className="size-3.5" /> 重填
               </button>
-              <button type="button" onClick={() => { const r: Record<string, boolean> = {}; draft?.lines.forEach((l) => l.blanks.forEach((b) => { r[b.key] = true; })); setRevealed(r); }} className="inline-flex h-9 items-center gap-1 rounded-full bg-muted px-3.5 text-xs font-bold text-muted-foreground hover:text-foreground">
+              <button type="button" onClick={() => { const r: Record<string, boolean> = {}; draft?.lines.forEach((l) => l.blanks.forEach((b) => { r[b.key] = true; })); setRevealed(r); }} className="inline-flex h-9 items-center gap-1 rounded-[var(--radius-md)] bg-muted px-3.5 text-xs font-bold text-muted-foreground hover:text-foreground">
                 <Lightbulb className="size-3.5" /> 看答案
               </button>
             </div>
-            <button type="button" onClick={onFinish} disabled={!draft || filledCount < blankCount} className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full bg-primary px-5 text-sm font-bold text-white transition-colors hover:bg-primary/90 disabled:opacity-50 sm:h-10 sm:w-auto">
+            <button type="button" onClick={onFinish} disabled={!draft || filledCount < blankCount} className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-[var(--radius-md)] bg-primary px-5 text-sm font-bold text-white transition-colors hover:bg-primary/90 disabled:opacity-50 sm:h-10 sm:w-auto">
               拼好了，对照范文 <ChevronRight className="size-4" />
             </button>
           </div>
@@ -376,13 +376,13 @@ function CompareView({
           <p className="text-xs text-muted-foreground">范文用的模板：{tpl?.name}</p>
         </div>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={() => setShowZh(!showZh)} className={cn("inline-flex h-9 items-center gap-1 rounded-full px-3.5 text-xs font-bold", showZh ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground")}>
+          <button type="button" onClick={() => setShowZh(!showZh)} className={cn("inline-flex h-9 items-center gap-1 rounded-[var(--radius-md)] px-3.5 text-xs font-bold", showZh ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground")}>
             <Eye className="size-3.5" /> 中文翻译
           </button>
-          <button type="button" onClick={onAgain} className="inline-flex h-9 items-center gap-1 rounded-full bg-primary px-4 text-xs font-bold text-white">
+          <button type="button" onClick={onAgain} className="inline-flex h-9 items-center gap-1 rounded-[var(--radius-md)] bg-primary px-4 text-xs font-bold text-white">
             <RotateCcw className="size-3.5" /> 再套一次
           </button>
-          <button type="button" onClick={onExit} className="inline-flex h-9 items-center rounded-full bg-muted px-4 text-xs font-bold text-muted-foreground">
+          <button type="button" onClick={onExit} className="inline-flex h-9 items-center rounded-[var(--radius-md)] bg-muted px-4 text-xs font-bold text-muted-foreground">
             完成
           </button>
         </div>

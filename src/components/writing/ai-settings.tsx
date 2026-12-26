@@ -118,7 +118,7 @@ export function AiSettings() {
           ) : null}
           {health?.overridden ? <span className="chip chip-role">本机自填</span> : null}
         </div>
-        <Button size="sm" variant="outline" className="rounded-full" onClick={test} disabled={checking}>
+        <Button size="sm" variant="outline" className="rounded-[var(--radius-md)]" onClick={test} disabled={checking}>
           {checking ? <Loader2 className="size-3.5 animate-spin" /> : <Check className="size-3.5" />}
           测试连接
         </Button>
@@ -164,11 +164,11 @@ export function AiSettings() {
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <Button onClick={save} className="h-10 rounded-full px-5">
+        <Button onClick={save} className="h-10 rounded-[var(--radius-md)] px-5">
           <Save className="size-4" /> 保存
         </Button>
         {useCustom ? (
-          <Button onClick={clear} variant="outline" className="h-10 rounded-full bg-card px-5">
+          <Button onClick={clear} variant="outline" className="h-10 rounded-[var(--radius-md)] bg-card px-5">
             <X className="size-4" /> 清除本机配置
           </Button>
         ) : null}

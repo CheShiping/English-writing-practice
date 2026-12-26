@@ -85,7 +85,7 @@ export function AiPolishPanel({
             onClick={() => (result ? run(k.id) : setKind(k.id))}
             disabled={busy}
             className={cn(
-              "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-bold transition-colors duration-150 disabled:opacity-60",
+              "inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-md)] px-4 text-sm font-bold transition-colors duration-150 disabled:opacity-60",
               kind === k.id
                 ? "bg-primary text-white"
                 : "bg-muted text-muted-foreground hover:text-foreground",
@@ -107,7 +107,7 @@ export function AiPolishPanel({
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
         <span className="text-xs text-muted-foreground">{countWords(text)} 词</span>
-        <Button onClick={() => run()} disabled={busy} className="h-10 rounded-full px-5">
+        <Button onClick={() => run()} disabled={busy} className="h-10 rounded-[var(--radius-md)] px-5">
           {busy ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
           {active?.label}这段
         </Button>

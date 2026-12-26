@@ -43,7 +43,7 @@ export function ThemeToggle() {
       aria-label={isDark ? "切换到浅色主题" : "切换到深色主题"}
       title={isDark ? "切换到浅色主题" : "切换到深色主题"}
       onClick={toggle}
-      className="rounded-full border-border bg-card transition-transform duration-150 ease-out hover:bg-secondary active:scale-95"
+      className="rounded-[var(--radius-md)] border-border bg-card transition-transform duration-150 ease-out hover:bg-secondary active:scale-95"
     >
       {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </Button>

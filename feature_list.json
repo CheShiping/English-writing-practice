@@ -12,7 +12,9 @@
       "id": "feat-002",
       "name": "背模板：结构拆解 / 挖空填词 / 好词好句闪卡",
       "description": "cloze.ts 只挖模板固定实义词，答案即原文；错题进 localStorage 错题本",
-      "dependencies": ["feat-001"],
+      "dependencies": [
+        "feat-001"
+      ],
       "status": "done",
       "evidence": "浏览器实测填对显绿、填错显红并提示答案、错题计数更新；390px 与 1280px 均无溢出（verify_ui PASS）"
     },
@@ -20,7 +22,9 @@
       "id": "feat-003",
       "name": "套写引擎（点选填空 + 范文对照）",
       "description": "draft.ts 用模板固定文字做锚点与范文对齐，答案取锚点间内容，干扰项来自其他范文；短介词锚点要求词边界，空位折叠，答案<=120 字符",
-      "dependencies": ["feat-001"],
+      "dependencies": [
+        "feat-001"
+      ],
       "status": "done",
       "evidence": "20/24 应用文模板可出题、63 个空位、0 个坏答案；四川 2023 邀请信 4 空位全部精准；线上 /draft 实测通过"
     },
@@ -28,7 +32,9 @@
       "id": "feat-004",
       "name": "模拟实战（30 分钟限时 + 自评清单 + 历史）",
       "description": "倒计时、空白编辑器、实时字数；交卷后按合格线 6 项与高分线 4 项自评并持久化",
-      "dependencies": ["feat-001"],
+      "dependencies": [
+        "feat-001"
+      ],
       "status": "done",
       "evidence": "浏览器完整走通写作->交卷->勾选自评->完成自评->历史记录，本周统计与 localStorage 记录正确"
     },
@@ -36,7 +42,11 @@
       "id": "feat-005",
       "name": "循环进度页（背→套→考）",
       "description": "每种文体三格，有真实练习记录自动点亮，议论文默认折叠",
-      "dependencies": ["feat-002", "feat-003", "feat-004"],
+      "dependencies": [
+        "feat-002",
+        "feat-003",
+        "feat-004"
+      ],
       "status": "done",
       "evidence": "实测套写 1 次 + 实战 1 次后对应格子自动点亮、循环显示 2/3"
     },
@@ -44,7 +54,12 @@
       "id": "feat-006",
       "name": "移动端适配",
       "description": "导航收为图标、文体标签横滑自动居中、循环表格改卡片、两栏网格 min-width:0、无横向溢出",
-      "dependencies": ["feat-002", "feat-003", "feat-004", "feat-005"],
+      "dependencies": [
+        "feat-002",
+        "feat-003",
+        "feat-004",
+        "feat-005"
+      ],
       "status": "done",
       "evidence": "390px 下 5 条路由 scrollWidth==clientWidth、屏外元素 0；verify_ui phone 组全 PASS"
     },
@@ -52,7 +67,9 @@
       "id": "feat-007",
       "name": "首页进入动效与应用文两排连续滑动",
       "description": "区块视口进入淡入上移；首页应用文两排各 5 个、240px 原尺寸、rAF 匀速反向流动、无缝取模回环、悬停/触摸/聚焦可暂停",
-      "dependencies": ["feat-006"],
+      "dependencies": [
+        "feat-006"
+      ],
       "status": "done",
       "evidence": "CDP 实测 0.7s 内上排 -42px / 下排 +42px 连续无停顿；修复 cycle=0 主线程死循环后 verify_ui 10/10 PASS；已上线 commit 2b783b1"
     },
@@ -60,7 +77,9 @@
       "id": "feat-008",
       "name": "GitHub Pages 自动部署",
       "description": "push main -> Actions 静态导出（GITHUB_PAGES/NEXT_PUBLIC_BASE_PATH）-> deploy-pages",
-      "dependencies": ["feat-007"],
+      "dependencies": [
+        "feat-007"
+      ],
       "status": "done",
       "evidence": "https://cheshiping.github.io/English-writing-practice/ 返回 200；5 页面与 16 个 JSON 均 200；最近 run 51815217473 成功"
     },
@@ -68,7 +87,9 @@
       "id": "feat-009",
       "name": "README 视觉层与头部 GitHub 入口",
       "description": "assets/readme/hero.svg + 真实首页截图重排 README；主题按钮旁新增仓库跳转图标",
-      "dependencies": ["feat-008"],
+      "dependencies": [
+        "feat-008"
+      ],
       "status": "done",
       "evidence": "audit_readme.py 通过；线上首页 HTML 含图标链接；390px 下图标 298-334、主题按钮 342-378 无溢出；仓库 README 图片渲染为 raw 路径且 hero.svg naturalWidth=1200"
     },
@@ -92,7 +113,9 @@
       "id": "feat-012",
       "name": "补齐剩余 4 个套写模板",
       "description": "邀请信模板二、投诉信产品/服务模板二、申请信模板一、通知模板二的范文与模板文字差异过大，目前只提供范文对照；需人工标注空位映射或放宽锚点策略",
-      "dependencies": ["feat-003"],
+      "dependencies": [
+        "feat-003"
+      ],
       "status": "not-started",
       "evidence": ""
     },
@@ -100,7 +123,9 @@
       "id": "feat-013",
       "name": "深色模式多端实测",
       "description": "verify_ui.mjs 增加 dark class 断言，并在手机视口检查挖空/套写/闪卡的深色对比度",
-      "dependencies": ["feat-010"],
+      "dependencies": [
+        "feat-010"
+      ],
       "status": "not-started",
       "evidence": ""
     },
@@ -116,7 +141,9 @@
       "id": "feat-015",
       "name": "真题接入站点 + 考情页",
       "description": "历年真题在「模拟实战 → 历年真题」可限时练；/patterns 展示 23 省考情统计与高频共性",
-      "dependencies": ["feat-014"],
+      "dependencies": [
+        "feat-014"
+      ],
       "status": "done",
       "evidence": "src/app/mock/page.tsx 真题 tab；src/app/patterns/page.tsx；tsc --noEmit 退出 0；npm run build 18/18 页成功"
     },
@@ -124,7 +151,9 @@
       "id": "feat-016",
       "name": "AI 服务端（四个接口）",
       "description": "OpenAI 兼容客户端 + 出题/评分/批改/拆解四个 Route Handler；key 只在服务端，支持浏览器临时覆盖；直连失败自动走代理",
-      "dependencies": ["feat-014"],
+      "dependencies": [
+        "feat-014"
+      ],
       "status": "done",
       "evidence": "src/app/api/ai/{generate,grade,polish,structure}/route.ts；scripts/test_ai_e2e.mjs 用 scripts/mock-llm.mjs 跑通四个功能全链路"
     },
@@ -132,7 +161,9 @@
       "id": "feat-017",
       "name": "AI 实战页",
       "description": "选体裁出题 → 限时写 → 25 分制评分 + 逐条命中表 → AI 批改；模型配置只存本机",
-      "dependencies": ["feat-016"],
+      "dependencies": [
+        "feat-016"
+      ],
       "status": "done",
       "evidence": "src/app/ai/page.tsx；src/components/writing/ai-settings.tsx、ai-polish-panel.tsx；tsc --noEmit 退出 0；npm run build 通过"
     },
@@ -140,7 +171,9 @@
       "id": "feat-018",
       "name": "挖空依据改为评分点",
       "description": "挖空不再按词长，改为按骨架句/分点词/好词/要点词四层，每层对应老师的评分项，界面标出层级",
-      "dependencies": ["feat-015"],
+      "dependencies": [
+        "feat-015"
+      ],
       "status": "done",
       "evidence": "src/lib/writing/cloze.ts；scripts/check_cloze.mjs：237 空，骨架句 24% / 分点词 13% / 好词 14% / 要点词 49%"
     },
@@ -148,7 +181,9 @@
       "id": "feat-019",
       "name": "Vercel 部署",
       "description": "vercel.json + .env.example，配好 LLM_BASE_URL / LLM_API_KEY / LLM_MODEL 后部署并自检 /api/ai/health",
-      "dependencies": ["feat-017"],
+      "dependencies": [
+        "feat-017"
+      ],
       "status": "done",
       "evidence": "用户 2026-12-26 确认已在 Vercel 部署完成（含 AI 接口）。线上域名与 /api/ai/health 返回未由本会话复验；待补一条线上自检记录"
     },
@@ -156,7 +191,10 @@
       "id": "feat-020",
       "name": "首页接入新入口",
       "description": "首页补 AI 实战与考情入口，四步循环文案与实际功能对齐",
-      "dependencies": ["feat-015", "feat-017"],
+      "dependencies": [
+        "feat-015",
+        "feat-017"
+      ],
       "status": "done",
       "evidence": "src/app/page.tsx 四步循环 + 考情入口；verify_ui 14/14 PASS"
     },
@@ -164,7 +202,9 @@
       "id": "feat-021",
       "name": "逐段套写（中间内容段也要套）",
       "description": "按提纲要点把每段绑到对应段落，中段每条要点一个分点句框；修掉 buildDraft 中段 0 覆盖的 6 个文体",
-      "dependencies": ["feat-015"],
+      "dependencies": [
+        "feat-015"
+      ],
       "status": "done",
       "evidence": "src/lib/writing/scaffold.ts + src/components/writing/paragraph-scaffold.tsx；draft 页加「逐段套写 / 整篇点选」切换；四川 2023 邀请信：要点1→中段 First of all…、要点2→开头 It will be held on…、要点3→中段 Second…；check_scaffold.mjs 27/27 题能拆要点"
     },
@@ -172,7 +212,9 @@
       "id": "feat-022",
       "name": "AI 批改三类分开做（扩展 / 化简 / 地道）",
       "description": "polish 接口按 kind 分三类，各自产出 variants + 可套用句型；面板改成三个 tab",
-      "dependencies": ["feat-017"],
+      "dependencies": [
+        "feat-017"
+      ],
       "status": "done",
       "evidence": "src/lib/ai/types.ts、polish/route.ts 接 kind；prompts 给三类各自的规则；mock + test_ai_e2e 跑通"
     },
@@ -180,9 +222,22 @@
       "id": "feat-023",
       "name": "GitHub Pages 静态导出与新 API 路由共存",
       "description": "静态导出不支持 Route Handler，Pages 构建前移除 src/app/api，AI 接口只走 Vercel",
-      "dependencies": ["feat-017"],
+      "dependencies": [
+        "feat-017"
+      ],
       "status": "done",
       "evidence": ".github/workflows/deploy.yml 增加 Drop server-only API routes 步骤；本地模拟 GITHUB_PAGES=true 构建退出 0"
+    },
+    {
+      "id": "feat-024",
+      "name": "圆角矩形化 + 悬浮顶栏 + 首页轨道悬停不停",
+      "description": "全站按钮/标签/卡片从胶囊改为圆角矩形（按钮 8px、卡片 12px、chip 5px）；顶栏改为脱离边缘的白色圆角浮条，品牌/导航/GitHub+主题三块同在白底上，中间以中性灰短线相连；首页两排应用文轨道 hover 不再暂停，改为浅浅高亮光标下的卡片；移除轨道下方的提示与暂停按钮",
+      "dependencies": [
+        "feat-007",
+        "feat-020"
+      ],
+      "status": "done",
+      "evidence": "scripts/verify_visual_pass.mjs 12/12 PASS：实测 hero 按钮 8px / 轨道卡片 12px / chip 5px；hover 0.7s 内 scrollLeft 仍移动 43px；光标下恰好 1 张卡片，边框 rgb(244,197,195)、无阴影；顶栏 left 37 / top 12 / right 37 px、白底、12px 圆角；390px 下左右各 8px 无溢出，7 个导航按钮均在导航块内、高度 44px、不压品牌与操作块；verify_ui 14/14 PASS（2026-12-26）"
     }
   ]
 }

@@ -90,7 +90,7 @@ export function FillView({ genre }: { genre: GenreData }) {
                 reset();
               }}
               className={cn(
-                "shrink-0 rounded-full px-3.5 py-1.5 text-sm font-bold whitespace-nowrap transition-colors",
+                "shrink-0 rounded-[var(--radius-md)] px-3.5 py-1.5 text-sm font-bold whitespace-nowrap transition-colors",
                 t.id === tplId ? "bg-primary text-white" : "bg-muted text-muted-foreground hover:bg-secondary"
               )}
             >
@@ -104,13 +104,13 @@ export function FillView({ genre }: { genre: GenreData }) {
             onClick={() => setOnlyWrong((v) => !v)}
             aria-pressed={onlyWrong}
             className={cn(
-              "inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-bold transition-colors",
+              "inline-flex h-8 items-center gap-1 rounded-[var(--radius-md)] px-3 text-xs font-bold transition-colors",
               onlyWrong ? "bg-[#ffe9e3] text-[#b3414f] dark:bg-[#4a2a30] dark:text-[#ffb3ba]" : "bg-muted text-muted-foreground"
             )}
           >
             只练错题{wrongTotal ? `（${wrongTotal}）` : ""}
           </button>
-          <button type="button" onClick={reset} className="inline-flex h-8 items-center gap-1 rounded-full bg-muted px-3 text-xs font-bold text-muted-foreground hover:text-foreground">
+          <button type="button" onClick={reset} className="inline-flex h-8 items-center gap-1 rounded-[var(--radius-md)] bg-muted px-3 text-xs font-bold text-muted-foreground hover:text-foreground">
             <RotateCcw className="size-3.5" /> 重做
           </button>
         </div>
@@ -162,7 +162,7 @@ export function FillView({ genre }: { genre: GenreData }) {
                       <span
                         key={b.key}
                         className={cn(
-                          "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold",
+                          "inline-flex items-center gap-1 rounded-[var(--radius-md)] px-2.5 py-0.5 text-xs font-bold",
                           checked[b.key]
                             ? "bg-[#e0f5ec] text-[#15755a] dark:bg-[#1f3d33] dark:text-[#8fe0c2]"
                             : "bg-[#ffe9e3] text-[#b3414f] dark:bg-[#4a2a30] dark:text-[#ffb3ba]"
@@ -170,7 +170,7 @@ export function FillView({ genre }: { genre: GenreData }) {
                       >
                         {checked[b.key] ? <Check className="mr-0.5 inline size-3" /> : <X className="mr-0.5 inline size-3" />}
                         {b.answer}
-                        <span className="ml-0.5 rounded-full bg-white/50 px-1.5 text-[10px] font-extrabold opacity-80 dark:bg-black/20">
+                        <span className="ml-0.5 rounded-[var(--radius-md)] bg-white/50 px-1.5 text-[10px] font-extrabold opacity-80 dark:bg-black/20">
                           {TIER_LABEL[b.tier]}
                         </span>
                       </span>
@@ -189,7 +189,7 @@ export function FillView({ genre }: { genre: GenreData }) {
 
       <div className="mt-4 flex items-center justify-between">
         <span className="text-xs text-muted-foreground">共 {visible.reduce((n, l) => n + l.blanks.length, 0)} 个空</span>
-        <button type="button" onClick={check} className="inline-flex h-11 items-center gap-1.5 rounded-full bg-primary px-6 text-sm font-bold text-white transition-colors hover:bg-primary/90 sm:h-10 sm:px-5">
+        <button type="button" onClick={check} className="inline-flex h-11 items-center gap-1.5 rounded-[var(--radius-md)] bg-primary px-6 text-sm font-bold text-white transition-colors hover:bg-primary/90 sm:h-10 sm:px-5">
           <Check className="size-4" /> 检查
         </button>
       </div>

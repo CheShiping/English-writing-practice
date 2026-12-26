@@ -32,13 +32,14 @@
   --font-sans: "Nunito", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
   --font-serif: "Nunito", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --radius-sm: 10px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 22px;
-  --radius-2xl: 28px;
-  --radius-3xl: 32px;
-  --radius-4xl: 40px;
+  /* Rounded rectangles (2026-12): buttons 8px, cards 12px. Pills were retired site-wide. */
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 14px;
+  --radius-4xl: 16px;
 }
 
 :root {
@@ -216,6 +217,117 @@
   opacity: 0.14;
 }
 
+/* ---------- floating site header (2026-12) ---------- */
+
+/*
+ * One white rounded bar, detached from every viewport edge. Brand / nav / actions are three
+ * blocks inside it; `.site-header-link` is the short line that ties the action block back on.
+ */
+.site-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 56px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 8px 0 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.site-header-nav {
+  display: flex;
+  /* 0 1 auto: shrink if the row gets tight, but never grow past the icons themselves. */
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  /* Same white as the bar: the header reads as one strip, not a grey inset inside it. */
+  background: var(--card);
+}
+
+.site-header-link {
+  width: 28px;
+  height: 2px;
+  margin-right: 6px;
+  border-radius: 999px;
+  /* Neutral, like the reference: a quiet grey line, never a brand-coloured bar. */
+  background: var(--border);
+}
+
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+
+@media (max-width: 639px) {
+  /*
+   * 390px budget for the 374px bar: brand 32 + nav 240 + actions 78 + 3 gaps of 4 + padding 14.
+   * Every value here is needed; anything larger and the seven nav icons spill out of their block.
+   * Tap targets are untouched (buttons keep their 44px min-height).
+   */
+  .site-header-bar {
+    gap: 4px;
+    height: 52px;
+    padding: 0 4px 0 6px;
+  }
+  .site-header-bar > button > span:first-child {
+    width: 32px;
+    height: 32px;
+  }
+  .site-header-nav {
+    gap: 0;
+    padding: 3px;
+  }
+  .site-header-actions {
+    padding: 1px;
+  }
+  /*
+   * Phones cannot fit brand + 7 full-size nav icons + two actions AND the connector
+   * (36 + 244 + 82 already exceeds a 374px bar), so the decorative line gives way here.
+   * It is back from sm up, where there is room for it.
+   */
+  .site-header-link {
+    display: none;
+  }
+}
+
+/*
+ * Hover highlight for cards inside a moving rail. The rail keeps gliding on hover
+ * (requested 2026-12), so the card itself has to signal "this is the one under the cursor".
+ */
+.rail-card {
+  cursor: pointer;
+  transition:
+    border-color 150ms ease-out,
+    background-color 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+
+.rail-card:hover,
+.rail-card:focus-visible {
+  /* Whisper-quiet highlight: a faint tint and a barely-there border. No bright ring. */
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+  background: color-mix(in srgb, var(--secondary) 35%, var(--card));
+  box-shadow: none;
+}
+
+/* Keyboard users still need an unmistakable focus indicator; keep it off the mouse path. */
+.rail-card:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--primary) 55%, transparent);
+  outline-offset: 2px;
+}
+
 /* ---------- reusable surfaces ---------- */
 
 .surface {
@@ -235,7 +347,8 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  border-radius: 999px;
+  /* chips are small rounded rectangles now, not pills */
+  border-radius: var(--radius-sm);
   padding: 2px 10px;
   font-size: 12px;
   font-weight: 700;

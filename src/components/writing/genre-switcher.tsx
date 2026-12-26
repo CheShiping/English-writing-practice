@@ -55,7 +55,7 @@ export function GenreSwitcher({ value, onChange }: GenreSwitcherProps) {
             onClick={() => onChange(m.id as GenreId)}
             aria-pressed={value === m.id}
             className={cn(
-              "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-bold whitespace-nowrap transition-colors duration-150",
+              "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[var(--radius-md)] border px-3.5 text-sm font-bold whitespace-nowrap transition-colors duration-150",
               value === m.id
                 ? "border-primary bg-primary text-white"
                 : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
@@ -64,7 +64,7 @@ export function GenreSwitcher({ value, onChange }: GenreSwitcherProps) {
             <span>{m.emoji}</span>
             {m.name}
             {m.priority >= 9 ? (
-              <span className={cn("rounded-full px-1.5 text-[10px]", value === m.id ? "bg-white/25" : "bg-primary/15 text-primary")}>
+              <span className={cn("rounded-[var(--radius-md)] px-1.5 text-[10px]", value === m.id ? "bg-white/25" : "bg-primary/15 text-primary")}>
                 高频
               </span>
             ) : null}

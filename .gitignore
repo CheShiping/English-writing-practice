@@ -31,3 +31,6 @@ docx/英语真题Word/
 # exam-bank.json 是提取过程的中间产物（题面/范文/解析的原始切分），
 # 内容与 exam-prompts.json 重复，不进版本控制。
 public/data/exam-bank.json
+
+# throwaway screenshots from local visual checks
+.shots/

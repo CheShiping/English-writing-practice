@@ -89,7 +89,7 @@ export default function CyclePage() {
                         <Stat n={weekMocks} label="本周模拟实战" total={2} suffix="次" ok={weeklyOk} />
                         <Stat n={Object.values(flashKnown).filter(Boolean).length} label="已掌握的好词好句" />
                         <Stat n={Object.values(draftDone).reduce((a, b) => a + b, 0)} label="累计套写" />
-                        <div className="col-span-2 flex items-center justify-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm font-bold text-secondary-foreground sm:col-span-1 sm:ml-auto sm:justify-self-end">
+                        <div className="col-span-2 flex items-center justify-center gap-2 rounded-[var(--radius-md)] bg-secondary px-4 py-2 text-sm font-bold text-secondary-foreground sm:col-span-1 sm:ml-auto sm:justify-self-end">
                             <Repeat className="size-4" /> 每周 1–2 次实战
                         </div>
                     </section>

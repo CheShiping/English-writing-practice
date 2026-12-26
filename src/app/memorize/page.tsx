@@ -128,7 +128,7 @@ function MemorizeInner() {
                 aria-selected={mode === m.id}
                 onClick={() => setMode(m.id)}
                 className={cn(
-                  "inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-bold transition-colors duration-150",
+                  "inline-flex h-10 items-center gap-1.5 rounded-[var(--radius-md)] px-4 text-sm font-bold transition-colors duration-150",
                   mode === m.id ? "bg-primary text-white" : "bg-card text-muted-foreground shadow-soft hover:text-foreground"
                 )}
               >
