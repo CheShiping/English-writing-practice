@@ -25,5 +25,9 @@ __pycache__/
 docx/参考项目/
 
 # 历年真题原文来自第三方题库，README 写明「仅供个人学习使用」，不进公开仓库。
-# 站点用的是 public/data/exam-*.json（由 scripts/extract_exam_bank.py 从这里提取）。
+# 站点用的是 public/data/exam-{stats,prompts}.json（由 scripts/extract_exam_bank.py 从这里提取）。
 docx/英语真题Word/
+
+# exam-bank.json 是提取过程的中间产物（题面/范文/解析的原始切分），
+# 内容与 exam-prompts.json 重复，不进版本控制。
+public/data/exam-bank.json

@@ -28,8 +28,12 @@ import re
 import sys
 from collections import defaultdict
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from exam_classify import analyze  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STATS = ROOT / "public" / "data" / "exam-stats.json"
+BANK = ROOT / "public" / "data" / "exam-bank.json"
 OUT = ROOT / "public" / "data" / "exam-prompts.json"
 
 # Genre label shown in the UI, mapped to the site's existing genre ids where possible.
@@ -136,12 +140,13 @@ def split_essay(essay: str) -> list[str]:
 
 
 def main() -> None:
-    if not STATS.exists():
-        raise SystemExit(f"missing {STATS}; run scripts/classify_exam_tasks.py first")
-    data = json.loads(STATS.read_text(encoding="utf-8"))
+    if not BANK.exists():
+        raise SystemExit(f"missing {BANK}; run scripts/extract_exam_bank.py first")
+    bank = json.loads(BANK.read_text(encoding="utf-8"))
 
     prompts: list[dict] = []
-    for t in data["tasks"]:
+    for raw_task in bank["tasks"]:
+        t = {**raw_task, **analyze(raw_task["prompt"])}
         scenario = strip_directions(t["prompt"])
         # The Chinese statement = everything before the numbered outline.
         head = scenario
