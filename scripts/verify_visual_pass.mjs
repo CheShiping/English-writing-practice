@@ -120,7 +120,7 @@ try {
     check("rail present", false, "no .genre-rail");
   } else {
     // The rail sits below the first screen; bring it into the viewport before hovering.
-    await evaluate(`document.querySelector('.genre-rail').scrollIntoView({ block: 'center' })`);
+    await evaluate(`document.querySelector('.genre-rail').scrollIntoView({ block: 'center', behavior: 'instant' })`);
     await sleep(300);
     const pt = await evaluate(`(() => {
       const card = [...document.querySelectorAll('.rail-card')].find((c) => {
@@ -149,7 +149,7 @@ try {
       return { border: s.borderColor, bg: s.backgroundColor, shadow: s.boxShadow !== 'none' };
     })()`);
     // Faint by request: the tint must exist, but no bright ring and no strong border.
-    const faint = !hl.shadow && hl.bg !== "rgb(255, 255, 255)" && !hl.border.startsWith("rgb(255, 122, 133)");
+    const faint = !hl.shadow && hl.bg !== "rgb(255, 255, 255)" && !!hl.border && !hl.border.startsWith("rgb(255, 122, 133)");
     check("hovered card faintly highlighted (no bright ring)", faint, JSON.stringify(hl));
   }
 

@@ -211,7 +211,8 @@
   height: 500px;
   bottom: -190px;
   left: -120px;
-  background: radial-gradient(circle, #d9ccff 0%, #cfe6ff 52%, transparent 72%);
+  /* Pure sky blue, no lilac stop: the edge glow should read as blue, not purple. */
+  background: radial-gradient(circle, #b3d9ff 0%, #cfe8ff 50%, transparent 72%);
 }
 
 .dark .bg-blobs::before {
@@ -219,7 +220,7 @@
 }
 
 .dark .bg-blobs::after {
-  opacity: 0.26;
+  opacity: 0.32;
 }
 
 /* ---------- floating site header (2026-12) ---------- */

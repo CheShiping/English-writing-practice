@@ -282,6 +282,16 @@
       ],
       "status": "done",
       "evidence": "scripts/exam_reviewed.json 15 条 introduction→recommendation（含 titleGenre 与合并说明）；python scripts/audit_exam_genre.py → OK（reviewed=80 practical=77，stats/prompts/review 一致，stats vs prompts 0 差异）；npm run extract + audit_data.py → OK；./init.sh 全绿：tsc 0、next build 18/18 静态页、verify_ui 14/14 PASS + 考情条形图（10 类应用文新顺序、高频=invitation/recommendation/notice、推荐信展开 19 题全有依据与合并说明）+ 真题练习入口（推荐信 19、高频 3、旧 introduction 兼容 19、首页 2026=建议信、深链打开写作）PASS；截图 build/shots/patterns-10genres-highfreq.png / mock-10genres-highfreq.png / home-sichuan-history.png，README 配图 assets/readme/patterns.png（2026-12-26）"
+    },
+    {
+      "id": "feat-029",
+      "name": "全站边缘光晕改纯蓝 + 视觉回归脚本抗抖动",
+      "description": "用户反馈左下角淡蓝光晕看起来偏紫：把 `.bg-blobs::after` 的紫色起点 #d9ccff 去掉，改为纯天蓝 #b3d9ff → #cfe8ff，深色模式 opacity 0.26 → 0.32；verify_visual_pass.mjs 的 scrollIntoView 改用 instant 并给 hover 边框断言加空值保护，消除平滑滚动导致的偶发误报。",
+      "dependencies": [
+        "feat-026"
+      ],
+      "status": "done",
+      "evidence": "./init.sh 全绿（audit_data OK / audit_exam_genre OK / tsc 0 / build 18/18 / verify_ui 全项 PASS）；verify_visual_pass 12/12 PASS；截图 .shots/patterns-1280.png（左下边缘确认为淡蓝非紫）与 .shots/home-dark-1280.png 复核（2026-12-26）"
     }
   ]
 }
