@@ -1,0 +1,164 @@
+{
+  "features": [
+    {
+      "id": "feat-001",
+      "name": "讲义数据提取管线",
+      "description": "scripts/genres/*.py 声明切分，scripts/extract_writing.py 逐字提取 docx 英文到 public/data/*.json；中英文与题干引用完整",
+      "dependencies": [],
+      "status": "done",
+      "evidence": "python scripts/audit_data.py -> OK, templates=30 essays=27 prompts=31 sichuan-real=3 vocab=171, 空英文/缺中文 0（2026-12-26 复跑）"
+    },
+    {
+      "id": "feat-002",
+      "name": "背模板：结构拆解 / 挖空填词 / 好词好句闪卡",
+      "description": "cloze.ts 只挖模板固定实义词，答案即原文；错题进 localStorage 错题本",
+      "dependencies": ["feat-001"],
+      "status": "done",
+      "evidence": "浏览器实测填对显绿、填错显红并提示答案、错题计数更新；390px 与 1280px 均无溢出（verify_ui PASS）"
+    },
+    {
+      "id": "feat-003",
+      "name": "套写引擎（点选填空 + 范文对照）",
+      "description": "draft.ts 用模板固定文字做锚点与范文对齐，答案取锚点间内容，干扰项来自其他范文；短介词锚点要求词边界，空位折叠，答案<=120 字符",
+      "dependencies": ["feat-001"],
+      "status": "done",
+      "evidence": "20/24 应用文模板可出题、63 个空位、0 个坏答案；四川 2023 邀请信 4 空位全部精准；线上 /draft 实测通过"
+    },
+    {
+      "id": "feat-004",
+      "name": "模拟实战（30 分钟限时 + 自评清单 + 历史）",
+      "description": "倒计时、空白编辑器、实时字数；交卷后按合格线 6 项与高分线 4 项自评并持久化",
+      "dependencies": ["feat-001"],
+      "status": "done",
+      "evidence": "浏览器完整走通写作->交卷->勾选自评->完成自评->历史记录，本周统计与 localStorage 记录正确"
+    },
+    {
+      "id": "feat-005",
+      "name": "循环进度页（背→套→考）",
+      "description": "每种文体三格，有真实练习记录自动点亮，议论文默认折叠",
+      "dependencies": ["feat-002", "feat-003", "feat-004"],
+      "status": "done",
+      "evidence": "实测套写 1 次 + 实战 1 次后对应格子自动点亮、循环显示 2/3"
+    },
+    {
+      "id": "feat-006",
+      "name": "移动端适配",
+      "description": "导航收为图标、文体标签横滑自动居中、循环表格改卡片、两栏网格 min-width:0、无横向溢出",
+      "dependencies": ["feat-002", "feat-003", "feat-004", "feat-005"],
+      "status": "done",
+      "evidence": "390px 下 5 条路由 scrollWidth==clientWidth、屏外元素 0；verify_ui phone 组全 PASS"
+    },
+    {
+      "id": "feat-007",
+      "name": "首页进入动效与应用文两排连续滑动",
+      "description": "区块视口进入淡入上移；首页应用文两排各 5 个、240px 原尺寸、rAF 匀速反向流动、无缝取模回环、悬停/触摸/聚焦可暂停",
+      "dependencies": ["feat-006"],
+      "status": "done",
+      "evidence": "CDP 实测 0.7s 内上排 -42px / 下排 +42px 连续无停顿；修复 cycle=0 主线程死循环后 verify_ui 10/10 PASS；已上线 commit 2b783b1"
+    },
+    {
+      "id": "feat-008",
+      "name": "GitHub Pages 自动部署",
+      "description": "push main -> Actions 静态导出（GITHUB_PAGES/NEXT_PUBLIC_BASE_PATH）-> deploy-pages",
+      "dependencies": ["feat-007"],
+      "status": "done",
+      "evidence": "https://cheshiping.github.io/English-writing-practice/ 返回 200；5 页面与 16 个 JSON 均 200；最近 run 51815217473 成功"
+    },
+    {
+      "id": "feat-009",
+      "name": "README 视觉层与头部 GitHub 入口",
+      "description": "assets/readme/hero.svg + 真实首页截图重排 README；主题按钮旁新增仓库跳转图标",
+      "dependencies": ["feat-008"],
+      "status": "done",
+      "evidence": "audit_readme.py 通过；线上首页 HTML 含图标链接；390px 下图标 298-334、主题按钮 342-378 无溢出；仓库 README 图片渲染为 raw 路径且 hero.svg naturalWidth=1200"
+    },
+    {
+      "id": "feat-010",
+      "name": "编码 agent harness",
+      "description": "AGENTS.md 不变式、feature_list.json、progress.md、session-handoff.md、init.sh 五道门禁、audit_data.py 与 verify_ui.mjs",
+      "dependencies": [],
+      "status": "done",
+      "evidence": "2026-12-26 bash init.sh 退出 0，五段全过：内容门禁 OK / tsc 退出 0 / next build 11/11 / verify_ui 10/10 PASS（desktop 1280 + phone 390）；基线审计 20/100"
+    },
+    {
+      "id": "feat-011",
+      "name": "修复基线：把 docx 参考项目排除出编译",
+      "description": "docx/参考项目/ 内含 React+Vite 项目引用 react-router-dom，被 tsconfig 的 **/*.tsx 纳入导致 next build 失败",
+      "dependencies": [],
+      "status": "done",
+      "evidence": "tsconfig exclude 增加 docx 后 npx tsc --noEmit 退出 0、npm run build 11/11 静态页生成成功；.gitignore 增加 docx/参考项目/ 与 __pycache__/"
+    },
+    {
+      "id": "feat-012",
+      "name": "补齐剩余 4 个套写模板",
+      "description": "邀请信模板二、投诉信产品/服务模板二、申请信模板一、通知模板二的范文与模板文字差异过大，目前只提供范文对照；需人工标注空位映射或放宽锚点策略",
+      "dependencies": ["feat-003"],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-013",
+      "name": "深色模式多端实测",
+      "description": "verify_ui.mjs 增加 dark class 断言，并在手机视口检查挖空/套写/闪卡的深色对比度",
+      "dependencies": ["feat-010"],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-014",
+      "name": "真题题库提取（23 省 · 191 道）",
+      "description": "从 docx/英语真题Word 提取各省历年真题写作部分，拆成题面/范文/解析，按体裁分类并统计跨省考情",
+      "dependencies": [],
+      "status": "done",
+      "evidence": "scripts/extract_exam_bank.py + classify_exam_tasks.py + build_exam_prompts.py；public/data/exam-prompts.json 191 道；应用文分类逐条核对四川/山西/广东/安徽/湖北"
+    },
+    {
+      "id": "feat-015",
+      "name": "真题接入站点 + 考情页",
+      "description": "历年真题在「模拟实战 → 历年真题」可限时练；/patterns 展示 23 省考情统计与高频共性",
+      "dependencies": ["feat-014"],
+      "status": "done",
+      "evidence": "src/app/mock/page.tsx 真题 tab；src/app/patterns/page.tsx；tsc --noEmit 退出 0；npm run build 18/18 页成功"
+    },
+    {
+      "id": "feat-016",
+      "name": "AI 服务端（四个接口）",
+      "description": "OpenAI 兼容客户端 + 出题/评分/批改/拆解四个 Route Handler；key 只在服务端，支持浏览器临时覆盖；直连失败自动走代理",
+      "dependencies": ["feat-014"],
+      "status": "done",
+      "evidence": "src/app/api/ai/{generate,grade,polish,structure}/route.ts；scripts/test_ai_e2e.mjs 用 scripts/mock-llm.mjs 跑通四个功能全链路"
+    },
+    {
+      "id": "feat-017",
+      "name": "AI 实战页",
+      "description": "选体裁出题 → 限时写 → 25 分制评分 + 逐条命中表 → AI 批改；模型配置只存本机",
+      "dependencies": ["feat-016"],
+      "status": "done",
+      "evidence": "src/app/ai/page.tsx；src/components/writing/ai-settings.tsx、ai-polish-panel.tsx；tsc --noEmit 退出 0；npm run build 通过"
+    },
+    {
+      "id": "feat-018",
+      "name": "挖空依据改为评分点",
+      "description": "挖空不再按词长，改为按骨架句/分点词/好词/要点词四层，每层对应老师的评分项，界面标出层级",
+      "dependencies": ["feat-015"],
+      "status": "done",
+      "evidence": "src/lib/writing/cloze.ts；scripts/check_cloze.mjs：237 空，骨架句 24% / 分点词 13% / 好词 14% / 要点词 49%"
+    },
+    {
+      "id": "feat-019",
+      "name": "Vercel 部署",
+      "description": "vercel.json + .env.example，配好 LLM_BASE_URL / LLM_API_KEY / LLM_MODEL 后部署并自检 /api/ai/health",
+      "dependencies": ["feat-017"],
+      "status": "not-started",
+      "evidence": "vercel.json 已配；实际部署需用户执行 vercel --prod 并填环境变量（沙箱内无法访问模型网关）"
+    },
+    {
+      "id": "feat-020",
+      "name": "首页接入新入口",
+      "description": "首页补 AI 实战与考情入口，四步循环文案与实际功能对齐",
+      "dependencies": ["feat-015", "feat-017"],
+      "status": "not-started",
+      "evidence": ""
+    }
+  ]
+}

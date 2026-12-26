@@ -13,3 +13,14 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# python / tooling artifacts
+__pycache__/
+*.pyc
+
+# the reference project is another app's source; it must not join this build
+docx/参考项目/
+
+# 历年真题原文来自第三方题库，README 写明「仅供个人学习使用」，不进公开仓库。
+# 站点用的是 public/data/exam-*.json（由 scripts/extract_exam_bank.py 从这里提取）。
+docx/英语真题Word/

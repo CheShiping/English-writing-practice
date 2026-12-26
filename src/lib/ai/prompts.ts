@@ -1,0 +1,289 @@
+/**
+ * Prompt templates for the four AI jobs:
+ *
+ *   1. generate  — 出题：按真题考情生成一道新的应用文 / 议论文题
+ *   2. grade     — 评分：按四川阅卷口径逐条打分，给出 25 分制得分
+ *   3. polish    — 批改：好词好句扩展 / 复杂句化简 / 不地道表达改写
+ *   4. structure — 拆解：把范文或自己的作文拆成「开头 / 主体各段 / 结尾」的套写骨架
+ *
+ * The generation prompt is anchored on the statistics computed from the real
+ * papers (public/data/exam-stats.json): the outline length, the word limit, the
+ * way the opening is given, and the genre conventions.
+ */
+
+import type { ExamGenreStat, ExamPrompt } from "@/lib/writing/exam-bank";
+
+export const SYSTEM_GENERATE = [
+  "你是一名专升本英语写作命题老师，负责出「应用文 / 议论文」写作题。",
+  "题目必须严格贴合给定省份的真题考情：体裁、提纲条数、字数要求、开头是否给出，都按【考情依据】来。",
+  "题目要能真实考到：不能超纲、不能与给出的真题重复。",
+  "只输出 JSON，不要任何解释、不要 Markdown 代码块。",
+].join("\n");
+
+export interface GenerateContext {
+  genre: string;
+  genreLabel: string;
+  kind: "practical" | "argument";
+  /** Cross-province statistics for this genre */
+  stat?: ExamGenreStat;
+  /** Real papers of the same genre, used as style anchors (not to be copied) */
+  anchors: ExamPrompt[];
+  /** The province the learner is preparing for */
+  province: string;
+  /** How hard the generated task should be */
+  difficulty: 1 | 2 | 3;
+}
+
+export function buildGenerateMessages(ctx: GenerateContext): { role: "system" | "user"; content: string }[] {
+  const { genre, genreLabel, kind, stat, anchors, province, difficulty } = ctx;
+
+  const level =
+    difficulty === 1 ? "基础：题面短、提纲只有 2 条、给足提示词" : difficulty === 2 ? "标准：贴近该体裁近年的真实题面" : "较难：提纲更细、需要自己组织细节";
+
+  // The anchors show the shape of a real paper; the model must not reuse them.
+  const anchorText = anchors
+    .slice(0, 6)
+    .map((a, i) => {
+      const ol = a.requirements.length ? a.requirements.join(" / ") : "（无编号提纲）";
+      return [
+        `  样例 ${i + 1}（${a.source}，${a.genreLabel}）：${a.title}`,
+        `    题面：${a.scenario.replace(/\n/g, " ").slice(0, 180)}`,
+        `    提纲：${ol}`,
+        `    字数：${a.wordLimit}；给定开头：${a.givenOpening ? "有" : "无"}`,
+      ].join("\n");
+    })
+    .join("\n");
+
+  // Statistics drive the shape of the new paper.
+  const convention = stat
+    ? [
+        `  该体裁在 ${stat.provinces} 个省份考过，共 ${stat.count} 次；最近年份 ${stat.latestYear}。`,
+        `  该体裁常见提纲条数：${Math.max(2, Math.round(stat.count / Math.max(stat.count, 1)))} 条左右（参考同体裁真题）。`,
+        `  常考省份：${stat.topProvinces.map(([p, c]) => `${p}(${c})`).join("、")}。`,
+      ].join("\n")
+    : "";
+
+  const outlineCount = kind === "practical" ? 3 : 3;
+  const wordLimit = 100;
+
+  const user = [
+    `【目标省份】${province}`,
+    `【体裁】${genreLabel}（${genre}，${kind === "practical" ? "应用文" : "议论文"}）`,
+    `【难度】${level}`,
+    ``,
+    `【考情依据】`,
+    convention || "  （暂无统计数据，按四川卷口径：约 100 词、3 条提纲、应用文给称呼与开头）",
+    ``,
+    `【同体裁真题样例（只作体裁与格式参考，严禁照抄题目或话题）】`,
+    anchorText || "  （无样例）",
+    ``,
+    "请出一道**新的**写作题，并严格输出下面这个 JSON：",
+    JSON.stringify(
+      {
+        title: "中文题目名（6-16 字，点出话题和体裁）",
+        scenario: "中文题面正文。应用文要写清身份、对象、写信/发言的目的；议论文要写清主题",
+        requirements: ["内容要点1", "内容要点2", "内容要点3"],
+        wordLimit: `约 ${wordLimit} 词`,
+        givenOpening: "应用文给出的称呼与开头（议论文填空）",
+        hints: ["参考词汇1", "参考词汇2"],
+        whyThisTopic: "为什么这个话题贴合该省考情（40 字以内，给学生看）",
+        keyPoints: ["评分要点1", "评分要点2", "评分要点3", "评分要点4"],
+        referenceAnswer: "参考范文（100 词左右，分 3-4 段）",
+      },
+      null,
+      1,
+    ),
+    "",
+    "要求：",
+    `1. requirements 必须是 ${outlineCount} 条左右的内容要点，每条 6-20 字，是「要写什么」而不是「怎么写」；`,
+    "2. 不得出现「如图」「下图」「材料中」这类依赖外部材料的表述；",
+    "3. 应用文的 givenOpening 必须包含顶格称呼（如 Dear Prof. Smith,）和一句自然开头，且题面要说明「开头已给出，不计入总词数」；",
+    "4. keyPoints 是阅卷时逐条核对的内容要点，2-6 条，每条不超过 40 字；",
+    "5. referenceAnswer 必须真的把 requirements 全部写进去，不要写「内容略」；",
+    "6. 话题要贴近大学生生活、校园活动、校园环保、朋友邀约、外教互动、求职申请等该体裁高频场景。",
+  ].join("\n");
+
+  return [
+    { role: "system", content: SYSTEM_GENERATE },
+    { role: "user", content: user },
+  ];
+}
+
+export const SYSTEM_GRADE = [
+  "你是一名严格的专升本英语作文阅卷老师，按四川专升本《大学英语》作文阅卷口径打分。",
+  "阅卷只看两件根本的事：是否切题，以及题目所列的内容要点是否全部写到。",
+  "判定要宽容于同义表述、不同顺序和简单缩写；但要点确实没写，不得算命中。",
+  "只输出 JSON，不要任何解释或 Markdown 代码块。",
+].join("\n");
+
+export interface GradeContext {
+  /** 题目名 */
+  title: string;
+  /** 中文题面 */
+  scenario?: string;
+  /** 内容要点，逐条判定 */
+  keyPoints: string[];
+  /** 题目给的称呼/开头 */
+  givenOpening?: string;
+  /** 词数要求，如 "约 100 词" */
+  wordLimit?: string;
+  /** 参考范文 */
+  referenceAnswer?: string;
+  /** 考生作答 */
+  userAnswer: string;
+}
+
+export function buildGradeMessages(ctx: GradeContext): { role: "system" | "user"; content: string }[] {
+  const user = [
+    `【题目】${ctx.title}`,
+    ctx.scenario ? `【中文题面】\n${ctx.scenario}` : "",
+    ctx.givenOpening ? `【题目已给开头】${ctx.givenOpening}（考生必须沿用，不计入词数）` : "",
+    ctx.wordLimit ? `【字数要求】${ctx.wordLimit}` : "",
+    `【评分要点（逐条判定）】`,
+    ctx.keyPoints.map((p, i) => `  ${i + 1}. ${p}`).join("\n"),
+    ctx.referenceAnswer ? `【参考范文】\n${ctx.referenceAnswer}` : "",
+    `【考生作答】`,
+    ctx.userAnswer || "（考生未作答）",
+    "",
+    "请严格输出下面这个 JSON：",
+    JSON.stringify(
+      {
+        score: 0,
+        verdict: "一句话总评（40 字以内）",
+        points: [
+          { point: "评分要点原文", status: "hit|partial|miss", comment: "为什么命中/部分命中/漏了（20 字以内）" },
+        ],
+        missed: ["漏掉的要点原文"],
+        suggest: "下次怎么答更稳（50 字以内）",
+      },
+      null,
+      1,
+    ),
+    "",
+    "要求：",
+    "1. points 的条数必须与评分要点条数一致，point 字段原文照抄；",
+    "2. status 只能是 hit / partial / miss；",
+    "3. score 是 0-25 的整数（作文满分 25 分）：要点全写到且语言通顺给高分，漏要点按比例扣；",
+    "4. 考生未作答时 score 给 0，所有要点 status 记 miss；",
+    "5. 语法和用词问题不单独扣分要点，只在 comment 里说明，并体现在 verdict 里。",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  return [
+    { role: "system", content: SYSTEM_GRADE },
+    { role: "user", content: user },
+  ];
+}
+
+export const SYSTEM_POLISH = [
+  "你是一名专升本英语写作coach，负责给学生的作文做精修。",
+  "三类活都要干：把平淡的句子扩展成好词好句、把复杂到读不懂的句子化简、把不地道的表达改成地道说法。",
+  "所有改动必须保留原意、保留学生自己的信息，不能替他重写成一篇范文。",
+  "只输出 JSON，不要任何解释或 Markdown 代码块。",
+].join("\n");
+
+export interface PolishContext {
+  text: string;
+  /** 目标文体，用于判断语气是否得体 */
+  genreLabel?: string;
+  /** 词数要求 */
+  wordLimit?: string;
+}
+
+export function buildPolishMessages(ctx: PolishContext): { role: "system" | "user"; content: string }[] {
+  const user = [
+    ctx.genreLabel ? `【文体】${ctx.genreLabel}` : "",
+    ctx.wordLimit ? `【字数要求】${ctx.wordLimit}` : "",
+    `【学生作文】`,
+    ctx.text || "（空）",
+    "",
+    "请严格输出下面这个 JSON：",
+    JSON.stringify(
+      {
+        polished: "润色后的完整英文（保持段落结构）",
+        changes: [
+          {
+            type: "expand|simplify|naturalize|grammar",
+            original: "原句片段（照抄作文里出现的文字）",
+            revised: "改后的句子",
+            reason: "为什么改（20 字以内）",
+          },
+        ],
+        upgrades: [{ en: "升级后的好词好句", zh: "中文意思" }],
+        wordCount: 0,
+        notes: "整体评语（50 字以内）",
+      },
+      null,
+      1,
+    ),
+    "",
+    "要求：",
+    "1. type 只能是 expand（扩展成好词好句）/ simplify（复杂句化简）/ naturalize（不地道改地道）/ grammar（语法错误改正）；",
+    "2. changes 最多 12 条，每条 original 必须是作文里真实出现的片段，不要编造；",
+    "3. upgrades 给 3-5 条可以直接套进这篇文章的好词好句；",
+    "4. wordCount 是润色后的词数；",
+    "5. 不要增加作文里没有的信息，也不要删掉要点。",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  return [
+    { role: "system", content: SYSTEM_POLISH },
+    { role: "user", content: user },
+  ];
+}
+
+export const SYSTEM_STRUCTURE = [
+  "你是一名专升本英语写作coach，负责把一篇范文或学生作文拆成可套写的骨架。",
+  "拆解必须对应真实段落：每一段都要说清它在整篇里承担什么功能、以及可以套什么句型。",
+  "只输出 JSON，不要任何解释或 Markdown 代码块。",
+].join("\n");
+
+export interface StructureContext {
+  text: string;
+  genreLabel: string;
+  /** The genre's paragraph skeleton from the course handouts */
+  skeleton: { label: string; desc: string }[];
+}
+
+export function buildStructureMessages(ctx: StructureContext): { role: "system" | "user"; content: string }[] {
+  const user = [
+    `【文体】${ctx.genreLabel}`,
+    `【该文体的标准段落骨架（拆解要对齐它）】`,
+    ctx.skeleton.map((s) => `  ${s.label}：${s.desc}`).join("\n"),
+    `【待拆解文本】`,
+    ctx.text || "（空）",
+    "",
+    "请严格输出下面这个 JSON：",
+    JSON.stringify(
+      {
+        parts: [
+          {
+            role: "salutation|purpose|body|detail|closing|sign-off",
+            label: "这一段的功能（6-12 字）",
+            original: "这一段的原文（照抄）",
+            skeleton: "这一段对应的套写骨架（英文句子，含 ______ 空位）",
+            zh: "这一段的意思",
+            slots: ["这一段要替换的内容（中文）"],
+          },
+        ],
+        reusable: [{ en: "可以套用到别的题目的句型", zh: "中文" }],
+      },
+      null,
+      1,
+    ),
+    "",
+    "要求：",
+    "1. parts 的条数必须与原文实际段落数一致（称呼和落款单独成段也要算）；",
+    "2. original 必须是原文真实内容，不要改写；",
+    "3. skeleton 是可复用的英文模板句，用 ______（中文提示）标出要替换的部分；",
+    "4. role 只能是 salutation / purpose / body / detail / closing / sign-off；",
+    "5. reusable 给 3-5 条能直接搬到其他题目的句型。",
+  ].join("\n");
+
+  return [
+    { role: "system", content: SYSTEM_STRUCTURE },
+    { role: "user", content: user },
+  ];
+}

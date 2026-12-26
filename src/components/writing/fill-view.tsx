@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Check, Eye, Lightbulb, RotateCcw, X } from "lucide-react";
 import { RoleChip } from "@/components/writing/role-chip";
-import { buildCloze, isCorrect } from "@/lib/writing/cloze";
+import { buildCloze, isCorrect, TIER_LABEL } from "@/lib/writing/cloze";
 import type { ClozeBlank, ClozeLine, ClozeRun as ClozeRunType } from "@/lib/writing/cloze";
 import { STORAGE_KEYS, usePersistentState } from "@/lib/storage";
 import type { GenreData } from "@/lib/writing";
@@ -118,6 +118,10 @@ export function FillView({ genre }: { genre: GenreData }) {
 
       <p className="mt-3 text-xs text-muted-foreground">
         把模板里被挖掉的词补回去，先别看原文。填完点「检查」，错的会自动进错题本。
+        挖空按老师的评分点来选：<b className="text-foreground">骨架句</b>（段首句）
+        、<b className="text-foreground">分点词</b>（First / Second / Last）、
+        <b className="text-foreground">好词</b>（高分线的漂亮用词）、
+        <b className="text-foreground">要点词</b>（题目要你写的内容）。
       </p>
 
       <div className="mt-4 space-y-3">
@@ -158,12 +162,17 @@ export function FillView({ genre }: { genre: GenreData }) {
                       <span
                         key={b.key}
                         className={cn(
-                          "rounded-full px-2.5 py-0.5 text-xs font-bold",
-                          checked[b.key] ? "bg-[#e0f5ec] text-[#15755a] dark:bg-[#1f3d33] dark:text-[#8fe0c2]" : "bg-[#ffe9e3] text-[#b3414f] dark:bg-[#4a2a30] dark:text-[#ffb3ba]"
+                          "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold",
+                          checked[b.key]
+                            ? "bg-[#e0f5ec] text-[#15755a] dark:bg-[#1f3d33] dark:text-[#8fe0c2]"
+                            : "bg-[#ffe9e3] text-[#b3414f] dark:bg-[#4a2a30] dark:text-[#ffb3ba]"
                         )}
                       >
-                        {checked[b.key] ? <Check className="mr-1 inline size-3" /> : <X className="mr-1 inline size-3" />}
+                        {checked[b.key] ? <Check className="mr-0.5 inline size-3" /> : <X className="mr-0.5 inline size-3" />}
                         {b.answer}
+                        <span className="ml-0.5 rounded-full bg-white/50 px-1.5 text-[10px] font-extrabold opacity-80 dark:bg-black/20">
+                          {TIER_LABEL[b.tier]}
+                        </span>
                       </span>
                     ))}
                 </div>

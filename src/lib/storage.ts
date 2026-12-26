@@ -14,6 +14,12 @@ export const STORAGE_KEYS = {
   mockRecords: "ewp-mock-records-v1",
   /** 循环进度：各阶段打卡时间戳 */
   cycle: "ewp-cycle-v1",
+  /** AI 设置：自填的模型服务配置（只留本机，不进仓库） */
+  aiProvider: "ewp-ai-provider-v1",
+  /** AI 实战：AI 生成的题目缓存 */
+  aiTasks: "ewp-ai-tasks-v1",
+  /** AI 实战：AI 批改结果缓存 */
+  aiGraded: "ewp-ai-graded-v1",
 } as const;
 
 export function readStorage<T>(key: string, fallback: T): T {

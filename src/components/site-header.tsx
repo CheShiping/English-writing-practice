@@ -1,7 +1,15 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpenCheck, ClipboardList, Home, PenLine, Repeat } from "lucide-react";
+import {
+  BarChart3,
+  BookOpenCheck,
+  ClipboardList,
+  Home,
+  PenLine,
+  Repeat,
+  Sparkles,
+} from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +18,8 @@ const NAV = [
   { href: "/memorize", label: "背模板", icon: BookOpenCheck },
   { href: "/draft", label: "套写", icon: PenLine },
   { href: "/mock", label: "模拟实战", icon: ClipboardList },
+  { href: "/ai", label: "AI 实战", icon: Sparkles },
+  { href: "/patterns", label: "考情", icon: BarChart3 },
   { href: "/cycle", label: "循环进度", icon: Repeat },
 ];
 

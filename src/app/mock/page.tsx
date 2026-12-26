@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, Check, Clock, FilePen, History, RotateCcw, Send, X } from "lucide-react";
+import { AlertTriangle, Check, Clock, FilePen, History, Library, RotateCcw, Send, X } from "lucide-react";
 import { GenreSwitcher } from "@/components/writing/genre-switcher";
 import { Loading, PageHead } from "@/components/writing/page-head";
+import { AiPolishPanel } from "@/components/writing/ai-polish-panel";
 import { Button } from "@/components/ui/button";
 import { fetchMany, GENRE_ORDER, countWords, dataUrl, splitParagraphs } from "@/lib/writing";
+import { fetchExamBank, type ExamPrompt } from "@/lib/writing/exam-bank";
 import { STORAGE_KEYS, usePersistentState } from "@/lib/storage";
 import type { GenreData, GenreId, PracticePrompt } from "@/lib/writing";
 import { cn } from "@/lib/utils";
@@ -45,7 +47,23 @@ export interface MockRecord {
     text: string;
 }
 
+/** A real-exam task, reshaped into the same shape the writer consumes. */
+function examToPrompt(p: ExamPrompt): PracticePrompt {
+    return {
+        id: p.id,
+        source: p.source,
+        isSichuanReal: p.isSichuanReal,
+        title: p.title,
+        scenario: p.scenario,
+        requirements: p.requirements.length ? p.requirements : ["按题面要求写全内容"],
+        hints: p.hints,
+        wordLimit: p.wordLimit,
+        givenOpening: p.givenOpening || undefined,
+    };
+}
+
 type Stage = "pick" | "write" | "review";
+type Source = "handout" | "exam";
 
 export default function MockPage() {
     const [genres, setGenres] = useState<GenreData[] | null>(null);
@@ -54,12 +72,36 @@ export default function MockPage() {
     const [prompt, setPrompt] = useState<PracticePrompt | null>(null);
     const [records, setRecords] = usePersistentState<MockRecord[]>(STORAGE_KEYS.mockRecords, []);
     const [reviewing, setReviewing] = useState<string | null>(null);
+    const [source, setSource] = useState<Source>("handout");
+    const [examTasks, setExamTasks] = useState<ExamPrompt[] | null>(null);
+    const [examProvince, setExamProvince] = useState("四川");
 
     useEffect(() => {
         fetchMany(GENRE_ORDER).then(setGenres).catch(() => toast.error("加载失败"));
     }, []);
 
+    useEffect(() => {
+        if (source !== "exam" || examTasks) return;
+        fetchExamBank()
+            .then((b) => setExamTasks(b.prompts.filter((p) => p.kind === "practical")))
+            .catch(() => toast.error("真题库加载失败"));
+    }, [source, examTasks]);
+
     const genre = genres?.find((g) => g.meta.id === genreId);
+
+    /** Real papers whose genre matches the handout genre currently selected. */
+    const examPrompts = useMemo(() => {
+        if (!examTasks) return [];
+        const labelMap: Record<string, string> = {
+            invitation: "invitation", letter: "letter", notice: "notice", speech: "speech",
+            application: "application", suggestion: "suggestion", recommendation: "recommendation",
+            thanks: "thanks", apology: "apology", complaint: "complaint", help: "help",
+        };
+        const target = labelMap[genreId];
+        let list = examTasks.filter((p) => (target ? p.genre === target : true));
+        if (examProvince !== "全部") list = list.filter((p) => p.province === examProvince);
+        return list.sort((a, b) => Number(b.year) - Number(a.year));
+    }, [examTasks, genreId, examProvince]);
 
     const start = (p: PracticePrompt) => {
         setPrompt(p);
@@ -104,7 +146,89 @@ export default function MockPage() {
 
                     <GenreSwitcher value={genreId} onChange={setGenreId} />
 
-                    {!genre ? null : (
+                    <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="题目来源">
+                        {([
+                            { id: "handout" as const, label: "讲义题目" },
+                            { id: "exam" as const, label: "历年真题" },
+                        ]).map((t) => (
+                            <button
+                                key={t.id}
+                                type="button"
+                                role="tab"
+                                aria-selected={source === t.id}
+                                onClick={() => setSource(t.id)}
+                                className={cn(
+                                    "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-bold transition-colors duration-150",
+                                    source === t.id ? "bg-primary text-white" : "bg-muted text-muted-foreground hover:text-foreground",
+                                )}
+                            >
+                                {t.id === "exam" ? <Library className="size-3.5" /> : null}
+                                {t.label}
+                            </button>
+                        ))}
+                    </div>
+
+                    {source === "exam" ? (
+                        <>
+                            <div className="mt-4 flex flex-wrap items-center gap-2">
+                                <span className="text-xs font-bold text-muted-foreground">省份</span>
+                                {["四川", "全部"].map((p) => (
+                                    <button
+                                        key={p}
+                                        type="button"
+                                        onClick={() => setExamProvince(p)}
+                                        aria-pressed={examProvince === p}
+                                        className={cn(
+                                            "h-8 rounded-full px-3.5 text-xs font-bold transition-colors",
+                                            examProvince === p ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground hover:text-foreground",
+                                        )}
+                                    >
+                                        {p}
+                                    </button>
+                                ))}
+                                <span className="ml-auto text-xs text-muted-foreground">
+                                    {examPrompts.length} 道应用文真题
+                                </span>
+                            </div>
+
+                            <section className="surface mt-4 p-5">
+                                <h2 className="text-base font-black">历年真题 · 应用文</h2>
+                                <p className="mt-1 text-xs text-muted-foreground">
+                                    题目与范文都逐字来自各省历年真题（{examPrompts.length} 道）。
+                                </p>
+                                {!examTasks ? (
+                                    <Loading />
+                                ) : examPrompts.length ? (
+                                    <div className="mt-3 grid gap-3 md:grid-cols-2">
+                                        {examPrompts.map((p) => (
+                                            <button
+                                                key={p.id}
+                                                type="button"
+                                                onClick={() => start(examToPrompt(p))}
+                                                className="rounded-2xl border border-border bg-background p-4 text-left transition-colors hover:border-primary/50 hover:bg-secondary/30"
+                                            >
+                                                <div className="flex flex-wrap items-center gap-2">
+                                                    {p.isSichuanReal ? (
+                                                        <span className="chip bg-primary text-white">四川真题</span>
+                                                    ) : null}
+                                                    <span className="chip chip-role">{p.source}</span>
+                                                    <span className="chip chip-role">{p.genreLabel}</span>
+                                                </div>
+                                                <div className="mt-2 text-[15px] font-extrabold">{p.title}</div>
+                                                <div className="mt-1 line-clamp-2 text-sm text-muted-foreground">
+                                                    {p.scenario.replace(/\n/g, " ")}
+                                                </div>
+                                            </button>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <p className="mt-4 rounded-2xl bg-muted px-4 py-6 text-center text-sm text-muted-foreground">
+                                        这个筛选下没有真题，换个体裁或省份看看。
+                                    </p>
+                                )}
+                            </section>
+                        </>
+                    ) : !genre ? null : (
                         <section className="surface mt-4 p-5">
                             <h2 className="text-base font-black">{genre.meta.emoji} {genre.meta.name} · 可选题目</h2>
                             <div className="mt-3 grid gap-3 md:grid-cols-2">
@@ -342,6 +466,10 @@ function ReviewView({ record, onChange, onClose }: { record: MockRecord; onChang
                 <div className="mt-4 flex justify-end">
                     <Button onClick={onClose} className="rounded-full px-6">完成自评</Button>
                 </div>
+            </div>
+
+            <div className="lg:col-span-2">
+                <AiPolishPanel defaultText={record.text} genreLabel={record.title} />
             </div>
         </div>
     );

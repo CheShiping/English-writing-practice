@@ -2,7 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, BookOpenCheck, ClipboardList, PenLine, Sparkles, Target, Timer } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart3,
+  BookOpenCheck,
+  ClipboardList,
+  PenLine,
+  Sparkles,
+  Target,
+  Timer,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GenreRail } from "@/components/writing/genre-rail";
 import { Reveal } from "@/components/writing/reveal";
@@ -46,13 +55,22 @@ const STEPS = [
     icon: ClipboardList,
     color: "bg-[#e3f0ff] text-[#1f5ea8]",
   },
+  {
+    href: "/ai",
+    n: "04",
+    title: "AI 实战",
+    sub: "改",
+    desc: "按考情出一道新题，写完自动按 25 分制逐条打分，再帮你把句子改地道。",
+    icon: Sparkles,
+    color: "bg-[#efe6ff] text-[#6a3fb5]",
+  },
 ];
 
 export default function HomePage() {
   const router = useRouter();
   const [genres, setGenres] = useState<GenreData[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [progress, setProgress] = useState({ memorize: 0, draft: 0, mock: 0 });
+  const [progress, setProgress] = useState({ memorize: 0, draft: 0, mock: 0, ai: 0 });
 
   const load = () => {
     fetchMany(PRACTICAL_IDS)
@@ -66,10 +84,12 @@ export default function HomePage() {
     const known = readStorage<Record<string, boolean>>(STORAGE_KEYS.flashKnown, {});
     const done = readStorage<Record<string, number>>(STORAGE_KEYS.draftDone, {});
     const mocks = readStorage<{ id: string }[]>(STORAGE_KEYS.mockRecords, []);
+    const graded = readStorage<{ id: string }[]>(STORAGE_KEYS.aiGraded, []);
     setProgress({
       memorize: Object.values(known).filter(Boolean).length,
       draft: Object.keys(done).length,
       mock: mocks.length,
+      ai: graded.length,
     });
   }, []);
 
@@ -91,7 +111,7 @@ export default function HomePage() {
           </h1>
           <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-muted-foreground">
             四川近 5 年作文全考应用文。按老师的方法：先记模板和好词好句，再对着真题套写套逻辑，每周 1–2
-            次限时模拟。这个站把三步都做成了可以动手的练习。
+            次限时模拟。这个站把每一步都做成了可以动手的练习，还接了 23 省 191 道真题和 AI 出题评分。
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button size="lg" className="rounded-full px-6" onClick={() => router.push("/memorize")}>
@@ -101,9 +121,9 @@ export default function HomePage() {
               size="lg"
               variant="outline"
               className="rounded-full bg-card px-6"
-              onClick={() => router.push("/draft")}
+              onClick={() => router.push("/mock")}
             >
-              直接去套写
+              直接去实战
             </Button>
           </div>
         </div>
@@ -146,12 +166,18 @@ export default function HomePage() {
       {/* 3 steps */}
       <Reveal className="mt-10 sm:mt-12">
       <section>
-        <SectionTitle kicker="怎么练" title="三步循环，每一步都能动手" />
-        <div className="grid gap-4 md:grid-cols-3">
+          <SectionTitle kicker="怎么练" title="四步循环，每一步都能动手" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s) => {
             const Icon = s.icon;
             const count =
-              s.href === "/memorize" ? progress.memorize : s.href === "/draft" ? progress.draft : progress.mock;
+              s.href === "/memorize"
+                ? progress.memorize
+                : s.href === "/draft"
+                  ? progress.draft
+                  : s.href === "/mock"
+                    ? progress.mock
+                    : progress.ai;
             return (
               <button
                 key={s.href}
@@ -184,6 +210,26 @@ export default function HomePage() {
         <p className="mt-3 text-xs text-muted-foreground">
           另有 6 种议论文（利弊 / 原因 / 问题解决 / 观点选择 / 图表 / 谚语）可在「背模板」里切换查看。共 {totalTemplates} 个应用文模板。
         </p>
+      </Reveal>
+
+      {/* exam patterns */}
+      <Reveal className="mt-10 sm:mt-12">
+        <button
+          type="button"
+          onClick={() => router.push("/patterns")}
+          className="surface group flex w-full items-center gap-4 p-5 text-left transition-all duration-150 ease-out hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
+        >
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#fff1d6] text-[#7a5a12] dark:bg-[#3b3220] dark:text-[#ffd67a]">
+            <BarChart3 className="size-5" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-lg font-black">真题考情 · 23 省 191 道</span>
+            <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">
+              各省怎么考、哪些体裁最常考、提纲几条、字数多少——从真题统计出来的共性，AI 出题也按这个来。
+            </span>
+          </span>
+          <ArrowRight className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-1" />
+        </button>
       </Reveal>
 
       {/* sichuan history */}

@@ -1,0 +1,53 @@
+import { allow, clientIp, HttpError, ok, overrideOf, RATE_LIMIT_PER_MIN, toResponse } from "@/lib/ai/http";
+import { generateTask } from "@/lib/ai/service";
+import { fetchExamBank, fetchExamStats } from "@/lib/writing/exam-bank";
+
+export const runtime = "nodejs";
+export const maxDuration = 60;
+
+interface Body {
+  genre?: string;
+  genreLabel?: string;
+  kind?: "practical" | "argument";
+  province?: string;
+  difficulty?: 1 | 2 | 3;
+  provider?: Record<string, string>;
+}
+
+export async function POST(req: Request) {
+  try {
+    if (!allow(clientIp(req), RATE_LIMIT_PER_MIN)) {
+      throw new HttpError("请求太频繁", 429, `每分钟最多 ${RATE_LIMIT_PER_MIN} 次`);
+    }
+
+    const body = (await req.json().catch(() => ({}))) as Body;
+    const genre = body.genre?.trim();
+    if (!genre) throw new HttpError("缺少体裁", 400);
+
+    const [bank, stats] = await Promise.all([fetchExamBank(), fetchExamStats()]);
+    const stat = stats.byGenre[genre];
+
+    // Same-genre real papers anchor the new task's shape.
+    const anchors = bank.prompts
+      .filter((p) => p.genre === genre)
+      .sort((a, b) => Number(b.year) - Number(a.year));
+
+    const kind = body.kind ?? (stat?.kind ?? "practical");
+    const genreLabel = body.genreLabel?.trim() || (kind === "argument" ? "议论文" : genre);
+
+    const task = await generateTask({
+      genre,
+      genreLabel,
+      kind,
+      stat,
+      anchors,
+      province: body.province?.trim() || "四川",
+      difficulty: body.difficulty ?? 2,
+      override: overrideOf(body),
+    });
+
+    return Response.json(ok(task));
+  } catch (err) {
+    return toResponse(err);
+  }
+}
