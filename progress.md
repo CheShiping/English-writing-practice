@@ -11,6 +11,8 @@
 - [x] `.bg-blobs::after` 去掉 `#d9ccff` 紫色起点，改为纯天蓝 `#b3d9ff → #cfe8ff`；深色 opacity 0.26 → 0.32
 - [x] `verify_visual_pass.mjs`：`scrollIntoView` 改 `behavior:'instant'` + hover 边框断言空值保护，消除平滑滚动导致的偶发误报
 - [x] 验证：`./init.sh` 全绿、`verify_visual_pass` 12/12；截图 `.shots/patterns-1280.png` 确认左下边缘为淡蓝非紫
+- [ ] **尚未推送**：commit `ed478cf`（以及并行提交 `dda53d4`）在本地，20:39 前后代理端口 `51512` 与直连均返回 502/000，
+      `git push` 连续 11 次失败。网络恢复后执行：`git -c http.proxy="$HTTPS_PROXY" -c https.proxy="$HTTPS_PROXY" push origin main`
 
 ## 本轮（20:16–20:25）10 大应用文口径收敛
 
