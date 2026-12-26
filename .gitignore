@@ -18,6 +18,9 @@ pnpm-debug.log*
 __pycache__/
 *.pyc
 
+# WorkBuddy 预览画布产物（present_files 生成），不属于项目源码
+*.miora
+
 # the reference project is another app's source; it must not join this build
 docx/参考项目/
 
