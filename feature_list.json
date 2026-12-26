@@ -149,8 +149,8 @@
       "name": "Vercel 部署",
       "description": "vercel.json + .env.example，配好 LLM_BASE_URL / LLM_API_KEY / LLM_MODEL 后部署并自检 /api/ai/health",
       "dependencies": ["feat-017"],
-      "status": "not-started",
-      "evidence": "vercel.json 已配；实际部署需用户执行 vercel --prod 并填环境变量（沙箱内无法访问模型网关）"
+      "status": "done",
+      "evidence": "用户 2026-12-26 确认已在 Vercel 部署完成（含 AI 接口）。线上域名与 /api/ai/health 返回未由本会话复验；待补一条线上自检记录"
     },
     {
       "id": "feat-020",
