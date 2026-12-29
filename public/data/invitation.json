@@ -142,140 +142,6 @@
         }
       ],
       "id": "invitation-2"
-    },
-    {
-      "name": "模板三 · 邀请参加展览/活动",
-      "when": "邀请对方参加展会、展览或文化活动，并请对方互动分享",
-      "paragraphs": [
-        {
-          "role": "salutation",
-          "label": "称呼",
-          "lines": [
-            {
-              "en": "Dear Mary,",
-              "zh": "亲爱的玛丽："
-            }
-          ]
-        },
-        {
-          "role": "purpose",
-          "label": "目的：邀请 + 时间地点",
-          "lines": [
-            {
-              "en": "I am writing to invite you to ______（活动名称）. It will take place in ______（地点）at ______（时间）.",
-              "zh": "我写信想邀请你参加______（活动名称）。活动将于______（时间）在______（地点）举行。"
-            }
-          ]
-        },
-        {
-          "role": "body",
-          "label": "活动内容 + 邀请对方分享",
-          "lines": [
-            {
-              "en": "There will be ______（活动内容）.",
-              "zh": "届时将有______（活动内容）。"
-            },
-            {
-              "en": "It is a great chance for you to ______（活动好处）.",
-              "zh": "这是你______（活动好处）的好机会。"
-            },
-            {
-              "en": "We would also love to hear about ______（邀请对方分享的内容）.",
-              "zh": "我们也很想听听______（邀请对方分享的内容）。"
-            }
-          ]
-        },
-        {
-          "role": "closing",
-          "label": "期待参加 + 回复日期",
-          "lines": [
-            {
-              "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by ______（回复日期）.",
-              "zh": "若你能前来参加，我们将倍感荣幸。请于______（回复日期）前告知能否出席。"
-            }
-          ]
-        },
-        {
-          "role": "sign-off",
-          "label": "落款",
-          "lines": [
-            {
-              "en": "Best regards,",
-              "zh": "致以最诚挚的问候，"
-            },
-            {
-              "en": "Li Hua",
-              "zh": "李华"
-            }
-          ]
-        }
-      ],
-      "id": "invitation-3"
-    },
-    {
-      "name": "模板四 · 邀请结伴互练",
-      "when": "邀请同学/朋友成为口语互练、学习搭子等长期结伴对象",
-      "paragraphs": [
-        {
-          "role": "salutation",
-          "label": "称呼",
-          "lines": [
-            {
-              "en": "Dear Amy,",
-              "zh": "亲爱的艾米："
-            }
-          ]
-        },
-        {
-          "role": "purpose",
-          "label": "目的：发出结伴邀请",
-          "lines": [
-            {
-              "en": "I am writing to invite you to be my partner for ______（结伴内容）.",
-              "zh": "我写信想邀请你做我的______（结伴内容）搭档。"
-            }
-          ]
-        },
-        {
-          "role": "body",
-          "label": "说明原因 + 具体安排",
-          "lines": [
-            {
-              "en": "I would like to do this because ______（原因 1）. Besides, ______（原因 2）.",
-              "zh": "我想这样做是因为______（原因 1）。此外，______（原因 2）。"
-            },
-            {
-              "en": "If you agree, we can ______（具体安排 1）and ______（具体安排 2）.",
-              "zh": "如果你同意，我们可以______（具体安排 1），并______（具体安排 2）。"
-            }
-          ]
-        },
-        {
-          "role": "closing",
-          "label": "表达期待 + 期待回复",
-          "lines": [
-            {
-              "en": "I believe we will both benefit from it. I am looking forward to your reply.",
-              "zh": "相信我们都会从中受益。期待你的回复。"
-            }
-          ]
-        },
-        {
-          "role": "sign-off",
-          "label": "落款",
-          "lines": [
-            {
-              "en": "Yours,",
-              "zh": "你的，"
-            },
-            {
-              "en": "Li Hua",
-              "zh": "李华"
-            }
-          ]
-        }
-      ],
-      "id": "invitation-4"
     }
   ],
   "essays": [
@@ -311,27 +177,19 @@
     },
     {
       "promptId": "custom-mary-folk-art",
-      "templateId": "invitation-3",
+      "templateId": "invitation-1",
       "paragraphs": [
         {
           "en": "Dear Mary,",
           "zh": "亲爱的玛丽："
         },
         {
-          "en": "I am writing to invite you to the Traditional Chinese Folk Art Exhibition. It will take place in our school art hall at 2:00 p.m. next Friday.",
-          "zh": "我写信想邀请你参加“中国传统民间艺术展”。展览将于下周五下午两点在我们学校艺术馆举行。"
+          "en": "I am writing to invite you to a wonderful event - the Traditional Chinese Folk Art Exhibition. It will be held on next Friday at 2:00 p.m. in our school art hall.",
+          "zh": "我写信想邀请你参加一个精彩的活动——“中国传统民间艺术展”。展览将于下周五下午两点在我们学校艺术馆举行。"
         },
         {
-          "en": "There will be paper cutting, Chinese calligraphy and traditional folk paintings.",
-          "zh": "届时将有剪纸、中国书法和传统民间绘画。"
-        },
-        {
-          "en": "It is a great chance for you to learn more about Chinese art and culture.",
-          "zh": "这是你进一步了解中国艺术与文化的好机会。"
-        },
-        {
-          "en": "We would also love to hear about British art and culture, so could you please share something about them with us?",
-          "zh": "我们也很想了解英国的艺术与文化，你愿意和我们分享一些吗？"
+          "en": " This event is going to be a great opportunity to learn more about Chinese art and culture. There will be paper cutting, Chinese calligraphy and traditional folk paintings. what’s more, we would love to hear about British art and culture, so could you please share something about them with us?",
+          "zh": "这次活动是了解中国艺术与文化的好机会。届时将有剪纸、中国书法和传统民间绘画。而且，我们也很想了解英国的艺术与文化，你愿意和我们分享一些吗？"
         },
         {
           "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by next Wednesday.",
@@ -349,31 +207,27 @@
     },
     {
       "promptId": "custom-amy-oral-partner",
-      "templateId": "invitation-4",
+      "templateId": "invitation-1",
       "paragraphs": [
         {
           "en": "Dear Amy,",
           "zh": "亲爱的艾米："
         },
         {
-          "en": "I am writing to invite you to be my partner for Chinese-English oral practice.",
-          "zh": "我写信想邀请你做我的中英口语互练搭档。"
+          "en": "I am writing to invite you to a wonderful event - our Chinese-English oral practice. It will be held on every Tuesday and Thursday at 4:00 p.m. in the school library.",
+          "zh": "我写信想邀请你参加一个有意义的活动——我们的中英口语互练。活动将于每周二和周四下午四点在学校图书馆进行。"
         },
         {
-          "en": "I would like to do this because I want to improve my spoken English, and I can also help you with your Chinese. Besides, practicing together after class will be more fun and less stressful.",
-          "zh": "我想这样做是因为我想提高英语口语，同时也能帮你练习中文。此外，课后一起练习会更有趣、也更轻松。"
+          "en": " This event is going to be a great opportunity to improve our spoken English and Chinese. There will be short talks about interesting topics. what’s more, we can take turns helping each other with pronunciation and expression.",
+          "zh": "这是提升我们英语和中文口语的好机会。我们会围绕有趣的话题简短交流，而且可以轮流帮对方纠正发音和表达。"
         },
         {
-          "en": "If you agree, we can meet twice a week in the school library and take turns talking about interesting topics.",
-          "zh": "如果你同意，我们可以每周在学校图书馆见两次，轮流聊一些有趣的话题。"
+          "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by this Sunday.",
+          "zh": "若你能加入，我们将倍感荣幸。请于本周日前告知能否参加。"
         },
         {
-          "en": "I believe we will both benefit from it. I am looking forward to your reply.",
-          "zh": "相信我们都会从中受益。期待你的回复。"
-        },
-        {
-          "en": "Yours,",
-          "zh": "你的，"
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
         },
         {
           "en": "Li Hua",
@@ -504,11 +358,11 @@
       "title": "好词好句 · 民间艺术展邀请",
       "items": [
         {
-          "en": "I am writing to invite you to the Traditional Chinese Folk Art Exhibition.",
+          "en": "I am writing to invite you to a wonderful event - the Traditional Chinese Folk Art Exhibition.",
           "zh": "我写信想邀请你参加“中国传统民间艺术展”。"
         },
         {
-          "en": "It will take place in our school art hall at 2:00 p.m. next Friday.",
+          "en": "It will be held on next Friday at 2:00 p.m. in our school art hall.",
           "zh": "展览将于下周五下午两点在我们学校艺术馆举行。"
         },
         {
@@ -520,10 +374,6 @@
           "zh": "这是你进一步了解中国艺术与文化的好机会。"
         },
         {
-          "en": "We would also love to hear about British art and culture, so could you please share something about them with us?",
-          "zh": "我们也很想了解英国的艺术与文化，你愿意和我们分享一些吗？"
-        },
-        {
           "en": "We would be extremely honored if you could join us.",
           "zh": "若你能前来参加，我们将倍感荣幸。"
         }
@@ -533,24 +383,24 @@
       "title": "好词好句 · 口语互练邀请",
       "items": [
         {
-          "en": "I am writing to invite you to be my partner for Chinese-English oral practice.",
-          "zh": "我写信想邀请你做我的中英口语互练搭档。"
+          "en": "I am writing to invite you to a wonderful event - our Chinese-English oral practice.",
+          "zh": "我写信想邀请你参加我们的中英口语互练。"
         },
         {
-          "en": "I would like to do this because I want to improve my spoken English, and I can also help you with your Chinese.",
-          "zh": "我想这样做是因为我想提高英语口语，同时也能帮你练习中文。"
+          "en": "This event is going to be a great opportunity to improve our spoken English and Chinese.",
+          "zh": "这是提升我们英语和中文口语的好机会。"
         },
         {
-          "en": "Besides, practicing together after class will be more fun and less stressful.",
-          "zh": "此外，课后一起练习会更有趣、也更轻松。"
+          "en": "There will be short talks about interesting topics.",
+          "zh": "我们会围绕有趣的话题简短交流。"
         },
         {
-          "en": "If you agree, we can meet twice a week in the school library and take turns talking about interesting topics.",
-          "zh": "如果你同意，我们可以每周在学校图书馆见两次，轮流聊一些有趣的话题。"
+          "en": "We can take turns helping each other with pronunciation and expression.",
+          "zh": "我们可以轮流帮对方纠正发音和表达。"
         },
         {
-          "en": "I believe we will both benefit from it. I am looking forward to your reply.",
-          "zh": "相信我们都会从中受益。期待你的回复。"
+          "en": "Please let me know if you are able to attend by this Sunday.",
+          "zh": "请于本周日前告知能否参加。"
         }
       ]
     }

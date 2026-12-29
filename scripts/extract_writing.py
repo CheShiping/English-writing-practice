@@ -259,11 +259,11 @@ ADDITIONS = ROOT / "scripts" / "genre_additions.json"
 
 
 def apply_additions(data: dict, genre: str) -> dict:
-    """Merge hand-reviewed add-on templates/prompts/essays into a genre dataset.
+    """Merge hand-reviewed add-on prompts/essays/phraseGroups into a genre dataset.
 
-    The course handouts do not cover every useful real-life letter type, so
-    scripts/genre_additions.json holds audited extras (full EN/ZH pairs). They go
-    through the same number_templates + audit_data gates as handout content.
+    Per AGENTS.md, exercises reuse existing handout templates (flexible slot
+    filling, no new templates), so genre_additions.json normally carries only
+    prompts, essays and phraseGroups with full EN/ZH pairs.
     """
     if not ADDITIONS.exists():
         return data

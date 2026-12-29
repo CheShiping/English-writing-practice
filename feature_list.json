@@ -306,7 +306,7 @@
     {
       "id": "feat-031",
       "name": "用户给题 → 套模板进套写 → 好词好句入闪卡（含 harness 约定）",
-      "description": "按 AGENTS.md 新增约定建立审校补充通道：scripts/genre_additions.json 声明场景模板/题/范文/好词好句，由 extract_writing.py 的 apply_additions 合并进 public/data/<genre>.json；真题范文改写走 scripts/exam_essay_overrides.json + audit_exam_overrides.py 骨架门禁。四川 2022 介绍信范文改为严格套「推荐信 · 模板三 · 推荐物」并修复题面漏第三条「注意事项」；补 3 道用户题（Judy 志愿者回信/介绍信模板四、Mary 民间艺术展/Amy 口语互练/邀请信模板三·四）并配 4 组共 22 条好词好句闪卡；DraftSession 默认绑定 essay.templateId。",
+      "description": "按 AGENTS.md 新增约定建立审校补充通道：scripts/genre_additions.json 声明题/范文/好词好句，由 extract_writing.py 的 apply_additions 合并进 public/data/<genre>.json；真题范文改写走 scripts/exam_essay_overrides.json + audit_exam_overrides.py 骨架门禁。四川 2022 介绍信范文改为严格套「推荐信 · 模板三 · 推荐物」并修复题面漏第三条「注意事项」；补 3 道用户题并配好词好句闪卡。注：本轮新增的场景模板已按用户要求于 feat-034 全部移除，改为套用讲义现有模板。",
       "dependencies": [
         "feat-028",
         "feat-021"
@@ -327,12 +327,23 @@
     {
       "id": "feat-033",
       "name": "用户补充题 35：爱心读书员申请信（模板套写 + 好词好句）",
-      "description": "按 AGENTS.md 约定把王林申请爱心读书员一题套「申请信 · 模板三 · 申请加入读书/文化社团」写入 genre_additions.json，覆盖申请理由与阅读计划两个要点（正文约 102 词，沿用题目给定开头结尾）；4 个精准空位进 /draft 套写，6 条好词好句进 /memorize 闪卡「好词好句 · 爱心读书员申请」。",
+      "description": "按 AGENTS.md 约定把王林申请爱心读书员一题写入 genre_additions.json（原自创模板三已在 feat-034 移除，改套讲义现有「申请信 · 模板一 · 社团/俱乐部/公司」），覆盖申请理由与阅读计划两个要点（正文约 102 词，沿用题目给定开头结尾）；4 个精准空位进 /draft 套写，6 条好词好句进 /memorize 闪卡「好词好句 · 爱心读书员申请」。",
       "dependencies": [
         "feat-031"
       ],
       "status": "done",
       "evidence": "./init.sh 全绿：audit_data OK（templates=34 essays=31 prompts=35 vocab=199）/ tsc 0 / build 18/18 / verify_ui 全项 PASS，套写补充题断言新增 Wang=true（模板三、0/4 空位）且好词好句闪卡申请信=1组（2026-12-29）"
+    },
+    {
+      "id": "feat-034",
+      "name": "收敛为用户要求：只套现有模板灵活改动，不自创模板 + 用户补充题 43",
+      "description": "按用户反馈撤掉 feat-031/033 新增的 5 套自创模板（templates 从 34 回到讲义原有 30），5 道补充题全部改为套用讲义现有模板并灵活改动范文：Judy→推荐信模板三·推荐物、Mary/Amy→邀请信模板一·万能邀请、王林→申请信模板一·社团/俱乐部/公司、李华垃圾分类志愿者（新增题 43）→申请信模板二·志愿者/求职；buildDraft 增加 promptId 参数支持多题共用同一模板、各自对齐自己范文，并修掉纯称呼行误命中 body 行的坏空位；AGENTS.md 明确「用现有模板、灵活改动、不自创模板」。",
+      "dependencies": [
+        "feat-031",
+        "feat-033"
+      ],
+      "status": "done",
+      "evidence": "./init.sh 全绿：audit_data OK（templates=30 essays=32 prompts=36 vocab=204）/ audit_exam_genre OK / audit_exam_overrides OK / tsc 0 / build 18/18 / verify_ui 全项 PASS：套写补充题 Judy=6空/推荐物、Mary=8空/万能邀请、Amy=8空/万能邀请、Wang=4空/社团俱乐部公司、Li=3空/志愿者求职，且模板数量断言推荐信3/邀请信2/申请信2（无自创模板）；好词好句闪卡推荐信2组、邀请信2组、申请信2组（2026-12-29）"
     }
   ]
 }

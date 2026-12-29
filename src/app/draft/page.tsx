@@ -150,11 +150,14 @@ function DraftSession({
   setMode: (m: Mode) => void;
 }) {
   const essay = genre.essays.find((e) => e.promptId === prompt.id)!;
-  const draftable = useMemo(() => genre.templates.filter((t) => buildDraft(genre, t.id, allGenres)), [genre, allGenres]);
+  const draftable = useMemo(
+    () => genre.templates.filter((t) => buildDraft(genre, t.id, allGenres, prompt.id)),
+    [genre, allGenres, prompt.id]
+  );
   const [tplId, setTplId] = useState<string>(
     draftable.some((d) => d.id === essay.templateId) ? essay.templateId : (draftable[0]?.id ?? essay.templateId)
   );
-  const draft = useMemo(() => buildDraft(genre, tplId, allGenres), [genre, tplId, allGenres]);
+  const draft = useMemo(() => buildDraft(genre, tplId, allGenres, prompt.id), [genre, tplId, allGenres, prompt.id]);
   const template = genre.templates.find((t) => t.id === tplId) ?? genre.templates[0];
 
   const [choices, setChoices] = useState<Record<string, string>>({});

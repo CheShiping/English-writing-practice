@@ -95,6 +95,10 @@ export function alignLine(templateEn: string, essayEn: string): string[] | null 
             let k = j + 1;
             while (k < segs.length && segs[k].type === "blank") k += 1;
             if (k >= segs.length) {
+                // A bare salutation ("Dear Tom,") must not be mistaken for a body
+                // line that starts with a blank; other paragraphs may still fold
+                // (a trailing "." after a letter is not a word boundary).
+                if (/^(Dear|Hi|Hello|To:)\b/i.test(hay) && hay.length < 40) return null;
                 rightStart = hay.length;
                 folded = segs.length - j;
                 break;
@@ -151,9 +155,19 @@ function clean(s: string): string {
  * option is the model essay's own wording for that slot; distractors are other slots' answers from the
  * same essay and from other model essays, so every option is real English from the handouts.
  */
-export function buildDraft(genre: GenreData, templateId: string, allGenres: GenreData[]): Draft | null {
+export function buildDraft(
+    genre: GenreData,
+    templateId: string,
+    allGenres: GenreData[],
+    promptId?: string,
+): Draft | null {
     const tpl = genre.templates.find((t) => t.id === templateId) ?? genre.templates[0];
-    const essay = genre.essays.find((e) => e.templateId === tpl.id);
+    // Several exercises can share one handout template: when a promptId is given,
+    // align that exercise's own essay instead of the first essay bound to the template.
+    const essay = promptId
+        ? genre.essays.find((e) => e.promptId === promptId && e.templateId === tpl.id)
+            ?? genre.essays.find((e) => e.promptId === promptId)
+        : genre.essays.find((e) => e.templateId === tpl.id);
     if (!essay) return null;
 
     // Distractor pool: aligned answers from every other (template, essay) pair.

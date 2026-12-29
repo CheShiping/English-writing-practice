@@ -1,73 +1,8 @@
 {
-  "source": "人工审校补充：用户提供的练习题与配套模板（非讲义 docx 原文，受 audit_data.py 门禁校验）",
+  "source": "人工审校补充：用户提供的练习题与套用讲义现有模板写出的范文（不新增模板；受 audit_data.py 门禁校验）",
   "entries": [
     {
       "genre": "recommendation",
-      "templates": [
-        {
-          "name": "模板四 · 介绍信（经历分享）",
-          "when": "回信向朋友介绍一次活动/经历，并谈个人感受（不推荐人或物）",
-          "paragraphs": [
-            {
-              "role": "salutation",
-              "label": "称呼",
-              "lines": [
-                { "en": "Dear Judy,", "zh": "亲爱的朱迪：" }
-              ]
-            },
-            {
-              "role": "purpose",
-              "label": "回应来信 + 点明要介绍的事",
-              "lines": [
-                {
-                  "en": "I am glad to hear from you. You asked about my volunteer work last week, and I am writing to tell you something about it.",
-                  "zh": "很高兴收到你的来信。你问起我上周做的志愿活动，我写信来跟你讲讲这件事。"
-                }
-              ]
-            },
-            {
-              "role": "body",
-              "label": "经历介绍：时间地点 + 具体做了什么 + 感受",
-              "lines": [
-                {
-                  "en": "Last Saturday, I worked as a volunteer at ______（地点/活动）.",
-                  "zh": "上周六，我在______（地点/活动）做志愿者。"
-                },
-                {
-                  "en": "First, I ______（具体工作 1）.",
-                  "zh": "首先，我______（具体工作 1）。"
-                },
-                {
-                  "en": "Then I ______（具体工作 2）. Although I was tired, I felt proud and happy when ______（结果/收获）.",
-                  "zh": "然后我______（具体工作 2）。虽然很累，但当______（结果/收获）时，我感到既自豪又开心。"
-                }
-              ]
-            },
-            {
-              "role": "closing",
-              "label": "总结收获 + 期待回信",
-              "lines": [
-                {
-                  "en": "This experience taught me a lot. I hope you can also have a chance to join next time.",
-                  "zh": "这次经历让我收获很多。希望下次你也有机会一起来。"
-                },
-                {
-                  "en": "Looking forward to your reply.",
-                  "zh": "期待你的回信。"
-                }
-              ]
-            },
-            {
-              "role": "sign-off",
-              "label": "落款",
-              "lines": [
-                { "en": "Yours,", "zh": "你的，" },
-                { "en": "Li Ming", "zh": "李明" }
-              ]
-            }
-          ]
-        }
-      ],
       "prompts": [
         {
           "id": "custom-judy-volunteer",
@@ -83,30 +18,21 @@
       "essays": [
         {
           "promptId": "custom-judy-volunteer",
-          "templateId": "模板四 · 介绍信（经历分享）",
+          "templateId": "recommendation-3",
           "paragraphs": [
             { "en": "Dear Judy,", "zh": "亲爱的朱迪：" },
             {
-              "en": "I am glad to hear from you. You asked about my volunteer work last week, and I am writing to tell you something about it.",
-              "zh": "很高兴收到你的来信。你问起我上周做的志愿活动，我写信来跟你讲讲这件事。"
+              "en": "I am glad to hear from you. You asked about my volunteer work last week. I am writing to recommend my volunteer experience to you. I believe it is well worth your attention.",
+              "zh": "很高兴收到你的来信。你问起我上周做的志愿活动，我想跟你讲讲这段经历，相信它很值得分享。"
             },
             {
-              "en": "Last Saturday, I worked as a volunteer at a community center near my school.",
-              "zh": "上周六，我在学校附近的一家社区服务中心做志愿者。"
+              "en": "My volunteer experience has many advantages. First of all, it is very meaningful, as I helped clean up the reading room and put the books in order. It can help you understand why voluntary work matters. Besides, it is really enjoyable. Many people who have tried it think highly of it. What’s more, it offers a chance to work with kind people, which makes it even more attractive.",
+              "zh": "这段志愿经历有很多值得说的地方。首先，它非常有意义，我帮忙打扫了阅览室、把书整理得井井有条，也让你明白志愿工作为何重要。此外，它十分有趣，很多参与过的人都评价很高。而且，它还让我有机会和友善的人一起工作，这让经历更加难忘。"
             },
             {
-              "en": "First, I helped clean up the reading room and put the books in order.",
-              "zh": "首先，我帮忙打扫了阅览室，把书整理得井井有条。"
+              "en": "I am sure you will benefit a lot from it. I hope you will like it.",
+              "zh": "相信你也会从中有所收获，希望你会喜欢这段分享。"
             },
-            {
-              "en": "Then I spent the afternoon teaching some elderly people how to use smartphones. Although I was tired, I felt proud and happy when they thanked me with big smiles.",
-              "zh": "然后我花了一个下午教几位老人使用智能手机。虽然很累，但当我看到他们笑容满面地向我道谢时，心里既自豪又开心。"
-            },
-            {
-              "en": "This experience taught me a lot. I hope you can also have a chance to join next time.",
-              "zh": "这次经历让我收获很多。希望下次你也有机会一起来。"
-            },
-            { "en": "Looking forward to your reply.", "zh": "期待你的回信。" },
             { "en": "Yours,", "zh": "你的，" },
             { "en": "Li Ming", "zh": "李明" }
           ]
@@ -146,24 +72,24 @@
           "title": "好词好句 · 志愿者经历回信",
           "items": [
             {
-              "en": "I am glad to hear from you. You asked about my volunteer work last week, and I am writing to tell you something about it.",
-              "zh": "很高兴收到你的来信。你问起我上周做的志愿活动，我写信来跟你讲讲这件事。"
+              "en": "I am glad to hear from you. You asked about my volunteer work last week.",
+              "zh": "很高兴收到你的来信。你问起我上周做的志愿活动。"
             },
             {
-              "en": "First, I helped clean up the reading room and put the books in order.",
-              "zh": "首先，我帮忙打扫了阅览室，把书整理得井井有条。"
+              "en": "First of all, it is very meaningful, as I helped clean up the reading room and put the books in order.",
+              "zh": "首先，它非常有意义，我帮忙打扫了阅览室、把书整理得井井有条。"
             },
             {
-              "en": "Although I was tired, I felt proud and happy when they thanked me with big smiles.",
-              "zh": "虽然很累，但看到他们笑容满面地向我道谢时，我感到既自豪又开心。"
+              "en": "It can help you understand why voluntary work matters.",
+              "zh": "它能帮你理解志愿工作为何重要。"
             },
             {
-              "en": "This experience taught me a lot.",
-              "zh": "这次经历让我收获很多。"
+              "en": "Many people who have tried it think highly of it.",
+              "zh": "许多参与过的人都对它评价很高。"
             },
             {
-              "en": "Looking forward to your reply.",
-              "zh": "期待你的回信。"
+              "en": "What’s more, it offers a chance to work with kind people, which makes it even more attractive.",
+              "zh": "而且，它让我有机会和友善的人一起工作，这让经历更有吸引力。"
             }
           ]
         }
@@ -171,122 +97,6 @@
     },
     {
       "genre": "invitation",
-      "templates": [
-        {
-          "name": "模板三 · 邀请参加展览/活动",
-          "when": "邀请对方参加展会、展览或文化活动，并请对方互动分享",
-          "paragraphs": [
-            {
-              "role": "salutation",
-              "label": "称呼",
-              "lines": [
-                { "en": "Dear Mary,", "zh": "亲爱的玛丽：" }
-              ]
-            },
-            {
-              "role": "purpose",
-              "label": "目的：邀请 + 时间地点",
-              "lines": [
-                {
-                  "en": "I am writing to invite you to ______（活动名称）. It will take place in ______（地点）at ______（时间）.",
-                  "zh": "我写信想邀请你参加______（活动名称）。活动将于______（时间）在______（地点）举行。"
-                }
-              ]
-            },
-            {
-              "role": "body",
-              "label": "活动内容 + 邀请对方分享",
-              "lines": [
-                {
-                  "en": "There will be ______（活动内容）.",
-                  "zh": "届时将有______（活动内容）。"
-                },
-                {
-                  "en": "It is a great chance for you to ______（活动好处）.",
-                  "zh": "这是你______（活动好处）的好机会。"
-                },
-                {
-                  "en": "We would also love to hear about ______（邀请对方分享的内容）.",
-                  "zh": "我们也很想听听______（邀请对方分享的内容）。"
-                }
-              ]
-            },
-            {
-              "role": "closing",
-              "label": "期待参加 + 回复日期",
-              "lines": [
-                {
-                  "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by ______（回复日期）.",
-                  "zh": "若你能前来参加，我们将倍感荣幸。请于______（回复日期）前告知能否出席。"
-                }
-              ]
-            },
-            {
-              "role": "sign-off",
-              "label": "落款",
-              "lines": [
-                { "en": "Best regards,", "zh": "致以最诚挚的问候，" },
-                { "en": "Li Hua", "zh": "李华" }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "模板四 · 邀请结伴互练",
-          "when": "邀请同学/朋友成为口语互练、学习搭子等长期结伴对象",
-          "paragraphs": [
-            {
-              "role": "salutation",
-              "label": "称呼",
-              "lines": [
-                { "en": "Dear Amy,", "zh": "亲爱的艾米：" }
-              ]
-            },
-            {
-              "role": "purpose",
-              "label": "目的：发出结伴邀请",
-              "lines": [
-                {
-                  "en": "I am writing to invite you to be my partner for ______（结伴内容）.",
-                  "zh": "我写信想邀请你做我的______（结伴内容）搭档。"
-                }
-              ]
-            },
-            {
-              "role": "body",
-              "label": "说明原因 + 具体安排",
-              "lines": [
-                {
-                  "en": "I would like to do this because ______（原因 1）. Besides, ______（原因 2）.",
-                  "zh": "我想这样做是因为______（原因 1）。此外，______（原因 2）。"
-                },
-                {
-                  "en": "If you agree, we can ______（具体安排 1）and ______（具体安排 2）.",
-                  "zh": "如果你同意，我们可以______（具体安排 1），并______（具体安排 2）。"
-                }
-              ]
-            },
-            {
-              "role": "closing",
-              "label": "表达期待 + 期待回复",
-              "lines": [
-                {
-                  "en": "I believe we will both benefit from it. I am looking forward to your reply.",
-                  "zh": "相信我们都会从中受益。期待你的回复。"
-                }
-              ]
-            },
-            {
-              "role": "sign-off",
-              "label": "落款",
-              "lines": [
-                { "en": "Yours,", "zh": "你的，" },
-                { "en": "Li Hua", "zh": "李华" }
-              ]
-            }
-          ]
-        }
-      ],
       "prompts": [
         {
           "id": "custom-mary-folk-art",
@@ -312,24 +122,16 @@
       "essays": [
         {
           "promptId": "custom-mary-folk-art",
-          "templateId": "模板三 · 邀请参加展览/活动",
+          "templateId": "invitation-1",
           "paragraphs": [
             { "en": "Dear Mary,", "zh": "亲爱的玛丽：" },
             {
-              "en": "I am writing to invite you to the Traditional Chinese Folk Art Exhibition. It will take place in our school art hall at 2:00 p.m. next Friday.",
-              "zh": "我写信想邀请你参加“中国传统民间艺术展”。展览将于下周五下午两点在我们学校艺术馆举行。"
+              "en": "I am writing to invite you to a wonderful event - the Traditional Chinese Folk Art Exhibition. It will be held on next Friday at 2:00 p.m. in our school art hall.",
+              "zh": "我写信想邀请你参加一个精彩的活动——“中国传统民间艺术展”。展览将于下周五下午两点在我们学校艺术馆举行。"
             },
             {
-              "en": "There will be paper cutting, Chinese calligraphy and traditional folk paintings.",
-              "zh": "届时将有剪纸、中国书法和传统民间绘画。"
-            },
-            {
-              "en": "It is a great chance for you to learn more about Chinese art and culture.",
-              "zh": "这是你进一步了解中国艺术与文化的好机会。"
-            },
-            {
-              "en": "We would also love to hear about British art and culture, so could you please share something about them with us?",
-              "zh": "我们也很想了解英国的艺术与文化，你愿意和我们分享一些吗？"
+              "en": " This event is going to be a great opportunity to learn more about Chinese art and culture. There will be paper cutting, Chinese calligraphy and traditional folk paintings. what’s more, we would love to hear about British art and culture, so could you please share something about them with us?",
+              "zh": "这次活动是了解中国艺术与文化的好机会。届时将有剪纸、中国书法和传统民间绘画。而且，我们也很想了解英国的艺术与文化，你愿意和我们分享一些吗？"
             },
             {
               "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by next Wednesday.",
@@ -341,26 +143,22 @@
         },
         {
           "promptId": "custom-amy-oral-partner",
-          "templateId": "模板四 · 邀请结伴互练",
+          "templateId": "invitation-1",
           "paragraphs": [
             { "en": "Dear Amy,", "zh": "亲爱的艾米：" },
             {
-              "en": "I am writing to invite you to be my partner for Chinese-English oral practice.",
-              "zh": "我写信想邀请你做我的中英口语互练搭档。"
+              "en": "I am writing to invite you to a wonderful event - our Chinese-English oral practice. It will be held on every Tuesday and Thursday at 4:00 p.m. in the school library.",
+              "zh": "我写信想邀请你参加一个有意义的活动——我们的中英口语互练。活动将于每周二和周四下午四点在学校图书馆进行。"
             },
             {
-              "en": "I would like to do this because I want to improve my spoken English, and I can also help you with your Chinese. Besides, practicing together after class will be more fun and less stressful.",
-              "zh": "我想这样做是因为我想提高英语口语，同时也能帮你练习中文。此外，课后一起练习会更有趣、也更轻松。"
+              "en": " This event is going to be a great opportunity to improve our spoken English and Chinese. There will be short talks about interesting topics. what’s more, we can take turns helping each other with pronunciation and expression.",
+              "zh": "这是提升我们英语和中文口语的好机会。我们会围绕有趣的话题简短交流，而且可以轮流帮对方纠正发音和表达。"
             },
             {
-              "en": "If you agree, we can meet twice a week in the school library and take turns talking about interesting topics.",
-              "zh": "如果你同意，我们可以每周在学校图书馆见两次，轮流聊一些有趣的话题。"
+              "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by this Sunday.",
+              "zh": "若你能加入，我们将倍感荣幸。请于本周日前告知能否参加。"
             },
-            {
-              "en": "I believe we will both benefit from it. I am looking forward to your reply.",
-              "zh": "相信我们都会从中受益。期待你的回复。"
-            },
-            { "en": "Yours,", "zh": "你的，" },
+            { "en": "Best regards,", "zh": "致以最诚挚的问候，" },
             { "en": "Li Hua", "zh": "李华" }
           ]
         }
@@ -370,11 +168,11 @@
           "title": "好词好句 · 民间艺术展邀请",
           "items": [
             {
-              "en": "I am writing to invite you to the Traditional Chinese Folk Art Exhibition.",
+              "en": "I am writing to invite you to a wonderful event - the Traditional Chinese Folk Art Exhibition.",
               "zh": "我写信想邀请你参加“中国传统民间艺术展”。"
             },
             {
-              "en": "It will take place in our school art hall at 2:00 p.m. next Friday.",
+              "en": "It will be held on next Friday at 2:00 p.m. in our school art hall.",
               "zh": "展览将于下周五下午两点在我们学校艺术馆举行。"
             },
             {
@@ -386,10 +184,6 @@
               "zh": "这是你进一步了解中国艺术与文化的好机会。"
             },
             {
-              "en": "We would also love to hear about British art and culture, so could you please share something about them with us?",
-              "zh": "我们也很想了解英国的艺术与文化，你愿意和我们分享一些吗？"
-            },
-            {
               "en": "We would be extremely honored if you could join us.",
               "zh": "若你能前来参加，我们将倍感荣幸。"
             }
@@ -399,24 +193,24 @@
           "title": "好词好句 · 口语互练邀请",
           "items": [
             {
-              "en": "I am writing to invite you to be my partner for Chinese-English oral practice.",
-              "zh": "我写信想邀请你做我的中英口语互练搭档。"
+              "en": "I am writing to invite you to a wonderful event - our Chinese-English oral practice.",
+              "zh": "我写信想邀请你参加我们的中英口语互练。"
             },
             {
-              "en": "I would like to do this because I want to improve my spoken English, and I can also help you with your Chinese.",
-              "zh": "我想这样做是因为我想提高英语口语，同时也能帮你练习中文。"
+              "en": "This event is going to be a great opportunity to improve our spoken English and Chinese.",
+              "zh": "这是提升我们英语和中文口语的好机会。"
             },
             {
-              "en": "Besides, practicing together after class will be more fun and less stressful.",
-              "zh": "此外，课后一起练习会更有趣、也更轻松。"
+              "en": "There will be short talks about interesting topics.",
+              "zh": "我们会围绕有趣的话题简短交流。"
             },
             {
-              "en": "If you agree, we can meet twice a week in the school library and take turns talking about interesting topics.",
-              "zh": "如果你同意，我们可以每周在学校图书馆见两次，轮流聊一些有趣的话题。"
+              "en": "We can take turns helping each other with pronunciation and expression.",
+              "zh": "我们可以轮流帮对方纠正发音和表达。"
             },
             {
-              "en": "I believe we will both benefit from it. I am looking forward to your reply.",
-              "zh": "相信我们都会从中受益。期待你的回复。"
+              "en": "Please let me know if you are able to attend by this Sunday.",
+              "zh": "请于本周日前告知能否参加。"
             }
           ]
         }
@@ -424,75 +218,6 @@
     },
     {
       "genre": "application",
-      "templates": [
-        {
-          "name": "模板三 · 申请加入读书/文化社团",
-          "when": "申请成为读书会、文化社团成员，需写申请理由与阅读/学习计划",
-          "paragraphs": [
-            {
-              "role": "salutation",
-              "label": "称呼",
-              "lines": [
-                { "en": "Dear Miss Chen,", "zh": "亲爱的陈老师：" }
-              ]
-            },
-            {
-              "role": "purpose",
-              "label": "自我介绍 + 表明申请意向（题目已给开头）",
-              "lines": [
-                {
-                  "en": "I am Wang Lin. I’m writing to apply to be a member of the reading club.",
-                  "zh": "我是王林。我写信申请成为读书俱乐部的一员。"
-                }
-              ]
-            },
-            {
-              "role": "body",
-              "label": "申请理由 + 阅读内容与原因",
-              "lines": [
-                {
-                  "en": "I would love to join you because ______（理由 1）.",
-                  "zh": "我很想加入你们，因为______（理由 1）。"
-                },
-                {
-                  "en": "Besides, ______（理由 2）.",
-                  "zh": "此外，______（理由 2）。"
-                },
-                {
-                  "en": "If I am accepted, I plan to read ______（阅读内容）.",
-                  "zh": "如果有幸被录取，我打算阅读______（阅读内容）。"
-                },
-                {
-                  "en": "The reason is that ______（原因）.",
-                  "zh": "原因是______（原因）。"
-                }
-              ]
-            },
-            {
-              "role": "closing",
-              "label": "分享与参与承诺 + 期待回复（题目已给结尾）",
-              "lines": [
-                {
-                  "en": "I hope to share what I read with other members and help more people enjoy the beauty of Chinese culture. I am also willing to take part in the club’s weekly reading activities.",
-                  "zh": "我希望和其他成员分享读后感，帮助更多人感受中华文化之美。我也愿意参加俱乐部每周的阅读活动。"
-                },
-                {
-                  "en": "Looking forward to your early reply.",
-                  "zh": "期待您早日回复。"
-                }
-              ]
-            },
-            {
-              "role": "sign-off",
-              "label": "落款",
-              "lines": [
-                { "en": "Yours,", "zh": "您的，" },
-                { "en": "Wang Lin", "zh": "王林" }
-              ]
-            }
-          ]
-        }
-      ],
       "prompts": [
         {
           "id": "custom-wanglin-reading-club",
@@ -503,41 +228,60 @@
           "requirements": ["说出自己想成为爱心读书员的理由", "介绍自己打算阅读的内容并阐述原因"],
           "wordLimit": "不少于 90 词",
           "givenOpening": "Dear Miss Chen, I am Wang Lin. I’m writing to apply to be a member of the reading club."
+        },
+        {
+          "id": "custom-lihua-garbage-sorting",
+          "source": "用户补充题 43",
+          "isSichuanReal": false,
+          "title": "申请信：垃圾分类志愿者",
+          "scenario": "你是李华。暑假在伦敦学习，得知所在学校要招聘垃圾分类志愿者，你想成为其中一员。请给该校学生会主席写一封申请信，内容包括以下要点：(1)写信目的；(2)个人优势；(3)能做的事。",
+          "requirements": ["写信目的", "个人优势", "能做的事"],
+          "wordLimit": "建议 100 词左右",
+          "hints": []
         }
       ],
       "essays": [
         {
           "promptId": "custom-wanglin-reading-club",
-          "templateId": "模板三 · 申请加入读书/文化社团",
+          "templateId": "application-1",
           "paragraphs": [
             { "en": "Dear Miss Chen,", "zh": "亲爱的陈老师：" },
             {
-              "en": "I am Wang Lin. I’m writing to apply to be a member of the reading club.",
-              "zh": "我是王林。我写信申请成为读书俱乐部的一员。"
+              "en": "I am Wang Lin. I hope this letter finds you well. I am writing to apply for membership in your reading club. I have long been interested in Chinese poems and traditional stories and hope to join your team.",
+              "zh": "我是王林。希望您一切安好。我写信申请加入贵读书俱乐部。我一直热爱中国诗词与传统故事，希望成为团队的一员。"
             },
             {
-              "en": "I would love to join you because I have been crazy about Chinese poems since I was little.",
-              "zh": "我很想加入你们，因为我从小就特别喜欢中国诗词。"
+              "en": "I have a solid foundation in Chinese literature. I once participated in a school poetry sharing activity, which helped me develop teamwork spirit and practical skills. If I am accepted, I plan to read Tang poems and classical Chinese stories because they are short but full of beauty and wisdom. I believe I can make positive contributions to the club’s activities.",
+              "zh": "我具备扎实的中国文学基础。我曾参加学校诗词分享活动，这培养了我的团队协作精神与实践能力。若有幸加入，我打算阅读唐诗和中国古典故事，因为它们短小精悍、饱含美感与智慧。我相信能为俱乐部活动作出积极贡献。"
             },
             {
-              "en": "Besides, I hope to share wonderful Chinese stories with more people and help spread our traditional culture.",
-              "zh": "此外，我希望把精彩的中国故事分享给更多人，帮助传播我们的传统文化。"
-            },
-            {
-              "en": "If I am accepted, I plan to read Tang poems and classical Chinese stories.",
-              "zh": "如果有幸被录取，我打算阅读唐诗和中国古典故事。"
-            },
-            {
-              "en": "The reason is that they are short but full of beauty and wisdom, so they are easy to share with readers of different ages.",
-              "zh": "原因是它们篇幅短小，却充满美感与智慧，便于分享给不同年龄的读者。"
-            },
-            {
-              "en": "I hope to share what I read with other members and help more people enjoy the beauty of Chinese culture. I am also willing to take part in the club’s weekly reading activities.",
-              "zh": "我希望和其他成员分享读后感，帮助更多人感受中华文化之美。我也愿意参加俱乐部每周的阅读活动。"
+              "en": "I would greatly appreciate it if you could consider my application. I am looking forward to having the chance to grow with the club. Please feel free to contact me if you need more information.",
+              "zh": "若您能考虑我的申请，我将不胜感激。期待有机会与俱乐部一同成长。如需了解更多信息，欢迎随时联系我。"
             },
             { "en": "Looking forward to your early reply.", "zh": "期待您早日回复。" },
             { "en": "Yours,", "zh": "您的，" },
             { "en": "Wang Lin", "zh": "王林" }
+          ]
+        },
+        {
+          "promptId": "custom-lihua-garbage-sorting",
+          "templateId": "application-2",
+          "paragraphs": [
+            { "en": "Dear President of the Student Union,", "zh": "尊敬的学生会主席：" },
+            {
+              "en": "I am Li Hua. I hope you are having a pleasant day. I am writing to apply for the position of garbage sorting volunteer. After learning about the requirements of this position, I am confident that I am qualified for this role.",
+              "zh": "我是李华。希望您度过愉快的一天。我写信申请垃圾分类志愿者这一岗位。了解该岗位的要求后，我相信自己能够胜任。"
+            },
+            {
+              "en": "I am a responsible and organized person who is good at garbage sorting rules and communication. I have experience in guiding students to sort waste correctly and handing out leaflets, which enables me to handle the work of this position well. I am willing to devote my spare time to the job.",
+              "zh": "我认真负责、有条理，熟悉垃圾分类规则并善于沟通。我有指导学生正确分类投放和发放宣传单的经验，能够胜任这份工作。我愿意投入课余时间做好它。"
+            },
+            {
+              "en": "If I am accepted, I will try my best to fulfill my duties and live up to your expectations. I sincerely hope you can give me this opportunity. Thank you for your time and consideration.",
+              "zh": "若有幸被录取，我一定尽力履行职责、不辜负您的期望。真诚希望您能给我这个机会。感谢您的时间与考量。"
+            },
+            { "en": "Yours sincerely,", "zh": "谨启，" },
+            { "en": "Li Hua", "zh": "李华" }
           ]
         }
       ],
@@ -546,28 +290,57 @@
           "title": "好词好句 · 爱心读书员申请",
           "items": [
             {
-              "en": "I am Wang Lin. I’m writing to apply to be a member of the reading club.",
-              "zh": "我是王林。我写信申请成为读书俱乐部的一员。"
+              "en": "I am writing to apply for membership in your reading club.",
+              "zh": "我写信申请加入贵读书俱乐部。"
             },
             {
-              "en": "I would love to join you because I have been crazy about Chinese poems since I was little.",
-              "zh": "我很想加入你们，因为我从小就特别喜欢中国诗词。"
+              "en": "I have long been interested in Chinese poems and traditional stories and hope to join your team.",
+              "zh": "我一直热爱中国诗词与传统故事，希望成为团队的一员。"
             },
             {
-              "en": "Besides, I hope to share wonderful Chinese stories with more people and help spread our traditional culture.",
-              "zh": "此外，我希望把精彩的中国故事分享给更多人，帮助传播我们的传统文化。"
+              "en": "I have a solid foundation in Chinese literature.",
+              "zh": "我具备扎实的中国文学基础。"
             },
             {
-              "en": "If I am accepted, I plan to read Tang poems and classical Chinese stories.",
-              "zh": "如果有幸被录取，我打算阅读唐诗和中国古典故事。"
+              "en": "I plan to read Tang poems and classical Chinese stories because they are short but full of beauty and wisdom.",
+              "zh": "我打算阅读唐诗和中国古典故事，因为它们短小精悍、饱含美感与智慧。"
             },
             {
-              "en": "The reason is that they are short but full of beauty and wisdom, so they are easy to share with readers of different ages.",
-              "zh": "原因是它们篇幅短小，却充满美感与智慧，便于分享给不同年龄的读者。"
+              "en": "I believe I can make positive contributions to the club’s activities.",
+              "zh": "我相信能为俱乐部活动作出积极贡献。"
             },
             {
-              "en": "I am also willing to take part in the club’s weekly reading activities.",
-              "zh": "我也愿意参加俱乐部每周的阅读活动。"
+              "en": "I would greatly appreciate it if you could consider my application.",
+              "zh": "若您能考虑我的申请，我将不胜感激。"
+            }
+          ]
+        },
+        {
+          "title": "好词好句 · 垃圾分类志愿者申请",
+          "items": [
+            {
+              "en": "I am writing to apply for the position of garbage sorting volunteer.",
+              "zh": "我写信申请垃圾分类志愿者这一岗位。"
+            },
+            {
+              "en": "After learning about the requirements of this position, I am confident that I am qualified for this role.",
+              "zh": "了解该岗位的要求后，我相信自己能够胜任。"
+            },
+            {
+              "en": "I am a responsible and organized person who is good at garbage sorting rules and communication.",
+              "zh": "我认真负责、有条理，熟悉垃圾分类规则并善于沟通。"
+            },
+            {
+              "en": "I have experience in guiding students to sort waste correctly and handing out leaflets.",
+              "zh": "我有指导学生正确分类投放和发放宣传单的经验。"
+            },
+            {
+              "en": "If I am accepted, I will try my best to fulfill my duties and live up to your expectations.",
+              "zh": "若有幸被录取，我一定尽力履行职责、不辜负您的期望。"
+            },
+            {
+              "en": "Thank you for your time and consideration.",
+              "zh": "感谢您的时间与考量。"
             }
           ]
         }
