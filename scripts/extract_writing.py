@@ -255,10 +255,39 @@ def emit(name: str, data) -> None:
     print(f"wrote {name}.json  ({len(n):,} chars)")
 
 
+ADDITIONS = ROOT / "scripts" / "genre_additions.json"
+
+
+def apply_additions(data: dict, genre: str) -> dict:
+    """Merge hand-reviewed add-on templates/prompts/essays into a genre dataset.
+
+    The course handouts do not cover every useful real-life letter type, so
+    scripts/genre_additions.json holds audited extras (full EN/ZH pairs). They go
+    through the same number_templates + audit_data gates as handout content.
+    """
+    if not ADDITIONS.exists():
+        return data
+    rows = json.loads(ADDITIONS.read_text(encoding="utf-8"))["entries"]
+    entry = next((r for r in rows if r["genre"] == genre), None)
+    if not entry:
+        return data
+    for i, t in enumerate(entry.get("templates", []), start=len(data["templates"]) + 1):
+        t["id"] = f"{genre}-{i}"
+        data["templates"].append(t)
+    by_name = {t["name"]: t["id"] for t in entry.get("templates", [])}
+    for e in entry.get("essays", []):
+        e["templateId"] = by_name.get(e["templateId"], e["templateId"])
+        data["essays"].append(e)
+    data["prompts"].extend(entry.get("prompts", []))
+    data["phraseGroups"].extend(entry.get("phraseGroups", []))
+    return data
+
+
 def build(module_name: str, out_name: str) -> None:
     sys.path.insert(0, str(ROOT / "scripts" / "genres"))
     mod = importlib.import_module(module_name)
-    data = number_templates(mod.build(), out_name)
+    data = apply_additions(mod.build(), out_name)
+    data = number_templates(data, out_name)
     emit(out_name, data)
 
 

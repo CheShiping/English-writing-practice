@@ -55,6 +55,9 @@ export interface MockRecord {
   text: string;
   /** For real-exam papers: the paper's own model answer, shown after 交卷 */
   essayParagraphs?: string[];
+  /** Optional handout template binding + analysis for audited model answers */
+  templateLabel?: string;
+  analysis?: string;
 }
 
 /** A real-exam task, reshaped into the same shape the writer consumes. */
@@ -71,6 +74,8 @@ function examToPrompt(p: ExamPrompt): PracticePrompt {
         givenOpening: p.givenOpening || undefined,
         genreId: p.genre,
         essayParagraphs: p.essayParagraphs,
+        templateLabel: p.templateLabel,
+        analysis: p.analysis,
     };
 }
 
@@ -185,7 +190,9 @@ function MockPageBody() {
         // Keep the paper's own model answer with the record, so 对照范文 after
         // 交卷 shows the real paper's essay instead of looking up a handout one.
         const essay = prompt?.essayParagraphs;
-        const rec = essay?.length ? { ...r, essayParagraphs: essay } : r;
+        const rec = essay?.length
+            ? { ...r, essayParagraphs: essay, templateLabel: prompt?.templateLabel, analysis: prompt?.analysis }
+            : r;
         setRecords((s) => [rec, ...s].slice(0, 50));
         setReviewing(r.id);
         setStage("review");
@@ -592,12 +599,24 @@ function EssayForPrompt({ record }: { record: MockRecord }) {
     if (record.essayParagraphs?.length) {
         return (
             <div className="mt-4 rounded-2xl border border-border p-4" data-testid="exam-model-essay">
-                <div className="mb-2 text-xs font-extrabold uppercase tracking-wider text-muted-foreground">真题范文</div>
+                <div className="mb-2 flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">真题范文</span>
+                    {record.templateLabel ? (
+                        <span className="rounded-[var(--radius-md)] bg-primary/10 px-2 py-0.5 text-[11px] font-bold text-primary">
+                            套用模板：{record.templateLabel}
+                        </span>
+                    ) : null}
+                </div>
                 <div className="space-y-2">
                     {record.essayParagraphs.map((p, i) => (
                         <p key={i} className="en-text text-sm">{p}</p>
                     ))}
                 </div>
+                {record.templateLabel && record.analysis ? (
+                    <p className="mt-3 rounded-[var(--radius-md)] bg-muted p-3 text-xs leading-relaxed text-muted-foreground">
+                        {record.analysis}
+                    </p>
+                ) : null}
             </div>
         );
     }

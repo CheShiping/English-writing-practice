@@ -93,6 +93,30 @@ for name in GENRES:
         f"prompts={len(data.get('prompts', [])):2d} sichuan={sichuan} vocab={vocab:3d}"
     )
 
+# Hand-reviewed add-ons (genre_additions.json) must actually make it into the
+# generated JSON, so a silent merge failure cannot ship a half-built exercise.
+ADDITIONS = ROOT / "scripts" / "genre_additions.json"
+if ADDITIONS.exists():
+    for entry in json.loads(ADDITIONS.read_text(encoding="utf-8"))["entries"]:
+        g = entry["genre"]
+        path = DATA / f"{g}.json"
+        if not path.exists():
+            problems.append(f"additions: missing genre data {g}.json")
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        names = {t["name"] for t in data.get("templates", [])}
+        pids = {p["id"] for p in data.get("prompts", [])}
+        groups = {pg["title"] for pg in data.get("phraseGroups", [])}
+        for t in entry.get("templates", []):
+            if t["name"] not in names:
+                problems.append(f"additions: template '{t['name']}' missing from {g}.json")
+        for p in entry.get("prompts", []):
+            if p["id"] not in pids:
+                problems.append(f"additions: prompt '{p['id']}' missing from {g}.json")
+        for pg in entry.get("phraseGroups", []):
+            if pg["title"] not in groups:
+                problems.append(f"additions: phraseGroup '{pg['title']}' missing from {g}.json")
+
 print("\n".join(stats))
 print(
     f"TOTAL templates={totals['templates']} essays={totals['essays']} prompts={totals['prompts']} "

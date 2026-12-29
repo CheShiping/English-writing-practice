@@ -319,6 +319,77 @@ if (consoleErrors.length) examIssues.push(`console errors: ${consoleErrors[0]}`)
 if (examIssues.length) broken += 1;
 console.log(`${examIssues.length ? "FAIL" : "PASS"}  真题练习入口  推荐信=${examList.n} 高频=${examList.hot.length} 兼容=${compat.n} 首页2026=${home.y2026} 深链打开=${deep.writing}${examIssues.length ? "  → " + examIssues.join(" | ") : ""}`);
 
+// ---- 套写补充题：介绍信（经历分享）+ 两道邀请信新模板 ----
+consoleErrors.length = 0;
+await send("Page.navigate", { url: `${BASE}/draft` });
+await wait(SETTLE + 600);
+const switchGenre = async (label) => evalJson(`(() => {
+  const btn = [...document.querySelectorAll('button')].find((b) => b.innerText.includes('${label}'));
+  btn?.click();
+  return JSON.stringify({ switched: !!btn });
+})()`).then((s) => JSON.parse(s));
+const clickCard = async (needle) => evalJson(`(() => {
+  const card = [...document.querySelectorAll('button')].find((b) => b.innerText.includes('${needle}'));
+  card?.click();
+  return JSON.stringify({ clicked: !!card });
+})()`).then((s) => JSON.parse(s));
+const inspectSession = async (tplName, blankTotal, scenarioNeedle) => {
+  await wait(600);
+  return evalJson(`(() => {
+    const text = document.body.innerText;
+    const tpl = [...document.querySelectorAll('button')].find((b) => b.innerText.includes('${tplName}'));
+    const progress = (text.match(/已填[^\\n]*/) || [''])[0];
+    return JSON.stringify({
+      scenario: text.includes('${scenarioNeedle}'),
+      templateActive: tpl?.className.includes('bg-primary') ?? false,
+      progress,
+      blanksOk: /${blankTotal}/.test(progress),
+    });
+  })()`).then((s) => JSON.parse(s));
+};
+
+const addonIssues = [];
+if (!(await switchGenre("推荐信（介绍信）")).switched) addonIssues.push("推荐信按钮未找到");
+if (!(await clickCard("回信分享志愿者经历")).clicked) addonIssues.push("Judy 志愿者题卡片未找到");
+const judy = await inspectSession("模板四 · 介绍信（经历分享）", "0 \\/ 4", "Judy");
+if (!judy.scenario || !judy.templateActive || !judy.blanksOk) addonIssues.push(`Judy 题套写不符: ${JSON.stringify(judy)}`);
+
+await evalJson(`(() => { const b = [...document.querySelectorAll('button')].find((x) => x.innerText.includes('换一道题')); b?.click(); return '1'; })()`);
+await wait(300);
+if (!(await switchGenre("邀请信")).switched) addonIssues.push("邀请信按钮未找到");
+if (!(await clickCard("中国传统民间艺术展")).clicked) addonIssues.push("Mary 艺术展题卡片未找到");
+const mary = await inspectSession("模板三 · 邀请参加展览/活动", "0 \\/ 7", "Mary");
+if (!mary.scenario || !mary.templateActive || !mary.blanksOk) addonIssues.push(`Mary 题套写不符: ${JSON.stringify(mary)}`);
+
+await evalJson(`(() => { const b = [...document.querySelectorAll('button')].find((x) => x.innerText.includes('换一道题')); b?.click(); return '1'; })()`);
+await wait(300);
+if (!(await clickCard("中英口语互练搭档")).clicked) addonIssues.push("Amy 口语搭档题卡片未找到");
+const amy = await inspectSession("模板四 · 邀请结伴互练", "0 \\/ 5", "Amy");
+if (!amy.scenario || !amy.templateActive || !amy.blanksOk) addonIssues.push(`Amy 题套写不符: ${JSON.stringify(amy)}`);
+if (consoleErrors.length) addonIssues.push(`console errors: ${consoleErrors[0]}`);
+if (addonIssues.length) broken += 1;
+console.log(`${addonIssues.length ? "FAIL" : "PASS"}  套写补充题  Judy=${judy.blanksOk} Mary=${mary.blanksOk} Amy=${amy.blanksOk}${addonIssues.length ? "  → " + addonIssues.join(" | ") : ""}`);
+
+// ---- 背模板 · 好词好句闪卡：补充题产出的词组必须可见 ----
+consoleErrors.length = 0;
+const flashGroups = async (genre) => {
+  await send("Page.navigate", { url: `${BASE}/memorize?genre=${genre}` });
+  await wait(SETTLE + 500);
+  await evalJson(`(() => { const b = [...document.querySelectorAll('button')].find((x) => x.innerText.includes('好词好句闪卡')); b?.click(); return '1'; })()`);
+  await wait(300);
+  return evalJson(`(() => JSON.stringify([...document.querySelectorAll('button')]
+    .map((b) => b.innerText.trim()).filter((t) => t.startsWith('好词好句 ·'))))()`).then((s) => JSON.parse(s));
+};
+const recFlash = await flashGroups("recommendation");
+const invFlash = await flashGroups("invitation");
+const flashOk = recFlash.includes("好词好句 · 四川2022推荐景点")
+  && recFlash.includes("好词好句 · 志愿者经历回信")
+  && invFlash.includes("好词好句 · 民间艺术展邀请")
+  && invFlash.includes("好词好句 · 口语互练邀请")
+  && !consoleErrors.length;
+if (!flashOk) broken += 1;
+console.log(`${flashOk ? "PASS" : "FAIL"}  好词好句闪卡  推荐信=${recFlash.length}组 邀请信=${invFlash.length}组${flashOk ? "" : "  → " + JSON.stringify({ recFlash, invFlash })}`);
+
 // AI 实战: genre chips follow the same canonical order as 考情 / 模拟实战 / 首页轨道.
 await send("Page.navigate", { url: `${BASE}/ai` });
 await wait(SETTLE);

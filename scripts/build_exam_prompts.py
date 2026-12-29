@@ -30,7 +30,9 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from exam_classify import GENRE_LABEL, analyze, load_reviewed, split_task  # noqa: E402
+from exam_classify import (  # noqa: E402
+    GENRE_LABEL, analyze, load_essay_overrides, load_reviewed, split_task,
+)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STATS = ROOT / "public" / "data" / "exam-stats.json"
@@ -48,20 +50,26 @@ def main() -> None:
         raise SystemExit(f"missing {BANK}; run scripts/extract_exam_bank.py first")
     bank = json.loads(BANK.read_text(encoding="utf-8"))
     reviewed = load_reviewed()
+    overrides = load_essay_overrides()
 
     prompts: list[dict] = []
     for raw_task in bank["tasks"]:
         t = {**raw_task, **analyze(raw_task["prompt"], raw_task["id"], reviewed)}
-        prompts.append({
+        ov = overrides.get(raw_task["id"], {})
+        row = {
             **split_task(t),
             "genreLabel": GENRE_LABEL.get(t["genre"], t["genre"]),
             "kind": t["kind"],
             "genreReason": t["genreReason"],
             "source": f"{t['province']} {t['year']} 真题",
             "isSichuanReal": t["province"] == "四川",
-            "essayParagraphs": split_essay(t["essay"]),
-            "analysis": t["analysis"],
-        })
+            "essayParagraphs": split_essay(ov.get("essay", t["essay"])),
+            "analysis": ov.get("analysis", t["analysis"]),
+        }
+        if ov:
+            row["templateId"] = ov.get("templateId", "")
+            row["templateLabel"] = ov.get("templateLabel", "")
+        prompts.append(row)
 
     payload = {
         "source": "docx/英语真题Word（StudyFlow 专升本真题题库导出）",

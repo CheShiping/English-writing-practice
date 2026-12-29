@@ -2,9 +2,17 @@
 
 ## 当前状态
 
-**最后更新：** 2026-12-26 20:52
-**会话 ID：** 2026-12-26-unified-genre-order
-**当前功能：** feat-030 AI 实战与考情页按全站统一顺序展示分类，已交付
+**最后更新：** 2026-12-29 10:25
+**会话 ID：** 2026-12-29-template-draft-flashcards
+**当前功能：** feat-031 用户给题 → 套模板进套写 → 好词好句入闪卡，已交付
+
+## 本轮（10:05–10:25）套模板补充题与好词好句入库
+
+- [x] 四川 2022 介绍信范文改为套「推荐信 · 模板三 · 推荐物」，骨架 7/9 锚点按序命中讲义；题面解析修复「注意事项」被 `NOT_A_CONTENT_POINT` 误过滤（同步修复四川 2023、贵州 2024）；交卷后范文卡显示「套用模板」标签与中文解析
+- [x] 新增 `scripts/exam_essay_overrides.json` + `scripts/audit_exam_overrides.py`，真题范文审校改写不再直接改 `public/data/*.json`
+- [x] 按 AGENTS.md 新约定建 `scripts/genre_additions.json` + `extract_writing.py::apply_additions`：3 道用户题（Judy 志愿者回信 → 推荐信模板四；Mary 民间艺术展、Amy 口语互练 → 邀请信模板三/四），4 组共 22 条好词好句进 `/memorize` 闪卡
+- [x] `DraftSession` 默认模板改为 `essay.templateId`，避免新题退回第一套模板；`verify_ui.mjs` 新增「套写补充题」「好词好句闪卡」断言
+- [x] 验证：`./init.sh` 全绿（audit_data / audit_exam_genre / audit_exam_overrides / tsc / build 18/18 / verify_ui 全项 PASS）
 
 ## 本轮（20:45–20:52）分类顺序全站对齐
 

@@ -151,7 +151,9 @@ function DraftSession({
 }) {
   const essay = genre.essays.find((e) => e.promptId === prompt.id)!;
   const draftable = useMemo(() => genre.templates.filter((t) => buildDraft(genre, t.id, allGenres)), [genre, allGenres]);
-  const [tplId, setTplId] = useState<string>(draftable[0]?.id ?? essay.templateId);
+  const [tplId, setTplId] = useState<string>(
+    draftable.some((d) => d.id === essay.templateId) ? essay.templateId : (draftable[0]?.id ?? essay.templateId)
+  );
   const draft = useMemo(() => buildDraft(genre, tplId, allGenres), [genre, tplId, allGenres]);
   const template = genre.templates.find((t) => t.id === tplId) ?? genre.templates[0];
 

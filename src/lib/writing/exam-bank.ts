@@ -84,6 +84,9 @@ export interface ExamPrompt {
   essayParagraphs: string[];
   /** The paper's own explanation of how the outline maps onto the answer */
   analysis: string;
+  /** Handout template this audited model answer follows, when one is bound */
+  templateId?: string;
+  templateLabel?: string;
 }
 
 export interface ExamBank {

@@ -56,6 +56,9 @@ export interface PracticePrompt {
   genreId?: string;
   /** The paper's own model answer, for real-exam prompts that carry one */
   essayParagraphs?: string[];
+  /** Handout template binding + analysis for audited model answers */
+  templateLabel?: string;
+  analysis?: string;
 }
 
 export type GenreGroup = "letter" | "speech" | "notice" | "argument";

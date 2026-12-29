@@ -200,7 +200,8 @@
       "scenario": "假设你是李夏，请你用英文写一封信，邀请外教 Smith 教授参加你们班在“世界地球日”（4月22日）当天组织的登山活动，需要包括以下内容：",
       "requirements": [
         "活动目的；",
-        "活动时间和地点；"
+        "活动时间和地点；",
+        "注意事项。"
       ],
       "hints": [
         "World Earth Day 世界地球日",
@@ -233,7 +234,8 @@
       "scenario": "假设你是李夏，是第三十一届世界大学生运动会的一名志愿者，组委会安排你用英文为来自世界各地的运动员介绍四川一个知名景点,需要包括以下内容：",
       "requirements": [
         "景点介绍",
-        "推荐理由"
+        "推荐理由",
+        "注意事项"
       ],
       "hints": [
         "volunteer 志愿者",
@@ -248,14 +250,16 @@
       "source": "四川 2022 真题",
       "isSichuanReal": true,
       "essayParagraphs": [
-        "I am Li Xia, a volunteer for the 31st Summer Universiade. I am writing to recommend a famous scenic spot in Sichuan to you.",
-        "I highly recommend Jiuzhaigou Valley. It is a world natural heritage famous for its colorful lakes, spectacular waterfalls and beautiful forests. It is definitely a paradise for nature lovers. You will be deeply impressed by its breathtaking scenery and feel totally relaxed.",
-        "However, please pay attention to safety and take some warm clothes because the temperature varies greatly. Also, please protect the environment and don't throw rubbish everywhere.",
-        "I hope you will have a wonderful time here!",
+        "I am Li Xia, a volunteer for the 31st Summer Universiade. I am writing to recommend Jiuzhaigou Valley, a famous scenic spot in Sichuan, to you. I believe it is well worth your attention.",
+        "Jiuzhaigou Valley has many advantages. First of all, it is very beautiful, with colorful lakes and waterfalls. It can help you relax and enjoy amazing natural scenery. Besides, it is easy to reach from Chengdu. Many people who have visited it think highly of it. What’s more, it offers beautiful scenery in every season, which makes it even more attractive.",
+        "By the way, please take some warm clothes, as the temperature there changes greatly.",
+        "I am sure you will benefit a lot from it. I hope you will like it.",
         "Yours,",
         "Li Xia"
       ],
-      "analysis": "提纲第一条“景点介绍”落到范文第二段，点出九寨沟是世界自然遗产及其湖泊、瀑布等自然景观。第二条“推荐理由”落到范文第二段后半部分，写景色迷人、让人放松。第三条“注意事项”落到范文第三段，提醒注意安全、保暖和环保。书信格式方面，称呼 Dear friends 和开头 Welcome to Chengdu 已在题干中给出，正文直接接续介绍，结尾加上了落款 Yours, Li Xia。"
+      "analysis": "这篇严格套用讲义「推荐信 · 模板三 · 推荐物」，只换 ___ 槽位就能迁移到任何推荐物题目。第一段：先交代李夏的大运会志愿者身份，再套「I am writing to recommend ___ to you. I believe it is well worth your attention.」点出推荐对象，对应「景点介绍」。第二段：套「___ has many advantages. First of all, it is very ___. It can help you ___. Besides, it is ___. Many people who have ... think highly of it. What’s more, it offers ___, which makes it even more attractive.」，依次写湖泊瀑布、放松身心、交通便利、口碑与四季风光，对应「推荐理由」。注意评价句要随对象变化：景点用 visited it、书用 read it、产品用 tried it。第三段：补上原卷第三条「注意事项」，提醒温差大、带保暖衣物。结尾套「I am sure you will benefit a lot from it. I hope you will like it.」，加落款 Yours, Li Xia。换成书、电影或产品时，保留这些骨架句，只替换身份、推荐物与两三条优点即可。",
+      "templateId": "recommendation-3",
+      "templateLabel": "模板三 · 推荐物"
     },
     {
       "id": "exam-天津-2026",
@@ -3966,7 +3970,8 @@
       "scenario": "假定你是一个大学生李华，你的英国朋友 David 下个月将要来贵州旅游，想参观一些贵州知名的旅游景点。请你给 David 写一封邮件，推荐两个贵州的旅游景点并给出推荐的理由，词数 100 词左右，且文中不能出现真实的人名和校名。\n\n要求：",
       "requirements": [
         "表示欢迎；",
-        "介绍两个以上景点或两个项目；"
+        "介绍两个以上景点或两个项目；",
+        "注意事项。"
       ],
       "hints": [],
       "wordLimit": "100 词左右",

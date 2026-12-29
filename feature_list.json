@@ -302,6 +302,17 @@
       ],
       "status": "done",
       "evidence": "./init.sh 全绿：tsc 0 / build 18/18 / verify_ui PASS（考情条形图 17 根，高频=invitation/recommendation/notice；新增「AI 体裁顺序」= invitation,recommendation,notice,application,speech,suggestion,thanks,complaint,help,apology）；截图 .shots/ai-1280.png 与 .shots/patterns-1280.png 复核（2026-12-26）"
+    },
+    {
+      "id": "feat-031",
+      "name": "用户给题 → 套模板进套写 → 好词好句入闪卡（含 harness 约定）",
+      "description": "按 AGENTS.md 新增约定建立审校补充通道：scripts/genre_additions.json 声明场景模板/题/范文/好词好句，由 extract_writing.py 的 apply_additions 合并进 public/data/<genre>.json；真题范文改写走 scripts/exam_essay_overrides.json + audit_exam_overrides.py 骨架门禁。四川 2022 介绍信范文改为严格套「推荐信 · 模板三 · 推荐物」并修复题面漏第三条「注意事项」；补 3 道用户题（Judy 志愿者回信/介绍信模板四、Mary 民间艺术展/Amy 口语互练/邀请信模板三·四）并配 4 组共 22 条好词好句闪卡；DraftSession 默认绑定 essay.templateId。",
+      "dependencies": [
+        "feat-028",
+        "feat-021"
+      ],
+      "status": "done",
+      "evidence": "./init.sh 全绿：audit_data OK（templates=33 essays=30 prompts=34 vocab=193）/ audit_exam_genre OK / audit_exam_overrides OK（7/9 模板骨架锚点按序命中）/ tsc 0 / build 18/18 / verify_ui 全项 PASS：14 路由 + 考情条形图 + 真题练习入口 + 新增「套写补充题」（Judy 4 空/模板四、Mary 7 空/模板三、Amy 5 空/模板四）+ 新增「好词好句闪卡」（推荐信 2 组、邀请信 2 组）+ AI 体裁顺序（2026-12-29）"
     }
   ]
 }

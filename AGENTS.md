@@ -16,13 +16,23 @@ Next.js 15 + React 19 + Tailwind 4 站点。**两处部署，同时维护**：
 
 ## 硬不变式（本项目真实踩过，违反即返工）
 
-1. **英文内容禁止手抄。** 模板/范文/词库只能由 `scripts/genres/*.py` 声明切分、`npm run extract` 从 `docx/` 逐字生成到 `public/data/*.json`，随后跑 `python scripts/audit_data.py`。手写英文曾直接抄错讲义原文。
+1. **英文内容禁止手抄。** 模板/范文/词库只能由 `scripts/genres/*.py` 声明切分、`npm run extract` 从 `docx/` 逐字生成到 `public/data/*.json`，随后跑 `python scripts/audit_data.py`。手写英文曾直接抄错讲义原文。讲义外的审校补充（用户给题、套模板范文、好词好句）集中放 `scripts/genre_additions.json`，真题范文改写放 `scripts/exam_essay_overrides.json`，两者都由同一提取管线生成并受门禁校验，不许直接改 `public/data/*.json`。
 2. **一个文件改完就验证。** 每次编辑 `.ts/.tsx/.py` 后立刻 `npx tsc --noEmit -p tsconfig.json`（Python 用 `python -m py_compile`）。禁止连续堆叠多个未验证文件——本仓库历史上有 4 次因一次性写长文件产生非法语法而全部重写。
 3. **界面改动必须有浏览器证据。** 类型检查和 `next build` 都通过时，页面仍可能因运行时问题完全卡死（曾发生 `cycle = 0` 使 `while` 循环锁死主线程的 P0）。声称界面前必须跑 `node scripts/verify_ui.mjs`，或给出人工截图。
 4. **先停服务再构建。** `next build` 会改写 `.next`，运行中的 `next start` 会继续引用旧 chunk 名，导致整站 `ChunkLoadError`。顺序固定：停服务 → build → start。
 5. **`docx/` 只是素材。** `tsconfig.json` 已 `exclude: ["docx"]`；往仓库里放参考项目时不要放进 `src/`，也不要依赖它参与编译。
 6. **一次一个功能**，完成门槛必须带证据写入 `feature_list.json`。
 7. **做完直接推送，不用问。** 验证全绿 → 更新 `progress.md` / `feature_list.json` → `git commit` → `git push origin main`，一步做完再回报。**不要**在结尾问「要不要我推送」或等用户点头。只有三种情况先停下来问：验证没过、要删/改用户已有内容、要动凭证或付费资源。
+
+## 用户给题时的约定：套写 → 好词好句入库
+
+用户直接发来一篇作文题时，按下面三步一次做完，不要只回一段范文：
+
+1. **自行套用对应应用文模板写出范文。** 先判类型（介绍信归入「推荐信（介绍信）」）；若讲义现有模板不贴合题意，在 `scripts/genre_additions.json` 为对应文体新增场景模板 + 中文翻译 + 逐行对齐的范文。模板固定文字必须与范文逐字对齐，保证 `buildDraft` 能出题。
+2. **放进「套写」标签页内。** 补充题的 `prompt` / `essay` / `template` 由 `scripts/extract_writing.py` 的 `apply_additions` 合并进 `public/data/<genre>.json`，`/draft` 里按文体即可选到并完成点选填空；`DraftSession` 默认绑定 `essay.templateId`，不要退回第一套模板。
+3. **把作文里的好词好句放进「背模板」的好词好句卡。** 从新范文挑 4–6 条可迁移的句子（配中文翻译）写入同一 entry 的 `phraseGroups`，组名标明题目来源；`/memorize` 的闪卡自动出现新组，按 `genre:groupIndex:itemIndex` 存掌握状态，追加在末尾不影响旧记录。
+
+配套门禁：`python scripts/audit_data.py` 校验补充模板/题/词组都已生成且 EN/ZH 完整；真题范文的人工审校改写走 `scripts/exam_essay_overrides.json` + `python scripts/audit_exam_overrides.py`，要求骨架句逐字命中讲义模板。新增题目一律标注「用户补充题」，不冒充真题；`verify_ui.mjs` 要断言新题在 `/draft` 可选且空位数正确。
 
 ## 验证命令
 

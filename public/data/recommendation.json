@@ -25,7 +25,8 @@
       "一定要在第一段说明信件类型",
       "开头必须有顶格的称呼，结尾必须有署名",
       "推荐“人”和推荐“物”是不同模板，审题先分清",
-      "推荐人时注意 he/she/his/her 全文一致"
+      "推荐人时注意 he/she/his/her 全文一致",
+      "若只是回复朋友介绍一次活动或经历、谈感受，用模板四 · 介绍信（经历分享），不要硬套推荐模板"
     ],
     "examHistory": [
       "江西 2023：好友 Jason 五一来中国玩，推荐光明酒店",
@@ -215,6 +216,79 @@
         }
       ],
       "id": "recommendation-3"
+    },
+    {
+      "name": "模板四 · 介绍信（经历分享）",
+      "when": "回信向朋友介绍一次活动/经历，并谈个人感受（不推荐人或物）",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear Judy,",
+              "zh": "亲爱的朱迪："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "回应来信 + 点明要介绍的事",
+          "lines": [
+            {
+              "en": "I am glad to hear from you. You asked about my volunteer work last week, and I am writing to tell you something about it.",
+              "zh": "很高兴收到你的来信。你问起我上周做的志愿活动，我写信来跟你讲讲这件事。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "经历介绍：时间地点 + 具体做了什么 + 感受",
+          "lines": [
+            {
+              "en": "Last Saturday, I worked as a volunteer at ______（地点/活动）.",
+              "zh": "上周六，我在______（地点/活动）做志愿者。"
+            },
+            {
+              "en": "First, I ______（具体工作 1）.",
+              "zh": "首先，我______（具体工作 1）。"
+            },
+            {
+              "en": "Then I ______（具体工作 2）. Although I was tired, I felt proud and happy when ______（结果/收获）.",
+              "zh": "然后我______（具体工作 2）。虽然很累，但当______（结果/收获）时，我感到既自豪又开心。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "总结收获 + 期待回信",
+          "lines": [
+            {
+              "en": "This experience taught me a lot. I hope you can also have a chance to join next time.",
+              "zh": "这次经历让我收获很多。希望下次你也有机会一起来。"
+            },
+            {
+              "en": "Looking forward to your reply.",
+              "zh": "期待你的回信。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Yours,",
+              "zh": "你的，"
+            },
+            {
+              "en": "Li Ming",
+              "zh": "李明"
+            }
+          ]
+        }
+      ],
+      "id": "recommendation-4"
     }
   ],
   "essays": [
@@ -305,6 +379,48 @@
         {
           "en": "Li Hua",
           "zh": "李华"
+        }
+      ]
+    },
+    {
+      "promptId": "custom-judy-volunteer",
+      "templateId": "recommendation-4",
+      "paragraphs": [
+        {
+          "en": "Dear Judy,",
+          "zh": "亲爱的朱迪："
+        },
+        {
+          "en": "I am glad to hear from you. You asked about my volunteer work last week, and I am writing to tell you something about it.",
+          "zh": "很高兴收到你的来信。你问起我上周做的志愿活动，我写信来跟你讲讲这件事。"
+        },
+        {
+          "en": "Last Saturday, I worked as a volunteer at a community center near my school.",
+          "zh": "上周六，我在学校附近的一家社区服务中心做志愿者。"
+        },
+        {
+          "en": "First, I helped clean up the reading room and put the books in order.",
+          "zh": "首先，我帮忙打扫了阅览室，把书整理得井井有条。"
+        },
+        {
+          "en": "Then I spent the afternoon teaching some elderly people how to use smartphones. Although I was tired, I felt proud and happy when they thanked me with big smiles.",
+          "zh": "然后我花了一个下午教几位老人使用智能手机。虽然很累，但当我看到他们笑容满面地向我道谢时，心里既自豪又开心。"
+        },
+        {
+          "en": "This experience taught me a lot. I hope you can also have a chance to join next time.",
+          "zh": "这次经历让我收获很多。希望下次你也有机会一起来。"
+        },
+        {
+          "en": "Looking forward to your reply.",
+          "zh": "期待你的回信。"
+        },
+        {
+          "en": "Yours,",
+          "zh": "你的，"
+        },
+        {
+          "en": "Li Ming",
+          "zh": "李明"
         }
       ]
     }
@@ -468,6 +584,60 @@
           "zh": "完善的交通"
         }
       ]
+    },
+    {
+      "title": "好词好句 · 四川2022推荐景点",
+      "items": [
+        {
+          "en": "I am writing to recommend Jiuzhaigou Valley, a famous scenic spot in Sichuan, to you. I believe it is well worth your attention.",
+          "zh": "我写信向你推荐四川的著名景区九寨沟。我相信它非常值得你关注。"
+        },
+        {
+          "en": "Jiuzhaigou Valley has many advantages. First of all, it is very beautiful, with colorful lakes and waterfalls.",
+          "zh": "九寨沟有诸多优点。首先，它景色优美，拥有五彩斑斓的湖泊与瀑布。"
+        },
+        {
+          "en": "It can help you relax and enjoy amazing natural scenery.",
+          "zh": "它能帮你放松身心，欣赏令人惊叹的自然风光。"
+        },
+        {
+          "en": "Many people who have visited it think highly of it.",
+          "zh": "许多去过那里的人都对它评价颇高。"
+        },
+        {
+          "en": "What’s more, it offers beautiful scenery in every season, which makes it even more attractive.",
+          "zh": "而且，它四季皆有美景，这让它更具吸引力。"
+        },
+        {
+          "en": "I am sure you will benefit a lot from it.",
+          "zh": "我相信你定能从中获益良多。"
+        }
+      ]
+    },
+    {
+      "title": "好词好句 · 志愿者经历回信",
+      "items": [
+        {
+          "en": "I am glad to hear from you. You asked about my volunteer work last week, and I am writing to tell you something about it.",
+          "zh": "很高兴收到你的来信。你问起我上周做的志愿活动，我写信来跟你讲讲这件事。"
+        },
+        {
+          "en": "First, I helped clean up the reading room and put the books in order.",
+          "zh": "首先，我帮忙打扫了阅览室，把书整理得井井有条。"
+        },
+        {
+          "en": "Although I was tired, I felt proud and happy when they thanked me with big smiles.",
+          "zh": "虽然很累，但看到他们笑容满面地向我道谢时，我感到既自豪又开心。"
+        },
+        {
+          "en": "This experience taught me a lot.",
+          "zh": "这次经历让我收获很多。"
+        },
+        {
+          "en": "Looking forward to your reply.",
+          "zh": "期待你的回信。"
+        }
+      ]
     }
   ],
   "prompts": [
@@ -510,6 +680,20 @@
         "推荐理由"
       ],
       "wordLimit": "不少于 100 词",
+      "hasEssay": true
+    },
+    {
+      "id": "custom-judy-volunteer",
+      "source": "用户补充题",
+      "isSichuanReal": false,
+      "title": "介绍信：回信分享志愿者经历",
+      "scenario": "Directions: For this part you are required to write an essay based on the following information given in Chinese. Remember to write your letter in the space given on the Answer Sheet.\n假设你是李明，你的美国朋友Judy看了你的朋友圈后发来邮件，对你上周去做志愿者的经历很感兴趣。请你写一封回信, 词数不少于100，内容包括:\n（1） 分享志愿者经历;\n（2） 表达个人感受。",
+      "requirements": [
+        "分享志愿者经历",
+        "表达个人感受"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hints": [],
       "hasEssay": true
     }
   ]

@@ -28,6 +28,7 @@ import re
 
 _HERE = pathlib.Path(__file__).resolve().parent
 REVIEWED_FILE = _HERE / "exam_reviewed.json"
+ESSAY_OVERRIDES_FILE = _HERE / "exam_essay_overrides.json"
 
 # The 10 practical genres, in the display order used across the site.
 # 介绍信 is folded into 推荐信 (shown as 推荐信（介绍信）), so there is no 11th bar.
@@ -47,6 +48,21 @@ def load_reviewed() -> dict[str, dict]:
         return {}
     rows = json.loads(REVIEWED_FILE.read_text(encoding="utf-8"))
     return {r["id"]: r for r in rows}
+
+
+def load_essay_overrides() -> dict[str, dict]:
+    """task id -> hand-reviewed model-answer override.
+
+    The exam bank keeps each paper's verbatim model answer. For a paper whose
+    answer does not follow the handout template the course actually teaches,
+    exam_essay_overrides.json records an audited replacement plus its template
+    binding and Chinese analysis. Both the prompt builder and the audit read
+    this one file so data and validation can never drift apart.
+    """
+    if not ESSAY_OVERRIDES_FILE.exists():
+        return {}
+    rows = json.loads(ESSAY_OVERRIDES_FILE.read_text(encoding="utf-8"))
+    return {r["id"]: r for r in rows["overrides"]}
 
 
 def reviewed_genre(task_id: str, reviewed: dict[str, dict]) -> tuple[str, str]:
@@ -371,7 +387,9 @@ def build_title(genre: str, prompt: str) -> str:
 
 
 # A requirement line that is a writing instruction rather than a content point.
-NOT_A_CONTENT_POINT = re.compile(r"^(字数|词数|可以适当|适当增加|请适当|行文|不得|注意|请注意|请用|格式|必须)")
+# "注意事项" IS a numbered content point in several real papers (四川 2022/2023,
+# 贵州 2024), so only bare "注意：" / "请注意" may be dropped here.
+NOT_A_CONTENT_POINT = re.compile(r"^(字数|词数|可以适当|适当增加|请适当|行文|不得|注意[:：]|请注意|请用|格式|必须)")
 
 
 def split_task(t: dict) -> dict:
