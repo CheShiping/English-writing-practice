@@ -379,9 +379,16 @@ await wait(300);
 if (!(await clickCard("中英口语互练搭档")).clicked) addonIssues.push("Amy 口语搭档题卡片未找到");
 const amy = await inspectSession("模板四 · 邀请结伴互练", "0 \\/ 5", "Amy");
 if (!amy.scenario || !amy.templateActive || !amy.blanksOk) addonIssues.push(`Amy 题套写不符: ${JSON.stringify(amy)}`);
+
+await evalJson(`(() => { const b = [...document.querySelectorAll('button')].find((x) => x.innerText.includes('换一道题')); b?.click(); return '1'; })()`);
+await wait(300);
+if (!(await switchGenre("申请信")).switched) addonIssues.push("申请信按钮未找到");
+if (!(await clickCard("爱心读书员")).clicked) addonIssues.push("王林爱心读书员题卡片未找到");
+const wang = await inspectSession("模板三 · 申请加入读书/文化社团", "0 \\/ 4", "Wang Lin");
+if (!wang.scenario || !wang.templateActive || !wang.blanksOk) addonIssues.push(`王林题套写不符: ${JSON.stringify(wang)}`);
 if (consoleErrors.length) addonIssues.push(`console errors: ${consoleErrors[0]}`);
 if (addonIssues.length) broken += 1;
-console.log(`${addonIssues.length ? "FAIL" : "PASS"}  套写补充题  Judy=${judy.blanksOk} Mary=${mary.blanksOk} Amy=${amy.blanksOk}${addonIssues.length ? "  → " + addonIssues.join(" | ") : ""}`);
+console.log(`${addonIssues.length ? "FAIL" : "PASS"}  套写补充题  Judy=${judy.blanksOk} Mary=${mary.blanksOk} Amy=${amy.blanksOk} Wang=${wang.blanksOk}${addonIssues.length ? "  → " + addonIssues.join(" | ") : ""}`);
 
 // ---- 背模板 · 好词好句闪卡：补充题产出的词组必须可见 ----
 consoleErrors.length = 0;
@@ -395,13 +402,15 @@ const flashGroups = async (genre) => {
 };
 const recFlash = await flashGroups("recommendation");
 const invFlash = await flashGroups("invitation");
+const appFlash = await flashGroups("application");
 const flashOk = recFlash.includes("好词好句 · 四川2022推荐景点")
   && recFlash.includes("好词好句 · 志愿者经历回信")
   && invFlash.includes("好词好句 · 民间艺术展邀请")
   && invFlash.includes("好词好句 · 口语互练邀请")
+  && appFlash.includes("好词好句 · 爱心读书员申请")
   && !consoleErrors.length;
 if (!flashOk) broken += 1;
-console.log(`${flashOk ? "PASS" : "FAIL"}  好词好句闪卡  推荐信=${recFlash.length}组 邀请信=${invFlash.length}组${flashOk ? "" : "  → " + JSON.stringify({ recFlash, invFlash })}`);
+console.log(`${flashOk ? "PASS" : "FAIL"}  好词好句闪卡  推荐信=${recFlash.length}组 邀请信=${invFlash.length}组 申请信=${appFlash.length}组${flashOk ? "" : "  → " + JSON.stringify({ recFlash, invFlash, appFlash })}`);
 
 // AI 实战: genre chips follow the same canonical order as 考情 / 模拟实战 / 首页轨道.
 await send("Page.navigate", { url: `${BASE}/ai` });

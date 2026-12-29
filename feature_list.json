@@ -323,6 +323,16 @@
       ],
       "status": "done",
       "evidence": "./init.sh 全绿：audit_exam_genre OK（19 题无重无漏）/ tsc 0 / build 18/18 / verify_ui 全项 PASS，考情条形图断言新增「考情总结=6组/最高景点5道」（含 5 道首组与 4 条优先级）；卡片含分组条形、数量、题目依据与怎么准备（2026-12-29）"
+    },
+    {
+      "id": "feat-033",
+      "name": "用户补充题 35：爱心读书员申请信（模板套写 + 好词好句）",
+      "description": "按 AGENTS.md 约定把王林申请爱心读书员一题套「申请信 · 模板三 · 申请加入读书/文化社团」写入 genre_additions.json，覆盖申请理由与阅读计划两个要点（正文约 102 词，沿用题目给定开头结尾）；4 个精准空位进 /draft 套写，6 条好词好句进 /memorize 闪卡「好词好句 · 爱心读书员申请」。",
+      "dependencies": [
+        "feat-031"
+      ],
+      "status": "done",
+      "evidence": "./init.sh 全绿：audit_data OK（templates=34 essays=31 prompts=35 vocab=199）/ tsc 0 / build 18/18 / verify_ui 全项 PASS，套写补充题断言新增 Wang=true（模板三、0/4 空位）且好词好句闪卡申请信=1组（2026-12-29）"
     }
   ]
 }

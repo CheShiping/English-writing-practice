@@ -156,6 +156,83 @@
         }
       ],
       "id": "application-2"
+    },
+    {
+      "name": "模板三 · 申请加入读书/文化社团",
+      "when": "申请成为读书会、文化社团成员，需写申请理由与阅读/学习计划",
+      "paragraphs": [
+        {
+          "role": "salutation",
+          "label": "称呼",
+          "lines": [
+            {
+              "en": "Dear Miss Chen,",
+              "zh": "亲爱的陈老师："
+            }
+          ]
+        },
+        {
+          "role": "purpose",
+          "label": "自我介绍 + 表明申请意向（题目已给开头）",
+          "lines": [
+            {
+              "en": "I am Wang Lin. I’m writing to apply to be a member of the reading club.",
+              "zh": "我是王林。我写信申请成为读书俱乐部的一员。"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "label": "申请理由 + 阅读内容与原因",
+          "lines": [
+            {
+              "en": "I would love to join you because ______（理由 1）.",
+              "zh": "我很想加入你们，因为______（理由 1）。"
+            },
+            {
+              "en": "Besides, ______（理由 2）.",
+              "zh": "此外，______（理由 2）。"
+            },
+            {
+              "en": "If I am accepted, I plan to read ______（阅读内容）.",
+              "zh": "如果有幸被录取，我打算阅读______（阅读内容）。"
+            },
+            {
+              "en": "The reason is that ______（原因）.",
+              "zh": "原因是______（原因）。"
+            }
+          ]
+        },
+        {
+          "role": "closing",
+          "label": "分享与参与承诺 + 期待回复（题目已给结尾）",
+          "lines": [
+            {
+              "en": "I hope to share what I read with other members and help more people enjoy the beauty of Chinese culture. I am also willing to take part in the club’s weekly reading activities.",
+              "zh": "我希望和其他成员分享读后感，帮助更多人感受中华文化之美。我也愿意参加俱乐部每周的阅读活动。"
+            },
+            {
+              "en": "Looking forward to your early reply.",
+              "zh": "期待您早日回复。"
+            }
+          ]
+        },
+        {
+          "role": "sign-off",
+          "label": "落款",
+          "lines": [
+            {
+              "en": "Yours,",
+              "zh": "您的，"
+            },
+            {
+              "en": "Wang Lin",
+              "zh": "王林"
+            }
+          ]
+        }
+      ],
+      "id": "application-3"
     }
   ],
   "essays": [
@@ -218,6 +295,52 @@
           "zh": "李华"
         }
       ]
+    },
+    {
+      "promptId": "custom-wanglin-reading-club",
+      "templateId": "application-3",
+      "paragraphs": [
+        {
+          "en": "Dear Miss Chen,",
+          "zh": "亲爱的陈老师："
+        },
+        {
+          "en": "I am Wang Lin. I’m writing to apply to be a member of the reading club.",
+          "zh": "我是王林。我写信申请成为读书俱乐部的一员。"
+        },
+        {
+          "en": "I would love to join you because I have been crazy about Chinese poems since I was little.",
+          "zh": "我很想加入你们，因为我从小就特别喜欢中国诗词。"
+        },
+        {
+          "en": "Besides, I hope to share wonderful Chinese stories with more people and help spread our traditional culture.",
+          "zh": "此外，我希望把精彩的中国故事分享给更多人，帮助传播我们的传统文化。"
+        },
+        {
+          "en": "If I am accepted, I plan to read Tang poems and classical Chinese stories.",
+          "zh": "如果有幸被录取，我打算阅读唐诗和中国古典故事。"
+        },
+        {
+          "en": "The reason is that they are short but full of beauty and wisdom, so they are easy to share with readers of different ages.",
+          "zh": "原因是它们篇幅短小，却充满美感与智慧，便于分享给不同年龄的读者。"
+        },
+        {
+          "en": "I hope to share what I read with other members and help more people enjoy the beauty of Chinese culture. I am also willing to take part in the club’s weekly reading activities.",
+          "zh": "我希望和其他成员分享读后感，帮助更多人感受中华文化之美。我也愿意参加俱乐部每周的阅读活动。"
+        },
+        {
+          "en": "Looking forward to your early reply.",
+          "zh": "期待您早日回复。"
+        },
+        {
+          "en": "Yours,",
+          "zh": "您的，"
+        },
+        {
+          "en": "Wang Lin",
+          "zh": "王林"
+        }
+      ]
     }
   ],
   "phraseGroups": [
@@ -269,6 +392,35 @@
           "zh": "责任心强"
         }
       ]
+    },
+    {
+      "title": "好词好句 · 爱心读书员申请",
+      "items": [
+        {
+          "en": "I am Wang Lin. I’m writing to apply to be a member of the reading club.",
+          "zh": "我是王林。我写信申请成为读书俱乐部的一员。"
+        },
+        {
+          "en": "I would love to join you because I have been crazy about Chinese poems since I was little.",
+          "zh": "我很想加入你们，因为我从小就特别喜欢中国诗词。"
+        },
+        {
+          "en": "Besides, I hope to share wonderful Chinese stories with more people and help spread our traditional culture.",
+          "zh": "此外，我希望把精彩的中国故事分享给更多人，帮助传播我们的传统文化。"
+        },
+        {
+          "en": "If I am accepted, I plan to read Tang poems and classical Chinese stories.",
+          "zh": "如果有幸被录取，我打算阅读唐诗和中国古典故事。"
+        },
+        {
+          "en": "The reason is that they are short but full of beauty and wisdom, so they are easy to share with readers of different ages.",
+          "zh": "原因是它们篇幅短小，却充满美感与智慧，便于分享给不同年龄的读者。"
+        },
+        {
+          "en": "I am also willing to take part in the club’s weekly reading activities.",
+          "zh": "我也愿意参加俱乐部每周的阅读活动。"
+        }
+      ]
     }
   ],
   "prompts": [
@@ -301,6 +453,20 @@
         "承诺履职尽责"
       ],
       "wordLimit": "100 词左右（开头和结尾已给出，不计入总词数）",
+      "hasEssay": true
+    },
+    {
+      "id": "custom-wanglin-reading-club",
+      "source": "用户补充题 35",
+      "isSichuanReal": false,
+      "title": "申请信：爱心读书员",
+      "scenario": "Directions: This part is to test your writing ability. You are required to complete the article according to the following information given below.\n学校的读书俱乐部正在征集爱心读书员，希望通过此活动，共赏优美的中国诗词，分享精彩的中国故事，弘扬中国传统文化。假如你是王林，请你根据以下要点和要求，给活动负责人Miss Chen写一份英语申请书。\n要点：\n（1）说出自己想成为爱心读书员的理由；\n（2）介绍自己打算阅读的内容并阐述原因。\n要求：\n（1）词数：不少于90个词；\n（2）开头和结尾已给出，不计入总词数。\nDear Miss Chen,\nI am Wang Lin. I’m writing to apply to be a member of the reading club.\nLooking forward to your early reply.\nYours,\nWang Lin",
+      "requirements": [
+        "说出自己想成为爱心读书员的理由",
+        "介绍自己打算阅读的内容并阐述原因"
+      ],
+      "wordLimit": "不少于 90 词",
+      "givenOpening": "Dear Miss Chen, I am Wang Lin. I’m writing to apply to be a member of the reading club.",
       "hasEssay": true
     }
   ]
