@@ -344,6 +344,17 @@
       ],
       "status": "done",
       "evidence": "./init.sh 全绿：audit_data OK（templates=30 essays=32 prompts=36 vocab=204）/ audit_exam_genre OK / audit_exam_overrides OK / tsc 0 / build 18/18 / verify_ui 全项 PASS：套写补充题 Judy=6空/推荐物、Mary=8空/万能邀请、Amy=8空/万能邀请、Wang=4空/社团俱乐部公司、Li=3空/志愿者求职，且模板数量断言推荐信3/邀请信2/申请信2（无自创模板）；好词好句闪卡推荐信2组、邀请信2组、申请信2组（2026-12-29）"
+    },
+    {
+      "id": "feat-035",
+      "name": "模拟实战改用 AI 评分（四川细则 25 分制）+ 绿/红点评 + 选句 AI 优化",
+      "description": "按四川省普通专升本《大学英语》作文评分细则五档（14/11/8/5/2 分，加减分与每少 10 词扣 1 分）折算 25 分制：扩展 SYSTEM_GRADE/buildGradeMessages 与 gradeEssay 返回 rubricLevel/rubricScore/score/breakdown/highlights；GradeResult 类型和 RUBRIC_TO_25 移到共享 types.ts 避免服务端依赖进客户端包。/mock 交卷后自动 AI 评分，AiGradePanel 展示得分/25、档位与换算、格式/内容/表达/语言四维、亮点标绿、问题标红并附建议、要点命中表；自评清单折叠保留。SentenceOptimizer 支持选中任意句点「AI 优化选中句」调 /api/ai/polish（扩展/化简/地道）并可替换回作文。未配置模型时先查 /api/ai/health 并优雅降级。",
+      "dependencies": [
+        "feat-016",
+        "feat-004"
+      ],
+      "status": "done",
+      "evidence": "./init.sh 6/6 全绿：audit_data / audit_exam_genre / audit_exam_overrides / tsc 0 / build 18/18 / verify_ui 全项 PASS（新增「模拟实战 AI 评分」评分区与选句优化入口断言）/ verify_mock_grade PASS（mock 模型真实浏览器：20/25、亮点绿、问题红、提分建议、选句 AI 优化结果全部可见）；mock-llm + jiti 跑通 gradeEssay/polishEssay 新字段解析（2026-12-29）"
     }
   ]
 }

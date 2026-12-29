@@ -58,7 +58,7 @@ if [ "$SKIP_BROWSER" = "1" ]; then
   exit 0
 fi
 
-echo "=== 5/5 浏览器烟测（真实渲染：控制台报错 / 横向溢出 / 关键内容 / 两排应用文） ==="
+echo "=== 5/6 浏览器烟测（真实渲染：控制台报错 / 横向溢出 / 关键内容 / 两排应用文） ==="
 npx next start -p "$PORT" >/dev/null 2>&1 &
 SERVER_PID=$!
 trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
@@ -68,6 +68,10 @@ for _ in $(seq 1 30); do
 done
 
 node scripts/verify_ui.mjs
+
+echo
+echo "=== 6/6 浏览器 · AI 评分与选句优化（mock 模型） ==="
+node scripts/verify_mock_grade.mjs
 
 echo
 echo "=== 验证通过 ==="

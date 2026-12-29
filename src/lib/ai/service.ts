@@ -22,9 +22,10 @@ import {
   buildStructureMessages,
 } from "./prompts";
 import type { ExamGenreStat, ExamPrompt } from "@/lib/writing/exam-bank";
-import type { PolishKind } from "./types";
+import type { GradeHighlight, GradeHighlightTone, GradePoint, GradeResult, PointStatus, PolishKind } from "./types";
 
-export type PointStatus = "hit" | "partial" | "miss";
+export type { GradeHighlight, GradeHighlightTone, GradePoint, GradeResult, PointStatus } from "./types";
+export { RUBRIC_TO_25 } from "./types";
 
 export interface GeneratedTask {
   id: string;
@@ -42,20 +43,6 @@ export interface GeneratedTask {
   referenceAnswer: string;
   source: "ai";
   createdAt: number;
-}
-
-export interface GradePoint {
-  point: string;
-  status: PointStatus;
-  comment: string;
-}
-
-export interface GradeResult {
-  score: number;
-  verdict: string;
-  points: GradePoint[];
-  missed: string[];
-  suggest: string;
 }
 
 export interface PolishVariant {
@@ -215,10 +202,14 @@ export async function gradeEssay(opts: {
 
   const parsed = extractJson(raw) as {
     score?: number;
+    rubricLevel?: number;
+    rubricScore?: number;
     verdict?: string;
     points?: { point?: string; status?: string; comment?: string }[];
     missed?: string[];
     suggest?: string;
+    breakdown?: { format?: string; content?: string; expression?: string; language?: string };
+    highlights?: { tone?: string; quote?: string; comment?: string; suggestion?: string }[];
   };
 
   const points = (parsed.points ?? [])
@@ -239,15 +230,43 @@ export async function gradeEssay(opts: {
       : { point: kp, status: "miss" as PointStatus, comment: "" };
   });
 
-  const score = Math.max(0, Math.min(25, Math.round(Number(parsed.score ?? 0))));
+  const rubricLevel = Math.max(1, Math.min(5, Math.round(Number(parsed.rubricLevel ?? 3))));
+  const rubricScore = Math.max(
+    0,
+    Math.min(15, Math.round(Number(parsed.rubricScore ?? (14 - (rubricLevel - 1) * 3)))),
+  );
+  const score = Math.max(
+    0,
+    Math.min(25, Math.round(Number(parsed.score ?? (rubricScore * 25) / 14))),
+  );
   const missed = aligned.filter((p) => p.status !== "hit").map((p) => p.point);
+  const highlights: GradeHighlight[] = (parsed.highlights ?? [])
+    .map((h) => ({
+      tone: (h.tone === "good" ? "good" : "bad") as GradeHighlightTone,
+      quote: clamp(h.quote ?? "", 140),
+      comment: clamp(h.comment ?? "", 100),
+      suggestion: h.tone === "bad" ? clamp(h.suggestion ?? "", 140) : undefined,
+    }))
+    .filter((h) => h.quote && h.comment);
+  const breakdown = parsed.breakdown
+    ? {
+        format: clamp(parsed.breakdown.format ?? "", 60),
+        content: clamp(parsed.breakdown.content ?? "", 60),
+        expression: clamp(parsed.breakdown.expression ?? "", 60),
+        language: clamp(parsed.breakdown.language ?? "", 60),
+      }
+    : undefined;
 
   return {
     score,
     verdict: clamp(parsed.verdict ?? "", 80),
     points: aligned,
     missed,
-    suggest: clamp(parsed.suggest ?? "", 120),
+    suggest: clamp(parsed.suggest ?? "", 160),
+    rubricLevel,
+    rubricScore,
+    breakdown,
+    highlights,
   };
 }
 

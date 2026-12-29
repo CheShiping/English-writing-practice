@@ -1,12 +1,17 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { AlertTriangle, Check, Clock, FilePen, History, Library, RotateCcw, Send, X } from "lucide-react";
+import { AlertTriangle, Check, Clock, FilePen, History, Library, Loader2, RotateCcw, Send, Sparkles, X } from "lucide-react";
 import { GenreSwitcher } from "@/components/writing/genre-switcher";
 import { GenreIconBadge } from "@/components/writing/genre-icon";
 import { Loading, PageHead } from "@/components/writing/page-head";
 import { AiPolishPanel } from "@/components/writing/ai-polish-panel";
+import { AiGradePanel } from "@/components/writing/ai-grade-panel";
+import { SentenceOptimizer } from "@/components/writing/sentence-optimizer";
+import { postJson } from "@/lib/ai/api";
+import type { GradeResult } from "@/lib/ai/types";
 import { Button } from "@/components/ui/button";
 import { BASE_PATH, fetchMany, GENRE_ORDER, countWords, dataUrl, splitParagraphs } from "@/lib/writing";
 import {
@@ -16,7 +21,7 @@ import {
   fetchExamBank,
   type ExamPrompt,
 } from "@/lib/writing/exam-bank";
-import { STORAGE_KEYS, usePersistentState } from "@/lib/storage";
+import { STORAGE_KEYS, readStorage, usePersistentState } from "@/lib/storage";
 import type { GenreData, GenreId, PracticePrompt } from "@/lib/writing";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -58,6 +63,8 @@ export interface MockRecord {
   /** Optional handout template binding + analysis for audited model answers */
   templateLabel?: string;
   analysis?: string;
+  /** 25-point AI grading under the Sichuan rubric */
+  aiGrade?: GradeResult;
 }
 
 /** A real-exam task, reshaped into the same shape the writer consumes. */
@@ -380,6 +387,7 @@ function MockPageBody() {
             ) : reviewing ? (
                 <ReviewView
                     record={records.find((r) => r.id === reviewing)!}
+                    prompt={prompt}
                     onChange={(patch) => updateRecord(reviewing, patch)}
                     onClose={() => { setReviewing(null); setStage("pick"); }}
                 />
@@ -502,8 +510,21 @@ function Writer({ genreId, prompt, onAbort, onSubmit }: { genreId: string; promp
     );
 }
 
-function ReviewView({ record, onChange, onClose }: { record: MockRecord; onChange: (p: Partial<MockRecord>) => void; onClose: () => void }) {
+function ReviewView({
+    record,
+    prompt,
+    onChange,
+    onClose,
+}: {
+    record: MockRecord;
+    prompt: PracticePrompt | null;
+    onChange: (p: Partial<MockRecord>) => void;
+    onClose: () => void;
+}) {
     const [showEssay, setShowEssay] = useState(false);
+    const [showChecklist, setShowChecklist] = useState(!record.aiGrade);
+    const [grading, setGrading] = useState(false);
+    const [gradeError, setGradeError] = useState("");
     const passCount = record.pass.filter(Boolean).length;
     const highCount = record.high.filter(Boolean).length;
     const passed = passCount === CHECKLIST_PASS.length;
@@ -514,14 +535,90 @@ function ReviewView({ record, onChange, onClose }: { record: MockRecord; onChang
         onChange({ [kind]: arr });
     };
 
+    const runGrade = async () => {
+        if (!record.text.trim()) return;
+        setGrading(true);
+        setGradeError("");
+        try {
+            const provider = readStorage<{ baseUrl?: string; model?: string; apiKey?: string }>(
+                STORAGE_KEYS.aiProvider,
+                {},
+            );
+            if (!(provider.baseUrl && provider.apiKey)) {
+                const health = await fetch(`${BASE_PATH}/api/ai/health`)
+                    .then((r) => r.json())
+                    .catch(() => null);
+                if (!health?.data?.configured) {
+                    setGradeError("尚未配置模型服务");
+                    return;
+                }
+            }
+            const result = await postJson<GradeResult>("/api/ai/grade", {
+                title: prompt?.title ?? record.title,
+                scenario: prompt?.scenario ?? "",
+                keyPoints: prompt?.requirements?.length ? prompt.requirements : ["要点完整", "格式正确", "语言通顺"],
+                givenOpening: prompt?.givenOpening,
+                wordLimit: prompt?.wordLimit,
+                userAnswer: record.text,
+                provider: provider.baseUrl || provider.model || provider.apiKey ? provider : undefined,
+            });
+            onChange({ aiGrade: result });
+            setShowChecklist(false);
+        } catch (e) {
+            setGradeError(e instanceof Error ? e.message : "AI 评分失败");
+        } finally {
+            setGrading(false);
+        }
+    };
+
+    useEffect(() => {
+        if (!record.aiGrade && record.text.trim()) runGrade();
+        // Auto-grade once when opening the review; manual retry is available below.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [record.id]);
+
     return (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.2fr]">
-            <div className="surface p-5">
-                <h2 className="text-lg font-black">自评 · {record.title}</h2>
-                <p className="mt-1 text-xs text-muted-foreground">{record.source} · {record.words} 词 · {Math.round(record.seconds / 60)} 分钟 · {record.paragraphs} 段</p>
+            <div className="space-y-4">
+                <div className="surface p-5" data-testid="mock-ai-review">
+                    <p className="text-xs text-muted-foreground">{record.source} · {record.words} 词 · {Math.round(record.seconds / 60)} 分钟 · {record.paragraphs} 段</p>
+                    <div className="mt-3">
+                        {record.aiGrade ? (
+                            <AiGradePanel result={record.aiGrade} busy={grading} onRetry={runGrade} />
+                        ) : grading ? (
+                            <div className="flex flex-col items-center gap-2 rounded-2xl bg-muted p-8 text-center text-sm font-bold text-muted-foreground">
+                                <Loader2 className="size-5 animate-spin text-primary" /> 正在按四川专升本 25 分制细则评分……
+                            </div>
+                        ) : (
+                            <div className="rounded-2xl bg-[#fff1d6] p-4 text-xs dark:bg-[#3b3220]">
+                                <p className="font-bold text-[#7a5a12] dark:text-[#ffd67a]">AI 评分暂不可用：{gradeError || "尚未配置模型服务"}</p>
+                                <p className="mt-1 text-muted-foreground">在「AI 实战」页填好 base URL / 模型 / key 后即可用 25 分制细则评分。</p>
+                                <div className="mt-3 flex flex-wrap gap-2">
+                                    <button type="button" onClick={runGrade} className="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-md)] bg-primary px-3 text-xs font-bold text-white">
+                                        <Sparkles className="size-3.5" /> 重新评分
+                                    </button>
+                                    <Link href={`${BASE_PATH}/ai`} className="inline-flex h-8 items-center rounded-[var(--radius-md)] bg-muted px-3 text-xs font-bold text-muted-foreground hover:text-foreground">
+                                        去 AI 设置
+                                    </Link>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
 
-                <div className="mt-4">
-                    <div className="mb-2 flex items-center justify-between">
+                <div className="surface p-5">
+                    <button
+                        type="button"
+                        onClick={() => setShowChecklist((v) => !v)}
+                        aria-expanded={showChecklist}
+                        className="flex w-full items-center justify-between text-sm font-black"
+                    >
+                        <span>自评清单（可选）</span>
+                        <span className="text-xs font-bold text-muted-foreground">{showChecklist ? "收起" : "展开"}</span>
+                    </button>
+                    {showChecklist ? (
+                        <div className="mt-4">
+                            <div className="mb-2 flex items-center justify-between">
                         <span className="text-sm font-black">合格线</span>
                         <span className={cn("chip", passed ? "bg-[#e0f5ec] text-[#15755a] dark:bg-[#1f3d33] dark:text-[#8fe0c2]" : "bg-[#fff1d6] text-[#7a5a12] dark:bg-[#3b3220] dark:text-[#ffd67a]")}>
                             {passCount}/{CHECKLIST_PASS.length}
@@ -539,11 +636,10 @@ function ReviewView({ record, onChange, onClose }: { record: MockRecord; onChang
                             </li>
                         ))}
                     </ul>
-                </div>
 
-                <div className="mt-5">
-                    <div className="mb-2 flex items-center justify-between">
-                        <span className="text-sm font-black">高分线</span>
+                    <div className="mt-5">
+                        <div className="mb-2 flex items-center justify-between">
+                            <span className="text-sm font-black">高分线</span>
                         <span className="chip bg-[#e3f0ff] text-[#1f5ea8] dark:bg-[#1f3350] dark:text-[#a8d0ff]">{highCount}/{CHECKLIST_HIGH.length}</span>
                     </div>
                     <ul className="space-y-1.5">
@@ -560,8 +656,11 @@ function ReviewView({ record, onChange, onClose }: { record: MockRecord; onChang
                     </ul>
                 </div>
 
-                <div className={cn("mt-5 rounded-2xl px-4 py-3 text-sm font-bold", passed ? "bg-[#e0f5ec] text-[#15755a] dark:bg-[#1f3d33] dark:text-[#8fe0c2]" : "bg-[#fff1d6] text-[#7a5a12] dark:bg-[#3b3220] dark:text-[#ffd67a]")}>
-                    {passed ? "达到合格线。再把高分线的项目补上。" : "合格线还差 " + (CHECKLIST_PASS.length - passCount) + " 项，下次写作时重点注意。"}
+                    <div className={cn("mt-5 rounded-2xl px-4 py-3 text-sm font-bold", passed ? "bg-[#e0f5ec] text-[#15755a] dark:bg-[#1f3d33] dark:text-[#8fe0c2]" : "bg-[#fff1d6] text-[#7a5a12] dark:bg-[#3b3220] dark:text-[#ffd67a]")}>
+                        {passed ? "达到合格线。再把高分线的项目补上。" : "合格线还差 " + (CHECKLIST_PASS.length - passCount) + " 项，下次写作时重点注意。"}
+                    </div>
+                        </div>
+                    ) : null}
                 </div>
             </div>
 
@@ -572,7 +671,14 @@ function ReviewView({ record, onChange, onClose }: { record: MockRecord; onChang
                         {showEssay ? "隐藏范文" : "对照范文（如有）"}
                     </button>
                 </div>
-                <pre className="thin-scroll mt-3 max-h-[560px] overflow-auto whitespace-pre-wrap rounded-2xl bg-muted p-4 font-mono text-[13px] leading-relaxed">{record.text || "（本次没有写下内容）"}</pre>
+                <div className="mt-3">
+                    <SentenceOptimizer
+                        text={record.text}
+                        genreLabel={record.title}
+                        wordLimit={prompt?.wordLimit}
+                        onReplace={(t) => onChange({ text: t, words: countWords(t) })}
+                    />
+                </div>
                 {showEssay ? <EssayForPrompt record={record} /> : null}
                 <div className="mt-4 flex justify-end">
                     <Button onClick={onClose} className="rounded-[var(--radius-md)] px-6">完成自评</Button>

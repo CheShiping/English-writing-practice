@@ -2,9 +2,17 @@
 
 ## 当前状态
 
-**最后更新：** 2026-12-29 10:55
-**会话 ID：** 2026-12-29-reuse-existing-templates
-**当前功能：** feat-034 收敛为只套现有模板 + 用户补充题 43，已交付
+**最后更新：** 2026-12-29 11:40
+**会话 ID：** 2026-12-29-mock-ai-grading
+**当前功能：** feat-035 模拟实战 AI 评分（四川细则 25 分制）+ 绿/红点评 + 选句 AI 优化，已交付
+
+## 本轮（11:14–11:40）模拟实战 AI 评分
+
+- [x] 按用户提供的《四川省普通专升本〈大学英语〉作文评分细则》五档（14/11/8/5/2，含加减分与每少 10 词扣 1 分）折算 25 分制，升级 SYSTEM_GRADE / buildGradeMessages / gradeEssay，返回 rubricLevel、rubricScore、score、breakdown、highlights（good/bad + suggestion）
+- [x] `/mock` 交卷后自动 AI 评分：`AiGradePanel` 展示得分/25、档位换算、四维简评、亮点绿、问题红+建议、要点命中表；自评清单折叠保留；未配置模型先查 health 优雅降级
+- [x] 新增 `SentenceOptimizer`：选中任意句点「AI 优化选中句」调 `/api/ai/polish`（扩展/化简/地道），展示优化句与理由并可替换回作文
+- [x] 类型与换算常量移到 `src/lib/ai/types.ts`，避免服务端依赖进客户端 bundle；`init.sh` 增至 6 段，新增 `scripts/verify_mock_grade.mjs`（mock 模型真实浏览器验证 20/25 + 绿/红 + 选句优化）
+- [x] `./init.sh` 6/6 全绿，README/AGENTS.md 口径同步
 
 ## 本轮（10:47–10:55）改用现有模板、不自创模板
 

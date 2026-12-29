@@ -60,3 +60,41 @@ export interface PolishResult {
   polished: string;
   notes: string;
 }
+
+export type PointStatus = "hit" | "partial" | "miss";
+
+export interface GradePoint {
+  point: string;
+  status: PointStatus;
+  comment: string;
+}
+
+export type GradeHighlightTone = "good" | "bad";
+
+export interface GradeHighlight {
+  tone: GradeHighlightTone;
+  /** verbatim quote from the learner's essay */
+  quote: string;
+  comment: string;
+  /** concrete fix, for bad highlights */
+  suggestion?: string;
+}
+
+export interface GradeResult {
+  /** 25-point scale, converted from the Sichuan 14-point rubric */
+  score: number;
+  verdict: string;
+  points: GradePoint[];
+  missed: string[];
+  suggest: string;
+  /** 1 = 14 分档 … 5 = 2 分档 */
+  rubricLevel?: number;
+  /** raw score on the 14-point rubric, including +/- and word-count deductions */
+  rubricScore?: number;
+  breakdown?: { format: string; content: string; expression: string; language: string };
+  /** good points in green, problems in red with suggestions */
+  highlights?: GradeHighlight[];
+}
+
+/** 14 分制五档 → 25 分制（×25/14 取整） */
+export const RUBRIC_TO_25: Record<number, number> = { 1: 25, 2: 20, 3: 14, 4: 9, 5: 4 };

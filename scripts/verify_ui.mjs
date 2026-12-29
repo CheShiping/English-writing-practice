@@ -422,6 +422,53 @@ const flashOk = recFlash.includes("好词好句 · 四川2022推荐景点")
 if (!flashOk) broken += 1;
 console.log(`${flashOk ? "PASS" : "FAIL"}  好词好句闪卡  推荐信=${recFlash.length}组 邀请信=${invFlash.length}组 申请信=${appFlash.length}组${flashOk ? "" : "  → " + JSON.stringify({ recFlash, invFlash, appFlash })}`);
 
+// ---- 模拟实战 · AI 评分与选中句优化入口 ----
+consoleErrors.length = 0;
+await send("Page.navigate", { url: `${BASE}/mock/?source=exam&task=exam-四川-2022` });
+await wait(SETTLE + 800);
+await evalJson(`(() => {
+  const ta = document.querySelector('textarea');
+  if (!ta) return '0';
+  const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+  setter.call(ta, 'Dear friends, I am Li Xia, a volunteer for the 31st Summer Universiade. I am writing to recommend Jiuzhaigou Valley to you. It is very beautiful. Please come to visit it.');
+  ta.dispatchEvent(new Event('input', { bubbles: true }));
+  return '1';
+})()`);
+await wait(200);
+await evalJson(`(() => {
+  const btn = [...document.querySelectorAll('button')].find((b) => b.innerText.includes('交卷'));
+  btn?.click();
+  return '1';
+})()`);
+await wait(1200);
+const reviewBase = await evalJson(`(() => JSON.stringify({
+  hasReview: !!document.querySelector('[data-testid="mock-ai-review"]'),
+  hasEssay: !!document.querySelector('[data-testid="essay-selectable"]'),
+  fallback: document.body.innerText.includes('AI 评分暂不可用'),
+  hasGradePanel: !!document.querySelector('[data-testid="ai-grade-panel"]'),
+}))()`).then((s) => JSON.parse(s));
+await evalJson(`(() => {
+  const p = document.querySelector('[data-testid="essay-selectable"] p');
+  if (!p) return '0';
+  const range = document.createRange();
+  range.selectNodeContents(p);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  p.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+  return '1';
+})()`);
+await wait(300);
+const optimizeBar = await evalJson(`(() => JSON.stringify({
+  bar: !!document.querySelector('[data-testid="sentence-optimize-bar"]'),
+  btn: !!document.querySelector('[data-testid="sentence-optimize-btn"]'),
+}))()`).then((s) => JSON.parse(s));
+const mockGradeOk = reviewBase.hasReview && reviewBase.hasEssay
+  && (reviewBase.hasGradePanel || reviewBase.fallback)
+  && optimizeBar.bar && optimizeBar.btn && !consoleErrors.length;
+if (!mockGradeOk) broken += 1;
+console.log(`${mockGradeOk ? "PASS" : "FAIL"}  模拟实战 AI 评分  评分区=${reviewBase.hasReview} 选句优化=${optimizeBar.btn} 已评分=${reviewBase.hasGradePanel}${mockGradeOk ? "" : "  → " + JSON.stringify({ reviewBase, optimizeBar, consoleErrors })}`);
+
 // AI 实战: genre chips follow the same canonical order as 考情 / 模拟实战 / 首页轨道.
 await send("Page.navigate", { url: `${BASE}/ai` });
 await wait(SETTLE);

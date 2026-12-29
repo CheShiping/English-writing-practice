@@ -49,7 +49,7 @@ node scripts/verify_ui.mjs # 需要已有 npm run build && npm start 在 3458 �
 一个功能算完成，必须同时满足：
 
 - [ ] 目标行为已实现
-- [ ] `./init.sh` 全绿（界面类改动含 `verify_ui.mjs` 全项 PASS，当前 14 项）
+- [ ] `./init.sh` 全绿（6 段：内容门禁 → tsc → build → `verify_ui.mjs` 全项 PASS → `verify_mock_grade.mjs` mock 模型评分与选句优化 PASS）
 - [ ] 证据写进 `feature_list.json` 的 `evidence` 与 `progress.md`
 - [ ] 已提交并**推送到 `origin/main`**（见硬不变式 7）
 - [ ] 工作区可提交、下一会话能直接运行 `./init.sh`

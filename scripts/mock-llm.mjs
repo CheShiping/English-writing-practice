@@ -16,8 +16,20 @@ import { createServer } from "node:http";
 const port = Number(process.argv[2] ?? 3999);
 
 const GRADE_PAYLOAD = {
-  score: 18,
+  rubricLevel: 2,
+  rubricScore: 11,
+  score: 20,
   verdict: "要点基本写全，注意事项展开不足。",
+  breakdown: {
+    format: "称呼与落款齐全",
+    content: "主要内容写到",
+    expression: "表达清楚",
+    language: "有个别语法错误",
+  },
+  highlights: [
+    { tone: "good", quote: "I am writing to invite you to a wonderful event", comment: "开头直接点明写信目的" },
+    { tone: "bad", quote: "Please come to our activity", comment: "语气偏口语、不够得体", suggestion: "改成 We would be extremely honored if you could join us." },
+  ],
   points: [],
   missed: [],
   suggest: "把注意事项单独写成一句，用 Please note that 起头。",
