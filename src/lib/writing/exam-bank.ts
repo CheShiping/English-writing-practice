@@ -95,6 +95,28 @@ export interface ExamBank {
   prompts: ExamPrompt[];
 }
 
+/** Hand-reviewed 考情 summary for one genre (e.g. what 推荐信 actually recommends). */
+export interface ExamInsightGroup {
+  label: string;
+  count: number;
+  top?: boolean;
+  taskIds: string[];
+  note: string;
+}
+
+export interface ExamInsight {
+  genre: string;
+  title: string;
+  summary: string;
+  groups: ExamInsightGroup[];
+  priorities: string[];
+}
+
+export interface ExamInsights {
+  source: string;
+  insights: ExamInsight[];
+}
+
 /** One task listed under a chart bar: enough to judge the verdict and to practise it. */
 export interface ExamTaskEvidence {
   id: string;
@@ -157,12 +179,13 @@ export interface ExamStats {
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-export function examUrl(file: "exam-prompts" | "exam-stats"): string {
+export function examUrl(file: "exam-prompts" | "exam-stats" | "exam-insights"): string {
   return `${BASE_PATH}/data/${file}.json`;
 }
 
 let bankPromise: Promise<ExamBank> | null = null;
 let statsPromise: Promise<ExamStats> | null = null;
+let insightsPromise: Promise<ExamInsights> | null = null;
 
 /** Browser-side loader. */
 export function fetchExamBank(): Promise<ExamBank> {
@@ -194,6 +217,22 @@ export function fetchExamStats(): Promise<ExamStats> {
       });
   }
   return statsPromise;
+}
+
+/** Browser-side loader for hand-reviewed 考情 summaries. */
+export function fetchExamInsights(): Promise<ExamInsights> {
+  if (!insightsPromise) {
+    insightsPromise = fetch(examUrl("exam-insights"))
+      .then((r) => {
+        if (!r.ok) throw new Error("无法加载考情总结");
+        return r.json() as Promise<ExamInsights>;
+      })
+      .catch((e) => {
+        insightsPromise = null;
+        throw e;
+      });
+  }
+  return insightsPromise;
 }
 
 /** Practical tasks only — the ones a learner can drill with a template. */

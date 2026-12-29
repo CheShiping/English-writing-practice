@@ -313,6 +313,16 @@
       ],
       "status": "done",
       "evidence": "./init.sh 全绿：audit_data OK（templates=33 essays=30 prompts=34 vocab=193）/ audit_exam_genre OK / audit_exam_overrides OK（7/9 模板骨架锚点按序命中）/ tsc 0 / build 18/18 / verify_ui 全项 PASS：14 路由 + 考情条形图 + 真题练习入口 + 新增「套写补充题」（Judy 4 空/模板四、Mary 7 空/模板三、Amy 5 空/模板四）+ 新增「好词好句闪卡」（推荐信 2 组、邀请信 2 组）+ AI 体裁顺序（2026-12-29）"
+    },
+    {
+      "id": "feat-032",
+      "name": "推荐信推荐对象分布与备考优先级留存到考情页",
+      "description": "把 19 道推荐信（介绍信）真题按推荐/介绍对象分成 6 类（景点家乡旅游场所 5 道最多、活动经历分享 4 道、日程安排 3、情况礼仪设施 3、推荐书/人 2、事务回信/祝福 2）并配 4 条备考优先级，作为人工审校考情总结存进 scripts/exam_insights.json，由 build_exam_prompts.py 生成 public/data/exam-insights.json，audit_exam_genre.py 校验分组完整划分该体裁全部真题；/patterns 展开「推荐信（介绍信）」时显示总结卡片。",
+      "dependencies": [
+        "feat-028"
+      ],
+      "status": "done",
+      "evidence": "./init.sh 全绿：audit_exam_genre OK（19 题无重无漏）/ tsc 0 / build 18/18 / verify_ui 全项 PASS，考情条形图断言新增「考情总结=6组/最高景点5道」（含 5 道首组与 4 条优先级）；卡片含分组条形、数量、题目依据与怎么准备（2026-12-29）"
     }
   ]
 }

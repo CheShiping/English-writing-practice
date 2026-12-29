@@ -84,6 +84,29 @@ def main() -> int:
             f"scripts/exam_reviewed.json): {', '.join(unreviewed_practical)}"
         )
 
+    # 4) hand-reviewed 考情 summaries: every task in that genre is accounted for once,
+    #    and the shipped JSON matches the source.
+    src = ROOT / "scripts" / "exam_insights.json"
+    out = ROOT / "public" / "data" / "exam-insights.json"
+    if src.exists():
+        if not out.exists() or src.read_text(encoding="utf-8") != out.read_text(encoding="utf-8"):
+            errors.append("exam-insights.json out of sync; run build_exam_prompts.py")
+        for ins in json.loads(src.read_text(encoding="utf-8"))["insights"]:
+            g = ins["genre"]
+            expected = {p["id"] for p in prompts if p["genre"] == g}
+            seen: list[str] = []
+            for grp in ins["groups"]:
+                seen.extend(grp["taskIds"])
+                if grp["count"] != len(grp["taskIds"]):
+                    errors.append(f"exam_insights.json: {g}/{grp['label']} count != taskIds length")
+            if len(seen) != len(set(seen)) or set(seen) != expected:
+                errors.append(
+                    f"exam_insights.json: {g} groups must partition its {len(expected)} tasks "
+                    f"(got {len(seen)} entries, {len(set(seen))} unique)"
+                )
+            if not ins.get("summary") or not ins.get("priorities"):
+                errors.append(f"exam_insights.json: {g} missing summary or priorities")
+
     n_practical = sum(1 for t in bank["tasks"] if analyze(t["prompt"], t["id"], reviewed)["kind"] == "practical")
     print(f"tasks={len(bank['tasks'])} reviewed={len(reviewed)} practical={n_practical}")
     if errors:

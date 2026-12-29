@@ -2,9 +2,16 @@
 
 ## 当前状态
 
-**最后更新：** 2026-12-29 10:25
-**会话 ID：** 2026-12-29-template-draft-flashcards
-**当前功能：** feat-031 用户给题 → 套模板进套写 → 好词好句入闪卡，已交付
+**最后更新：** 2026-12-29 10:40
+**会话 ID：** 2026-12-29-recommendation-insight
+**当前功能：** feat-032 推荐信推荐对象分布与备考优先级留存到考情页，已交付
+
+## 本轮（10:34–10:40）推荐信考情总结留存
+
+- [x] `scripts/exam_insights.json` 记录 19 道推荐信（介绍信）的 6 类推荐对象分布（景点/家乡/旅游场所 5 道最多，活动/经历分享 4 道）与 4 条备考优先级；`build_exam_prompts.py` 生成 `public/data/exam-insights.json`
+- [x] `audit_exam_genre.py` 新增分组划分校验：taskIds 必须无重无漏覆盖该体裁全部真题，且产物与源文件一致
+- [x] `/patterns` 展开「推荐信（介绍信）」时显示 `GenreInsightCard`（分组条形 + 数量 + 依据 + 怎么准备）；`verify_ui.mjs` 考情断言新增 6 组/最高景点 5 道
+- [x] 验证：`./init.sh` 全绿
 
 ## 本轮（10:05–10:25）套模板补充题与好词好句入库
 

@@ -38,6 +38,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 STATS = ROOT / "public" / "data" / "exam-stats.json"
 BANK = ROOT / "public" / "data" / "exam-bank.json"
 OUT = ROOT / "public" / "data" / "exam-prompts.json"
+INSIGHTS_SRC = ROOT / "scripts" / "exam_insights.json"
+INSIGHTS_OUT = ROOT / "public" / "data" / "exam-insights.json"
 
 def split_essay(essay: str) -> list[str]:
     """Split the model answer into paragraphs."""
@@ -77,6 +79,9 @@ def main() -> None:
         "prompts": prompts,
     }
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    if INSIGHTS_SRC.exists():
+        # Hand-reviewed 考情 summaries live beside the review table and ship as-is.
+        INSIGHTS_OUT.write_text(INSIGHTS_SRC.read_text(encoding="utf-8"), encoding="utf-8")
 
     by_genre: dict[str, int] = defaultdict(int)
     for p in prompts:

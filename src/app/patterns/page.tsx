@@ -8,8 +8,10 @@ import {
   EXAM_GENRE_LABEL,
   HIGH_FREQ_GENRES,
   PRACTICAL_GENRES,
+  fetchExamInsights,
   fetchExamStats,
   isPracticalGenre,
+  type ExamInsight,
   type ExamGenreStat,
   type ExamStats,
   type ExamTaskEvidence,
@@ -21,12 +23,16 @@ type Tab = "genre" | "province" | "common";
 
 export default function PatternsPage() {
   const [stats, setStats] = useState<ExamStats | null>(null);
+  const [insights, setInsights] = useState<ExamInsight[]>([]);
   const [failed, setFailed] = useState(false);
   const [tab, setTab] = useState<Tab>("genre");
 
   useEffect(() => {
     fetchExamStats().then(setStats).catch(() => setFailed(true));
+    fetchExamInsights().then((d) => setInsights(d.insights)).catch(() => setInsights([]));
   }, []);
+
+  const insightOf = (id: string) => insights.find((x) => x.genre === id);
 
   const practical = useMemo(() => {
     if (!stats) return [];
@@ -109,7 +115,7 @@ export default function PatternsPage() {
             </h3>
             <ul className="space-y-1">
               {practical.map(([id, g]) => (
-                <GenreRow key={id} id={id} g={g} max={maxCount} tone="practical" />
+                <GenreRow key={id} id={id} g={g} max={maxCount} tone="practical" insight={insightOf(id)} />
               ))}
             </ul>
 
@@ -258,11 +264,13 @@ function GenreRow({
   g,
   max,
   tone,
+  insight,
 }: {
   id: string;
   g: ExamGenreStat;
   max: number;
   tone: "practical" | "argument";
+  insight?: ExamInsight;
 }) {
   const [open, setOpen] = useState(false);
   const pct = Math.max(2, Math.round((g.count / max) * 100));
@@ -319,6 +327,7 @@ function GenreRow({
               </Link>
             ) : null}
           </div>
+          {insight ? <GenreInsightCard insight={insight} /> : null}
           <ul className="space-y-1.5">
             {g.tasks.map((t) => (
               <TaskItem key={t.id} t={t} tone={tone} />
@@ -327,6 +336,45 @@ function GenreRow({
         </div>
       ) : null}
     </li>
+  );
+}
+
+/** Hand-reviewed 考情 summary shown above the papers of a genre. */
+function GenreInsightCard({ insight }: { insight: ExamInsight }) {
+  const max = Math.max(1, ...insight.groups.map((x) => x.count));
+  return (
+    <div className="mb-3 rounded-2xl border border-border bg-muted/60 p-4" data-testid="genre-insight">
+      <div className="text-sm font-black">{insight.title}</div>
+      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{insight.summary}</p>
+      <div className="mt-3 space-y-2">
+        {insight.groups.map((grp) => (
+          <div key={grp.label} data-insight-group={grp.label}>
+            <div className="flex items-center gap-2">
+              <span className={cn("w-28 shrink-0 truncate text-xs font-bold sm:w-36", grp.top ? "text-primary" : "")}>{grp.label}</span>
+              <span className="h-3 min-w-0 flex-1 overflow-hidden rounded-[var(--radius-md)] bg-background">
+                <span
+                  className={cn("block h-full rounded-[var(--radius-md)]", grp.top ? "bg-primary" : "bg-muted-foreground/35")}
+                  style={{ width: `${Math.round((grp.count / max) * 100)}%` }}
+                />
+              </span>
+              <span className="w-10 shrink-0 text-right font-mono text-xs font-bold">{grp.count} 道</span>
+            </div>
+            <p className="mt-0.5 pl-0 text-[11px] leading-snug text-muted-foreground sm:pl-[152px]">{grp.note}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 border-t border-border pt-2.5">
+        <div className="text-xs font-black">怎么准备</div>
+        <ol className="mt-1.5 space-y-1 text-xs leading-relaxed text-muted-foreground">
+          {insight.priorities.map((p, i) => (
+            <li key={p} className="flex gap-2">
+              <span className="font-mono font-bold text-primary">{i + 1}.</span>
+              <span>{p}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
   );
 }
 

@@ -261,9 +261,22 @@ const merged = await evalJson(`(() => {
 if (merged.n !== 19) chartIssues.push(`推荐信 expanded shows ${merged.n} tasks, expected 19`);
 if (merged.withReason !== merged.n) chartIssues.push(`${merged.n - merged.withReason} 推荐信 tasks lack 归类依据`);
 if (merged.withMergeNote !== 15) chartIssues.push(`${merged.withMergeNote} 介绍信 tasks lack merge note, expected 15`);
+const insight = await evalJson(`(() => {
+  const card = document.querySelector('[data-testid="genre-chart"] li[data-genre="recommendation"] [data-testid="genre-insight"]');
+  const groups = [...(card?.querySelectorAll('[data-insight-group]') ?? [])].map((g) => g.dataset.insightGroup);
+  return JSON.stringify({
+    present: !!card,
+    groups,
+    top: card?.querySelector('[data-insight-group="景点 / 家乡 / 旅游场所"]')?.innerText.includes("5 道") ?? false,
+    priorities: card?.querySelectorAll('ol li').length ?? 0,
+  });
+})()`).then((s) => JSON.parse(s));
+if (!insight.present || !insight.top || insight.groups.length !== 6 || insight.priorities !== 4) {
+  chartIssues.push(`推荐信考情总结不符: ${JSON.stringify(insight)}`);
+}
 if (consoleErrors.length) chartIssues.push(`console errors: ${consoleErrors[0]}`);
 if (chartIssues.length) broken += 1;
-console.log(`${chartIssues.length ? "FAIL" : "PASS"}  考情条形图  bars=${chart.genres.length} 高频=${chart.highFreq.join("/")} 推荐信展开=${merged.n} 有依据=${merged.withReason} 练习链接=${opened.practiceLinks}${chartIssues.length ? "  → " + chartIssues.join(" | ") : ""}`);
+console.log(`${chartIssues.length ? "FAIL" : "PASS"}  考情条形图  bars=${chart.genres.length} 高频=${chart.highFreq.join("/")} 推荐信展开=${merged.n} 有依据=${merged.withReason} 练习链接=${opened.practiceLinks} 考情总结=${insight.groups.length}组/最高${insight.top ? "景点5道" : "不符"}${chartIssues.length ? "  → " + chartIssues.join(" | ") : ""}`);
 
 // ---- 模拟实战 · 历年真题：the 10 genres, 高频 tags, and the 考情 → 练习 deep link ------
 consoleErrors.length = 0;
