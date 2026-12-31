@@ -365,6 +365,17 @@
       ],
       "status": "done",
       "evidence": "./init.sh 全绿：audit_data OK（templates=30 essays=34 prompts=38 vocab=216）/ audit_exam_genre OK / audit_exam_overrides OK / tsc 0 / build 18/18 / verify_ui 全项 PASS，套写补充题新增 Eye=true（模板一、0/4 空位）与 Book=true（模板二、0/3 空位），好词好句闪卡 演讲稿=2组（2026-12-31）"
+    },
+    {
+      "id": "feat-037",
+      "name": "用户补充题 46–54：建议信 / 申请信 / 邀请信 / 通知九道题（模板套写 + 好词好句）",
+      "description": "按 AGENTS.md 约定把用户连续发来的 9 道题写入 genre_additions.json（全部套现有模板、不改模板）：建议信 3 道——Lucy 给卢倩的博物馆传统艺术展志愿者建议（suggestion-2，4 空）、李华给校长的急救课程建议（suggestion-1，11 空）、给 Tom 的北京旅游建议（suggestion-2，4 空）；申请信 1 道——社区传统文化节志愿者（application-2，3 空）；邀请信 3 道——邀请 Tom 参观市博物馆、邀请外教 Peter Smith 参加剪纸艺术展、邀请 Alice 去杭州旅行（均 invitation-1，各 8 空）；通知 2 道——校园读书分享会、校园英语诗歌创作大赛（均 notice-1，各 3 空）；9 组各 6 条好词好句进 /memorize 闪卡。",
+      "dependencies": [
+        "feat-034",
+        "feat-036"
+      ],
+      "status": "done",
+      "evidence": "./init.sh 全绿：audit_data OK（templates=30 essays=43 prompts=47 vocab=270）/ audit_exam_genre OK / audit_exam_overrides OK / tsc 0 / build 18/18 / verify_ui 全项 PASS，套写补充题 16 项全 true（新增 Museum/Paper/Alice/Festival/Lucy/FirstAid/Beijing/Sharing/Poetry），好词好句闪卡 邀请信=5组 申请信=3组 建议信=3组 通知=2组（2026-12-31）"
     }
   ]
 }

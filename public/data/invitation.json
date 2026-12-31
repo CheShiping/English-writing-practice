@@ -234,6 +234,96 @@
           "zh": "李华"
         }
       ]
+    },
+    {
+      "promptId": "custom-lihua-museum-visit",
+      "templateId": "invitation-1",
+      "paragraphs": [
+        {
+          "en": "Dear Tom,",
+          "zh": "亲爱的汤姆："
+        },
+        {
+          "en": "I am writing to invite you to a wonderful event - a visit to the City Museum. It will be held on next Saturday at 9:00 a.m. in the City Museum.",
+          "zh": "我写信想邀请你参加一个精彩的活动——参观市博物馆。活动将于下周六上午九点在市博物馆举行。"
+        },
+        {
+          "en": "This event is going to be a great opportunity to learn more about Chinese history and culture. There will be a guided tour of the museum. what’s more, we will take the school bus to the museum together and take part in a fun quiz about the exhibits. Please note that for the safety and order of the event, all participants are required to follow the instructions of the on-site staff.",
+          "zh": "这次活动是了解中国历史与文化的好机会。届时将有博物馆导览。而且，我们会一起乘坐校车前往博物馆，并参加一个关于展品的有趣问答。请注意，为了活动的安全与秩序，所有参与者都须听从现场工作人员的指引。"
+        },
+        {
+          "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by next Wednesday.",
+          "zh": "若你能前来参加，我们将倍感荣幸。请于下周三前告知能否出席。"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
+    },
+    {
+      "promptId": "custom-lihua-paper-cutting-exhibition",
+      "templateId": "invitation-1",
+      "paragraphs": [
+        {
+          "en": "Dear Mr. Smith,",
+          "zh": "亲爱的史密斯先生："
+        },
+        {
+          "en": "I am writing to invite you to a wonderful event - the Chinese Paper Cutting Art Exhibition. It will be held on this Saturday at 9:00 a.m. in the school library.",
+          "zh": "我写信想邀请您参加一个精彩的活动——中国剪纸艺术展。展览将于本周六上午九点在学校图书馆举行，持续到中午十二点。"
+        },
+        {
+          "en": "This event is going to be a great opportunity to enjoy traditional Chinese art and culture. There will be many fine paper cutting works on show. what’s more, we will watch craftsmen perform their skills and try paper cutting by ourselves. Please note that for the safety and order of the event, all participants are required to follow the instructions of the on-site staff. The exhibition will last until 12:00 p.m.",
+          "zh": "这次活动是欣赏中国传统艺术与文化的好机会。届时将展出许多精美的剪纸作品。而且，我们会观看手艺人展示技艺，并亲手尝试剪纸。请注意，为了活动的安全与秩序，所有参与者都须听从现场工作人员的指引。展览将持续到中午十二点。"
+        },
+        {
+          "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by this Wednesday.",
+          "zh": "若您能前来参加，我们将倍感荣幸。请于本周三前告知能否出席。"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
+    },
+    {
+      "promptId": "custom-lihua-travel-invitation",
+      "templateId": "invitation-1",
+      "paragraphs": [
+        {
+          "en": "Dear Alice,",
+          "zh": "亲爱的爱丽丝："
+        },
+        {
+          "en": "I am writing to invite you to a wonderful event - a trip to Hangzhou. It will be held on next Sunday at 8:00 a.m. in Hangzhou.",
+          "zh": "我写信想邀请你参加一个精彩的活动——杭州之旅。旅行将于下周日上午八点在杭州举行。"
+        },
+        {
+          "en": "This event is going to be a great opportunity to enjoy the beautiful scenery and relax ourselves. There will be a boat trip on the West Lake. what’s more, we will visit some famous gardens and taste delicious local food together. Please note that for the safety and order of the event, all participants are required to follow the instructions of the on-site staff. I choose Hangzhou because it is famous for its beautiful West Lake and delicious food.",
+          "zh": "这次活动是欣赏美景、放松身心的好机会。届时将乘船游览西湖。而且，我们会一起参观一些著名园林，品尝当地美食。请注意，为了活动的安全与秩序，所有参与者都须听从现场工作人员的指引。我选择杭州，是因为它以美丽的西湖和可口的美食而闻名。"
+        },
+        {
+          "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by this Friday.",
+          "zh": "若你能前来参加，我们将倍感荣幸。请于本周五前告知能否出席。"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
     }
   ],
   "phraseGroups": [
@@ -403,6 +493,93 @@
           "zh": "请于本周日前告知能否参加。"
         }
       ]
+    },
+    {
+      "title": "好词好句 · 博物馆参观邀请",
+      "items": [
+        {
+          "en": "I am writing to invite you to a wonderful event - a visit to the City Museum.",
+          "zh": "我写信想邀请你参加一个精彩的活动——参观市博物馆。"
+        },
+        {
+          "en": "It will be held on next Saturday at 9:00 a.m. in the City Museum.",
+          "zh": "活动将于下周六上午九点在市博物馆举行。"
+        },
+        {
+          "en": "This event is going to be a great opportunity to learn more about Chinese history and culture.",
+          "zh": "这次活动是了解中国历史与文化的好机会。"
+        },
+        {
+          "en": "We will take the school bus to the museum together.",
+          "zh": "我们会一起乘坐校车前往博物馆。"
+        },
+        {
+          "en": "We would be extremely honored if you could join us.",
+          "zh": "若你能前来参加，我们将倍感荣幸。"
+        },
+        {
+          "en": "Please let me know if you are able to attend by next Wednesday.",
+          "zh": "请于下周三前告知能否出席。"
+        }
+      ]
+    },
+    {
+      "title": "好词好句 · 剪纸艺术展邀请",
+      "items": [
+        {
+          "en": "I am writing to invite you to a wonderful event - the Chinese Paper Cutting Art Exhibition.",
+          "zh": "我写信想邀请您参加中国剪纸艺术展。"
+        },
+        {
+          "en": "It will be held on this Saturday at 9:00 a.m. in the school library.",
+          "zh": "展览将于本周六上午九点在学校图书馆举行。"
+        },
+        {
+          "en": "This event is going to be a great opportunity to enjoy traditional Chinese art and culture.",
+          "zh": "这次活动是欣赏中国传统艺术与文化的好机会。"
+        },
+        {
+          "en": "There will be many fine paper cutting works on show.",
+          "zh": "届时将展出许多精美的剪纸作品。"
+        },
+        {
+          "en": "We will watch craftsmen perform their skills and try paper cutting by ourselves.",
+          "zh": "我们会观看手艺人展示技艺，并亲手尝试剪纸。"
+        },
+        {
+          "en": "The exhibition will last until 12:00 p.m.",
+          "zh": "展览将持续到中午十二点。"
+        }
+      ]
+    },
+    {
+      "title": "好词好句 · 杭州旅行邀请",
+      "items": [
+        {
+          "en": "I am writing to invite you to a wonderful event - a trip to Hangzhou.",
+          "zh": "我写信想邀请你参加一个精彩的活动——杭州之旅。"
+        },
+        {
+          "en": "This event is going to be a great opportunity to enjoy the beautiful scenery and relax ourselves.",
+          "zh": "这次活动是欣赏美景、放松身心的好机会。"
+        },
+        {
+          "en": "There will be a boat trip on the West Lake.",
+          "zh": "届时将乘船游览西湖。"
+        },
+        {
+          "en": "We will visit some famous gardens and taste delicious local food together.",
+          "zh": "我们会一起参观一些著名园林，品尝当地美食。"
+        },
+        {
+          "en": "I choose Hangzhou because it is famous for its beautiful West Lake and delicious food.",
+          "zh": "我选择杭州，是因为它以美丽的西湖和可口的美食而闻名。"
+        },
+        {
+          "en": "We would be extremely honored if you could join us.",
+          "zh": "若你能前来参加，我们将倍感荣幸。"
+        }
+      ]
     }
   ],
   "prompts": [
@@ -469,6 +646,53 @@
         "期待回复"
       ],
       "wordLimit": "80-120 词",
+      "hints": [],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-museum-visit",
+      "source": "用户补充题 48",
+      "isSichuanReal": false,
+      "title": "邀请信：参观市博物馆",
+      "scenario": "Directions: For this part you are required to write an essay based on the following information given in Chinese. Remember to write your letter in the space given on the ANSWER SHEET.\n假定你是李华，校学生会主席，你校下周将组织学生会成员前往市博物馆参观。请你给交换生Tom发一封电子邮件，邀请其一起前往。内容如下：\n（1）时间、地点及交通方式；\n（2）活动内容；\n（3）活动意义。\n注意:\n（1）词数不少于100；\n（2）可以适当增加细节，以使行文连贯。",
+      "requirements": [
+        "时间、地点及交通方式",
+        "活动内容",
+        "活动意义"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hints": [],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-paper-cutting-exhibition",
+      "source": "用户补充题 50",
+      "isSichuanReal": false,
+      "title": "邀请信：中国剪纸艺术展",
+      "scenario": "Directions: This part is to test your writing ability. You are required to complete the article according to the following information given below.\n你校将于本周六上午举办中国剪纸艺术展。假如你是李华，请你用英语写一封电子邮件，邀请外教Peter Smith先生参加。\n内容包括：\n（1）时间及地点：9点至12点，校图书馆；\n（2）内容：欣赏作品，观看手艺人表演，动手剪纸。\n注意：\n（1）参考词汇：手艺人craftsman；\n（2）词数：不少于90词；\n（3）开头和结尾已给出，不计入总词数。\nDear Mr. Smith,",
+      "requirements": [
+        "时间及地点：9点至12点，校图书馆",
+        "内容：欣赏作品，观看手艺人表演，动手剪纸"
+      ],
+      "wordLimit": "不少于 90 词（开头结尾已给出）",
+      "hints": [
+        "craftsman 手艺人"
+      ],
+      "givenOpening": "Dear Mr. Smith,",
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-travel-invitation",
+      "source": "用户补充题 54",
+      "isSichuanReal": false,
+      "title": "邀请信：邀请 Alice 一起去旅行",
+      "scenario": "Directions: For this part, you are allowed thirty minutes to write a letter to one of your friend. You should write at least 80 words, and base your letter on the Chinese outline below:/n给你的朋友Alice写一封信，邀请她和你一起去旅行。信函应包括下列内容：/n（1）说明你想旅游的地点；/n（2）说明你为什么选择这个地点；/n（3）邀请对方和你一起去。",
+      "requirements": [
+        "说明你想旅游的地点",
+        "说明你为什么选择这个地点",
+        "邀请对方和你一起去"
+      ],
+      "wordLimit": "不少于 80 词",
       "hints": [],
       "hasEssay": true
     }

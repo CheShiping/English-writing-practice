@@ -282,6 +282,36 @@
           "zh": "李华"
         }
       ]
+    },
+    {
+      "promptId": "custom-lihua-culture-festival-volunteer",
+      "templateId": "application-2",
+      "paragraphs": [
+        {
+          "en": "Dear Sir or Madam,",
+          "zh": "尊敬的先生或女士："
+        },
+        {
+          "en": "I am Li Hua. I hope you are having a pleasant day. I am writing to apply for the position of volunteer for the Chinese Traditional Culture Festival. After learning about the requirements of this position, I am confident that I am qualified for this role.",
+          "zh": "我是李华。希望您度过愉快的一天。我写信申请担任中国传统文化节的志愿者。了解该岗位的要求后，我相信自己能够胜任。"
+        },
+        {
+          "en": "I am a responsible and organized person who is good at speaking English and introducing Chinese culture. I have experience in helping organize cultural activities at school, which enables me to handle the work of this position well. I am willing to devote my spare time to the job.",
+          "zh": "我认真负责、有条理，善于讲英语和介绍中国文化。我有协助组织学校文化活动的经验，这使我能够胜任这份工作。我愿意投入课余时间做好它。"
+        },
+        {
+          "en": "If I am accepted, I will try my best to fulfill my duties and live up to your expectations. I sincerely hope you can give me this opportunity. Thank you for your time and consideration.",
+          "zh": "若有幸被录取，我一定尽力履行职责、不辜负您的期望。真诚希望您能给我这个机会。感谢您的时间与考量。"
+        },
+        {
+          "en": "Yours sincerely,",
+          "zh": "谨启，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
     }
   ],
   "phraseGroups": [
@@ -391,6 +421,35 @@
           "zh": "感谢您的时间与考量。"
         }
       ]
+    },
+    {
+      "title": "好词好句 · 传统文化节志愿者申请",
+      "items": [
+        {
+          "en": "I am writing to apply for the position of volunteer for the Chinese Traditional Culture Festival.",
+          "zh": "我写信申请担任中国传统文化节的志愿者。"
+        },
+        {
+          "en": "After learning about the requirements of this position, I am confident that I am qualified for this role.",
+          "zh": "了解该岗位的要求后，我相信自己能够胜任。"
+        },
+        {
+          "en": "I am a responsible and organized person who is good at speaking English and introducing Chinese culture.",
+          "zh": "我认真负责、有条理，善于讲英语和介绍中国文化。"
+        },
+        {
+          "en": "I have experience in helping organize cultural activities at school.",
+          "zh": "我有协助组织学校文化活动的经验。"
+        },
+        {
+          "en": "I am willing to devote my spare time to the job.",
+          "zh": "我愿意投入课余时间做好这份工作。"
+        },
+        {
+          "en": "I sincerely hope you can give me this opportunity.",
+          "zh": "真诚希望您能给我这个机会。"
+        }
+      ]
     }
   ],
   "prompts": [
@@ -451,6 +510,20 @@
         "能做的事"
       ],
       "wordLimit": "建议 100 词左右",
+      "hints": [],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-culture-festival-volunteer",
+      "source": "用户补充题 47",
+      "isSichuanReal": false,
+      "title": "申请信：传统文化节志愿者",
+      "scenario": "Directions: For this part, you are allowed 30 minutes to write a letter about 120 words based on the following information. Please write you letter on the ANSWER SHEET.\n假如你是李华，你所在的社区计划举办中国传统文化节，并邀请外国游客参加。请给你所在的社区写一封信，申请做文化节的志愿者。内容应包括：\n(1) 写信目的；\n(2) 个人优势。",
+      "requirements": [
+        "写信目的",
+        "个人优势"
+      ],
+      "wordLimit": "120 词左右",
       "hints": [],
       "hasEssay": true
     }

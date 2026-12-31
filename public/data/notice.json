@@ -247,6 +247,66 @@
           "zh": "公司管理层"
         }
       ]
+    },
+    {
+      "promptId": "custom-lihua-reading-sharing-notice",
+      "templateId": "notice-1",
+      "paragraphs": [
+        {
+          "en": "Dear students,",
+          "zh": "亲爱的同学们："
+        },
+        {
+          "en": "We are pleased to inform you that a campus reading sharing meeting is going to be organized by the Student Union. This event aims to enrich our campus life and encourage students to read more good books.",
+          "zh": "我们很高兴地通知大家，学生会将举办校园读书分享会。此次活动旨在丰富同学们的校园生活，鼓励大家多读好书。"
+        },
+        {
+          "en": "The details are as follows. First of all, the reading sharing meeting will take place in the school library at 3:00 p.m. on next Friday. Secondly, it will include book sharing talks, group discussions and a book exchange activity. What’s more, all students are welcome to participate. Please bring one of your favorite books with you and prepare a short introduction to it.",
+          "zh": "具体安排如下。首先，读书分享会将于下周五下午三点在学校图书馆举行。其次，活动包括读书分享发言、小组讨论和图书交换。此外，欢迎全体同学参加。请带上你最喜欢的一本书，并准备一段简短介绍。"
+        },
+        {
+          "en": "If you have any questions or need further information, please feel free to contact me at lihua@126.com. We look forward to your active participation.",
+          "zh": "如有任何疑问或需要进一步了解，欢迎发邮件至 lihua@126.com 与我联系。期待大家积极参与。"
+        },
+        {
+          "en": "The Student Union",
+          "zh": "学生会"
+        },
+        {
+          "en": "June 1st",
+          "zh": "6 月 1 日"
+        }
+      ]
+    },
+    {
+      "promptId": "custom-lihua-poetry-contest-notice",
+      "templateId": "notice-1",
+      "paragraphs": [
+        {
+          "en": "Dear students,",
+          "zh": "亲爱的同学们："
+        },
+        {
+          "en": "We are pleased to inform you that an English poetry writing competition is going to be organized by our School English Club. This event aims to enrich our campus life and improve students’ interest in English poetry.",
+          "zh": "我们很高兴地通知大家，我校英语俱乐部将组织举办英语诗歌创作大赛。此次活动旨在丰富同学们的校园生活，提高大家对英语诗歌的兴趣。"
+        },
+        {
+          "en": "The details are as follows. First of all, the competition will take place in the school hall at 2:00 p.m. on June 15th. Secondly, it will include a poem writing task about campus life, and all entries should be submitted before June 10th. What’s more, all students are welcome to participate. Please hand in your original poem with your name and class.",
+          "zh": "具体安排如下。首先，大赛将于 6 月 15 日下午两点在学校礼堂举行。其次，比赛内容包括以校园生活为主题的诗歌创作，所有稿件须在 6 月 10 日前提交。此外，欢迎全体同学踊跃参加。请提交原创诗歌，并注明姓名和班级。"
+        },
+        {
+          "en": "If you have any questions or need further information, please feel free to contact me at lihua@126.com. We look forward to your active participation.",
+          "zh": "如有任何疑问或需要进一步了解，欢迎发邮件至 lihua@126.com 与我联系。期待大家积极参与。"
+        },
+        {
+          "en": "The School English Club",
+          "zh": "学校英语俱乐部"
+        },
+        {
+          "en": "June 1st",
+          "zh": "6 月 1 日"
+        }
+      ]
     }
   ],
   "phraseGroups": [
@@ -364,6 +424,64 @@
           "zh": "湖北 2022年——通知 讲座"
         }
       ]
+    },
+    {
+      "title": "好词好句 · 读书分享会通知",
+      "items": [
+        {
+          "en": "We are pleased to inform you that a campus reading sharing meeting is going to be organized by the Student Union.",
+          "zh": "我们很高兴地通知大家，学生会将举办校园读书分享会。"
+        },
+        {
+          "en": "This event aims to enrich our campus life and encourage students to read more good books.",
+          "zh": "此次活动旨在丰富同学们的校园生活，鼓励大家多读好书。"
+        },
+        {
+          "en": "The reading sharing meeting will take place in the school library at 3:00 p.m. on next Friday.",
+          "zh": "读书分享会将于下周五下午三点在学校图书馆举行。"
+        },
+        {
+          "en": "It will include book sharing talks, group discussions and a book exchange activity.",
+          "zh": "活动包括读书分享发言、小组讨论和图书交换。"
+        },
+        {
+          "en": "Please bring one of your favorite books with you and prepare a short introduction to it.",
+          "zh": "请带上你最喜欢的一本书，并准备一段简短介绍。"
+        },
+        {
+          "en": "We look forward to your active participation.",
+          "zh": "期待大家积极参与。"
+        }
+      ]
+    },
+    {
+      "title": "好词好句 · 英语诗歌大赛通知",
+      "items": [
+        {
+          "en": "We are pleased to inform you that an English poetry writing competition is going to be organized by our School English Club.",
+          "zh": "我们很高兴地通知大家，我校英语俱乐部将组织举办英语诗歌创作大赛。"
+        },
+        {
+          "en": "This event aims to enrich our campus life and improve students’ interest in English poetry.",
+          "zh": "此次活动旨在丰富同学们的校园生活，提高大家对英语诗歌的兴趣。"
+        },
+        {
+          "en": "The competition will take place in the school hall at 2:00 p.m. on June 15th.",
+          "zh": "大赛将于 6 月 15 日下午两点在学校礼堂举行。"
+        },
+        {
+          "en": "It will include a poem writing task about campus life, and all entries should be submitted before June 10th.",
+          "zh": "比赛内容包括以校园生活为主题的诗歌创作，所有稿件须在 6 月 10 日前提交。"
+        },
+        {
+          "en": "Please hand in your original poem with your name and class.",
+          "zh": "请提交原创诗歌，并注明姓名和班级。"
+        },
+        {
+          "en": "We look forward to your active participation.",
+          "zh": "期待大家积极参与。"
+        }
+      ]
     }
   ],
   "prompts": [
@@ -407,6 +525,34 @@
         "参会要求"
       ],
       "wordLimit": "100 词左右",
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-reading-sharing-notice",
+      "source": "用户补充题 49",
+      "isSichuanReal": false,
+      "title": "通知：校园读书分享会",
+      "scenario": "Directions: For this part you are required to write an essay based on the following information given in Chinese. Remember to write your letter in the space given on the ANSWER SHEET.\n为丰富学生们的校园生活，你校将举办校园读书分享会。假设你是学生会的会长，请你用英语写一则通知，告知你校同学有关事宜。要点包括：\n（1）举办的时间、地点；\n（2）分享会的内容。\n注意：\n（1）词数不少于90；\n（2）适当增加细节，以使行文连贯。",
+      "requirements": [
+        "举办的时间、地点",
+        "分享会的内容"
+      ],
+      "wordLimit": "不少于 90 词",
+      "hints": [],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-poetry-contest-notice",
+      "source": "用户补充题 52",
+      "isSichuanReal": false,
+      "title": "通知：校园英语诗歌创作大赛",
+      "scenario": "Directions: For this part, you are allowed thirty minutes to write a notice. You should write at least 80 words, and base your letter on the Chinese outline below:/n假设你是学校英语俱乐部的负责人李华，你校英语俱乐部将组织举办校园英语诗歌创作大赛。请你以俱乐部的名义，用英语写一则书面通知。/n内容要求：/n(1) 时间及地点、稿件内容、及截稿时间；\n(2) 鼓励大家踊跃参加；\n(3) 词数80-120。",
+      "requirements": [
+        "时间及地点、稿件内容、及截稿时间",
+        "鼓励大家踊跃参加"
+      ],
+      "wordLimit": "80-120 词",
+      "hints": [],
       "hasEssay": true
     }
   ]

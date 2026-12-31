@@ -241,6 +241,108 @@
           "zh": "李华"
         }
       ]
+    },
+    {
+      "promptId": "custom-lucy-museum-volunteer",
+      "templateId": "suggestion-2",
+      "paragraphs": [
+        {
+          "en": "Dear Lu Qian,",
+          "zh": "亲爱的卢倩："
+        },
+        {
+          "en": "I’m glad you turned to me for advice on the Chinese traditional art exhibition and how to be a good volunteer during it. It’s totally normal to feel confused about this, and I’d like to share some practical suggestions with you based on my experience.",
+          "zh": "很高兴你向我咨询中国传统艺术展览以及如何做好志愿者的建议。对此感到困惑是很正常的，我想根据自己的经验和你分享一些实用的建议。"
+        },
+        {
+          "en": "First and foremost, you’d better visit the City Museum on King Street, open 9 a.m.-5 p.m., showing paper cutting, calligraphy and Chinese paintings. Besides, it is a good idea to learn some basic knowledge about these works so that you can introduce them to visitors. If possible, you could also be patient and friendly when answering visitors’ questions.",
+          "zh": "首先，你最好先去国王街的市博物馆看看，它每天上午九点到下午五点开放，展出剪纸、书法和中国画。此外，了解这些作品的一些基础知识是个好主意，这样你就能向参观者介绍它们。如果可能的话，回答参观者的问题时你也可以耐心、友好。"
+        },
+        {
+          "en": "I believe these suggestions will be useful for you. If you have any other questions, feel free to contact me anytime.",
+          "zh": "我相信这些建议会对你有用。如果你还有其他问题，随时联系我。"
+        },
+        {
+          "en": "Wish you all the best soon!",
+          "zh": "祝你一切顺利！"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
+        },
+        {
+          "en": "Lucy",
+          "zh": "露西"
+        }
+      ]
+    },
+    {
+      "promptId": "custom-lihua-first-aid-suggestion",
+      "templateId": "suggestion-1",
+      "paragraphs": [
+        {
+          "en": "Dear Mr. Principal,",
+          "zh": "尊敬的校长："
+        },
+        {
+          "en": "Hope this letter finds you well. I'm writing to offer some suggestions on setting up a first aid course in our school.",
+          "zh": "希望您一切安好。我写信是想就学校开设急救课程提出一些建议。"
+        },
+        {
+          "en": "The main issue, as I see it, is that most students know little about first aid. Additionally, sudden accidents may happen at any time in school. These situations have caused great danger to students, which also affect their safety and growth.",
+          "zh": "在我看来，主要问题在于大多数学生对急救知识知之甚少。此外，突发意外随时可能在学校发生。这些情况已给学生带来极大的危险，也影响着他们的安全与成长。"
+        },
+        {
+          "en": "To address this, I have a few suggestions. First, setting up a first aid course would be a great start. By taking this measure, we can learn basic skills such as bandaging wounds. Second, inviting doctors to give talks could also be beneficial. It would make the lessons more vivid and professional. Last, organizing practice activities might solve the problem from another angle.",
+          "zh": "为解决这一问题，我有几点建议。首先，开设急救课程会是一个很好的开端。通过这一措施，我们可以学到包扎伤口等基本技能。其次，邀请医生来做讲座也会很有益处，这会让课程更生动、更专业。最后，组织实践活动或许能从另一个角度解决问题。"
+        },
+        {
+          "en": "I sincerely hope you'll take my suggestions into consideration. Let's work together to make our school better.",
+          "zh": "我真诚地希望您能考虑我的建议。让我们共同努力，让我们的学校变得更好。"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
+    },
+    {
+      "promptId": "custom-lihua-beijing-travel-advice",
+      "templateId": "suggestion-2",
+      "paragraphs": [
+        {
+          "en": "Dear Tom,",
+          "zh": "亲爱的汤姆："
+        },
+        {
+          "en": "I’m glad you turned to me for advice on your trip to Beijing. It’s totally normal to feel confused about this, and I’d like to share some practical suggestions with you based on my experience. I am so happy to hear that you are coming to Beijing!",
+          "zh": "很高兴你向我咨询北京之行的建议。对此感到困惑是很正常的，我想根据自己的经验和你分享一些实用的建议。听说你要来北京，我真是太开心了！"
+        },
+        {
+          "en": "First and foremost, you’d better visit the Great Wall and the Forbidden City first, because they show the long history of China. Besides, it is a good idea to taste Beijing Roast Duck and visit some old hutongs. If possible, you could also take a walk around the Summer Palace in the late afternoon.",
+          "zh": "首先，你最好先去游览长城和故宫，因为它们展现了中国悠久的历史。此外，品尝北京烤鸭、逛逛老胡同也是个好主意。如果可能的话，你还可以在傍晚到颐和园周边散散步。"
+        },
+        {
+          "en": "I believe these suggestions will be useful for you. If you have any other questions, feel free to contact me anytime. I’m looking forward to seeing you soon!",
+          "zh": "我相信这些建议会对你有用。如果你还有其他问题，随时联系我。期待早日见到你！"
+        },
+        {
+          "en": "Wish you all the best soon!",
+          "zh": "祝你一切顺利！"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
     }
   ],
   "phraseGroups": [
@@ -343,6 +445,93 @@
           "zh": "加强安保"
         }
       ]
+    },
+    {
+      "title": "好词好句 · 博物馆志愿者建议",
+      "items": [
+        {
+          "en": "I’m glad you turned to me for advice on the Chinese traditional art exhibition and how to be a good volunteer during it.",
+          "zh": "很高兴你向我咨询中国传统艺术展览以及如何做好志愿者的建议。"
+        },
+        {
+          "en": "It’s totally normal to feel confused about this.",
+          "zh": "对此感到困惑是很正常的。"
+        },
+        {
+          "en": "It is a good idea to learn some basic knowledge about these works so that you can introduce them to visitors.",
+          "zh": "了解这些作品的一些基础知识是个好主意，这样你就能向参观者介绍它们。"
+        },
+        {
+          "en": "You could also be patient and friendly when answering visitors’ questions.",
+          "zh": "回答参观者的问题时，你也可以耐心、友好。"
+        },
+        {
+          "en": "I believe these suggestions will be useful for you.",
+          "zh": "我相信这些建议会对你有用。"
+        },
+        {
+          "en": "If you have any other questions, feel free to contact me anytime.",
+          "zh": "如果你还有其他问题，随时联系我。"
+        }
+      ]
+    },
+    {
+      "title": "好词好句 · 急救课程建议",
+      "items": [
+        {
+          "en": "I'm writing to offer some suggestions on setting up a first aid course in our school.",
+          "zh": "我写信是想就学校开设急救课程提出一些建议。"
+        },
+        {
+          "en": "The main issue, as I see it, is that most students know little about first aid.",
+          "zh": "在我看来，主要问题在于大多数学生对急救知识知之甚少。"
+        },
+        {
+          "en": "Sudden accidents may happen at any time in school.",
+          "zh": "突发意外随时可能在学校发生。"
+        },
+        {
+          "en": "Setting up a first aid course would be a great start.",
+          "zh": "开设急救课程会是一个很好的开端。"
+        },
+        {
+          "en": "By taking this measure, we can learn basic skills such as bandaging wounds.",
+          "zh": "通过这一措施，我们可以学到包扎伤口等基本技能。"
+        },
+        {
+          "en": "I sincerely hope you'll take my suggestions into consideration.",
+          "zh": "我真诚地希望您能考虑我的建议。"
+        }
+      ]
+    },
+    {
+      "title": "好词好句 · 北京旅游建议",
+      "items": [
+        {
+          "en": "I am so happy to hear that you are coming to Beijing!",
+          "zh": "听说你要来北京，我真是太开心了！"
+        },
+        {
+          "en": "You’d better visit the Great Wall and the Forbidden City first, because they show the long history of China.",
+          "zh": "你最好先去游览长城和故宫，因为它们展现了中国悠久的历史。"
+        },
+        {
+          "en": "It is a good idea to taste Beijing Roast Duck and visit some old hutongs.",
+          "zh": "品尝北京烤鸭、逛逛老胡同也是个好主意。"
+        },
+        {
+          "en": "You could also take a walk around the Summer Palace in the late afternoon.",
+          "zh": "你还可以在傍晚到颐和园周边散散步。"
+        },
+        {
+          "en": "I believe these suggestions will be useful for you.",
+          "zh": "我相信这些建议会对你有用。"
+        },
+        {
+          "en": "I’m looking forward to seeing you soon!",
+          "zh": "期待早日见到你！"
+        }
+      ]
     }
   ],
   "prompts": [
@@ -372,6 +561,49 @@
         "提出具体的文化传播与交流方案"
       ],
       "wordLimit": "不少于 100 词",
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lucy-museum-volunteer",
+      "source": "用户补充题 46",
+      "isSichuanReal": false,
+      "title": "建议信：博物馆传统艺术展志愿者",
+      "scenario": "Directions: This part is to test your writing ability. You are required to complete the article according to the following information given below.\n假如你是英国的Lucy，你的笔友卢倩暑假要来英国学习。她得知当地的博物馆要举办中国传统艺术展览，想申请做志愿者工作，故写信询问你展览的一些情况以及如何在博物馆展览中国传统艺术品期间做好一名志愿者。请你给出一些建议。\n内容包括：\n（1）介绍博物馆展览的情况：位置，开放时间及展出作品；\n（2）你的建议。\n要求：\n（1）词数：不少于90个词；\n（2）开头和结尾已给出，不计入总词数。",
+      "requirements": [
+        "介绍博物馆展览的情况：位置，开放时间及展出作品",
+        "你的建议"
+      ],
+      "wordLimit": "不少于 90 词",
+      "hints": [],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-first-aid-suggestion",
+      "source": "用户补充题 51",
+      "isSichuanReal": false,
+      "title": "建议信：建议开设急救课程",
+      "scenario": "Directions: For this part, you are allowed 30 minutes to write a letter about 120 words based on the following information. Please write you letter on the ANSWER SHEET. (30 points)\n假如你是班长李华，你们班最近学习了一些急救常识，同学们普遍对这些知识很感兴趣，都认为学校有必要开设相关课程。请你给你校校长写一封信，信的内容应包括：\n(1) 学习急救知识的意义；\n(2) 具体建议及理由。",
+      "requirements": [
+        "学习急救知识的意义",
+        "具体建议及理由"
+      ],
+      "wordLimit": "120 词左右",
+      "hints": [],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-beijing-travel-advice",
+      "source": "用户补充题 53",
+      "isSichuanReal": false,
+      "title": "建议信：北京旅游建议",
+      "scenario": "Directions: For this part, you are allowed thirty minutes to write a letter to your foreign friend. You should write at least 80 words, and base your letter on the Chinese outline below:/n你的外国朋友Tom给你来信，打算到北京旅游。请你给他回信，提出旅游建议。你的回信应包括下列内容：/n（1）对朋友要来北京旅行表示开心；/n（2）你对旅游的安排计划及理由；/n（3）表达你希望见到朋友的心愿。",
+      "requirements": [
+        "对朋友要来北京旅行表示开心",
+        "你对旅游的安排计划及理由",
+        "表达你希望见到朋友的心愿"
+      ],
+      "wordLimit": "不少于 80 词",
+      "hints": [],
       "hasEssay": true
     }
   ]

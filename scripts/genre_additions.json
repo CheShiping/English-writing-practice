@@ -117,6 +117,50 @@
           "requirements": ["说明原因", "发出结伴邀请", "期待回复"],
           "wordLimit": "80-120 词",
           "hints": []
+        },
+        {
+          "id": "custom-lihua-museum-visit",
+          "source": "用户补充题 48",
+          "isSichuanReal": false,
+          "title": "邀请信：参观市博物馆",
+          "scenario": "Directions: For this part you are required to write an essay based on the following information given in Chinese. Remember to write your letter in the space given on the ANSWER SHEET.\n假定你是李华，校学生会主席，你校下周将组织学生会成员前往市博物馆参观。请你给交换生Tom发一封电子邮件，邀请其一起前往。内容如下：\n（1）时间、地点及交通方式；\n（2）活动内容；\n（3）活动意义。\n注意:\n（1）词数不少于100；\n（2）可以适当增加细节，以使行文连贯。",
+          "requirements": [
+            "时间、地点及交通方式",
+            "活动内容",
+            "活动意义"
+          ],
+          "wordLimit": "不少于 100 词",
+          "hints": []
+        },
+        {
+          "id": "custom-lihua-paper-cutting-exhibition",
+          "source": "用户补充题 50",
+          "isSichuanReal": false,
+          "title": "邀请信：中国剪纸艺术展",
+          "scenario": "Directions: This part is to test your writing ability. You are required to complete the article according to the following information given below.\n你校将于本周六上午举办中国剪纸艺术展。假如你是李华，请你用英语写一封电子邮件，邀请外教Peter Smith先生参加。\n内容包括：\n（1）时间及地点：9点至12点，校图书馆；\n（2）内容：欣赏作品，观看手艺人表演，动手剪纸。\n注意：\n（1）参考词汇：手艺人craftsman；\n（2）词数：不少于90词；\n（3）开头和结尾已给出，不计入总词数。\nDear Mr. Smith,",
+          "requirements": [
+            "时间及地点：9点至12点，校图书馆",
+            "内容：欣赏作品，观看手艺人表演，动手剪纸"
+          ],
+          "wordLimit": "不少于 90 词（开头结尾已给出）",
+          "hints": [
+            "craftsman 手艺人"
+          ],
+          "givenOpening": "Dear Mr. Smith,"
+        },
+        {
+          "id": "custom-lihua-travel-invitation",
+          "source": "用户补充题 54",
+          "isSichuanReal": false,
+          "title": "邀请信：邀请 Alice 一起去旅行",
+          "scenario": "Directions: For this part, you are allowed thirty minutes to write a letter to one of your friend. You should write at least 80 words, and base your letter on the Chinese outline below:/n给你的朋友Alice写一封信，邀请她和你一起去旅行。信函应包括下列内容：/n（1）说明你想旅游的地点；/n（2）说明你为什么选择这个地点；/n（3）邀请对方和你一起去。",
+          "requirements": [
+            "说明你想旅游的地点",
+            "说明你为什么选择这个地点",
+            "邀请对方和你一起去"
+          ],
+          "wordLimit": "不少于 80 词",
+          "hints": []
         }
       ],
       "essays": [
@@ -160,6 +204,96 @@
             },
             { "en": "Best regards,", "zh": "致以最诚挚的问候，" },
             { "en": "Li Hua", "zh": "李华" }
+          ]
+        },
+        {
+          "promptId": "custom-lihua-museum-visit",
+          "templateId": "invitation-1",
+          "paragraphs": [
+            {
+              "en": "Dear Tom,",
+              "zh": "亲爱的汤姆："
+            },
+            {
+              "en": "I am writing to invite you to a wonderful event - a visit to the City Museum. It will be held on next Saturday at 9:00 a.m. in the City Museum.",
+              "zh": "我写信想邀请你参加一个精彩的活动——参观市博物馆。活动将于下周六上午九点在市博物馆举行。"
+            },
+            {
+              "en": "This event is going to be a great opportunity to learn more about Chinese history and culture. There will be a guided tour of the museum. what’s more, we will take the school bus to the museum together and take part in a fun quiz about the exhibits. Please note that for the safety and order of the event, all participants are required to follow the instructions of the on-site staff.",
+              "zh": "这次活动是了解中国历史与文化的好机会。届时将有博物馆导览。而且，我们会一起乘坐校车前往博物馆，并参加一个关于展品的有趣问答。请注意，为了活动的安全与秩序，所有参与者都须听从现场工作人员的指引。"
+            },
+            {
+              "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by next Wednesday.",
+              "zh": "若你能前来参加，我们将倍感荣幸。请于下周三前告知能否出席。"
+            },
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        },
+        {
+          "promptId": "custom-lihua-paper-cutting-exhibition",
+          "templateId": "invitation-1",
+          "paragraphs": [
+            {
+              "en": "Dear Mr. Smith,",
+              "zh": "亲爱的史密斯先生："
+            },
+            {
+              "en": "I am writing to invite you to a wonderful event - the Chinese Paper Cutting Art Exhibition. It will be held on this Saturday at 9:00 a.m. in the school library.",
+              "zh": "我写信想邀请您参加一个精彩的活动——中国剪纸艺术展。展览将于本周六上午九点在学校图书馆举行，持续到中午十二点。"
+            },
+            {
+              "en": "This event is going to be a great opportunity to enjoy traditional Chinese art and culture. There will be many fine paper cutting works on show. what’s more, we will watch craftsmen perform their skills and try paper cutting by ourselves. Please note that for the safety and order of the event, all participants are required to follow the instructions of the on-site staff. The exhibition will last until 12:00 p.m.",
+              "zh": "这次活动是欣赏中国传统艺术与文化的好机会。届时将展出许多精美的剪纸作品。而且，我们会观看手艺人展示技艺，并亲手尝试剪纸。请注意，为了活动的安全与秩序，所有参与者都须听从现场工作人员的指引。展览将持续到中午十二点。"
+            },
+            {
+              "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by this Wednesday.",
+              "zh": "若您能前来参加，我们将倍感荣幸。请于本周三前告知能否出席。"
+            },
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        },
+        {
+          "promptId": "custom-lihua-travel-invitation",
+          "templateId": "invitation-1",
+          "paragraphs": [
+            {
+              "en": "Dear Alice,",
+              "zh": "亲爱的爱丽丝："
+            },
+            {
+              "en": "I am writing to invite you to a wonderful event - a trip to Hangzhou. It will be held on next Sunday at 8:00 a.m. in Hangzhou.",
+              "zh": "我写信想邀请你参加一个精彩的活动——杭州之旅。旅行将于下周日上午八点在杭州举行。"
+            },
+            {
+              "en": "This event is going to be a great opportunity to enjoy the beautiful scenery and relax ourselves. There will be a boat trip on the West Lake. what’s more, we will visit some famous gardens and taste delicious local food together. Please note that for the safety and order of the event, all participants are required to follow the instructions of the on-site staff. I choose Hangzhou because it is famous for its beautiful West Lake and delicious food.",
+              "zh": "这次活动是欣赏美景、放松身心的好机会。届时将乘船游览西湖。而且，我们会一起参观一些著名园林，品尝当地美食。请注意，为了活动的安全与秩序，所有参与者都须听从现场工作人员的指引。我选择杭州，是因为它以美丽的西湖和可口的美食而闻名。"
+            },
+            {
+              "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by this Friday.",
+              "zh": "若你能前来参加，我们将倍感荣幸。请于本周五前告知能否出席。"
+            },
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
           ]
         }
       ],
@@ -213,6 +347,93 @@
               "zh": "请于本周日前告知能否参加。"
             }
           ]
+        },
+        {
+          "title": "好词好句 · 博物馆参观邀请",
+          "items": [
+            {
+              "en": "I am writing to invite you to a wonderful event - a visit to the City Museum.",
+              "zh": "我写信想邀请你参加一个精彩的活动——参观市博物馆。"
+            },
+            {
+              "en": "It will be held on next Saturday at 9:00 a.m. in the City Museum.",
+              "zh": "活动将于下周六上午九点在市博物馆举行。"
+            },
+            {
+              "en": "This event is going to be a great opportunity to learn more about Chinese history and culture.",
+              "zh": "这次活动是了解中国历史与文化的好机会。"
+            },
+            {
+              "en": "We will take the school bus to the museum together.",
+              "zh": "我们会一起乘坐校车前往博物馆。"
+            },
+            {
+              "en": "We would be extremely honored if you could join us.",
+              "zh": "若你能前来参加，我们将倍感荣幸。"
+            },
+            {
+              "en": "Please let me know if you are able to attend by next Wednesday.",
+              "zh": "请于下周三前告知能否出席。"
+            }
+          ]
+        },
+        {
+          "title": "好词好句 · 剪纸艺术展邀请",
+          "items": [
+            {
+              "en": "I am writing to invite you to a wonderful event - the Chinese Paper Cutting Art Exhibition.",
+              "zh": "我写信想邀请您参加中国剪纸艺术展。"
+            },
+            {
+              "en": "It will be held on this Saturday at 9:00 a.m. in the school library.",
+              "zh": "展览将于本周六上午九点在学校图书馆举行。"
+            },
+            {
+              "en": "This event is going to be a great opportunity to enjoy traditional Chinese art and culture.",
+              "zh": "这次活动是欣赏中国传统艺术与文化的好机会。"
+            },
+            {
+              "en": "There will be many fine paper cutting works on show.",
+              "zh": "届时将展出许多精美的剪纸作品。"
+            },
+            {
+              "en": "We will watch craftsmen perform their skills and try paper cutting by ourselves.",
+              "zh": "我们会观看手艺人展示技艺，并亲手尝试剪纸。"
+            },
+            {
+              "en": "The exhibition will last until 12:00 p.m.",
+              "zh": "展览将持续到中午十二点。"
+            }
+          ]
+        },
+        {
+          "title": "好词好句 · 杭州旅行邀请",
+          "items": [
+            {
+              "en": "I am writing to invite you to a wonderful event - a trip to Hangzhou.",
+              "zh": "我写信想邀请你参加一个精彩的活动——杭州之旅。"
+            },
+            {
+              "en": "This event is going to be a great opportunity to enjoy the beautiful scenery and relax ourselves.",
+              "zh": "这次活动是欣赏美景、放松身心的好机会。"
+            },
+            {
+              "en": "There will be a boat trip on the West Lake.",
+              "zh": "届时将乘船游览西湖。"
+            },
+            {
+              "en": "We will visit some famous gardens and taste delicious local food together.",
+              "zh": "我们会一起参观一些著名园林，品尝当地美食。"
+            },
+            {
+              "en": "I choose Hangzhou because it is famous for its beautiful West Lake and delicious food.",
+              "zh": "我选择杭州，是因为它以美丽的西湖和可口的美食而闻名。"
+            },
+            {
+              "en": "We would be extremely honored if you could join us.",
+              "zh": "若你能前来参加，我们将倍感荣幸。"
+            }
+          ]
         }
       ]
     },
@@ -237,6 +458,19 @@
           "scenario": "你是李华。暑假在伦敦学习，得知所在学校要招聘垃圾分类志愿者，你想成为其中一员。请给该校学生会主席写一封申请信，内容包括以下要点：(1)写信目的；(2)个人优势；(3)能做的事。",
           "requirements": ["写信目的", "个人优势", "能做的事"],
           "wordLimit": "建议 100 词左右",
+          "hints": []
+        },
+        {
+          "id": "custom-lihua-culture-festival-volunteer",
+          "source": "用户补充题 47",
+          "isSichuanReal": false,
+          "title": "申请信：传统文化节志愿者",
+          "scenario": "Directions: For this part, you are allowed 30 minutes to write a letter about 120 words based on the following information. Please write you letter on the ANSWER SHEET.\n假如你是李华，你所在的社区计划举办中国传统文化节，并邀请外国游客参加。请给你所在的社区写一封信，申请做文化节的志愿者。内容应包括：\n(1) 写信目的；\n(2) 个人优势。",
+          "requirements": [
+            "写信目的",
+            "个人优势"
+          ],
+          "wordLimit": "120 词左右",
           "hints": []
         }
       ],
@@ -282,6 +516,36 @@
             },
             { "en": "Yours sincerely,", "zh": "谨启，" },
             { "en": "Li Hua", "zh": "李华" }
+          ]
+        },
+        {
+          "promptId": "custom-lihua-culture-festival-volunteer",
+          "templateId": "application-2",
+          "paragraphs": [
+            {
+              "en": "Dear Sir or Madam,",
+              "zh": "尊敬的先生或女士："
+            },
+            {
+              "en": "I am Li Hua. I hope you are having a pleasant day. I am writing to apply for the position of volunteer for the Chinese Traditional Culture Festival. After learning about the requirements of this position, I am confident that I am qualified for this role.",
+              "zh": "我是李华。希望您度过愉快的一天。我写信申请担任中国传统文化节的志愿者。了解该岗位的要求后，我相信自己能够胜任。"
+            },
+            {
+              "en": "I am a responsible and organized person who is good at speaking English and introducing Chinese culture. I have experience in helping organize cultural activities at school, which enables me to handle the work of this position well. I am willing to devote my spare time to the job.",
+              "zh": "我认真负责、有条理，善于讲英语和介绍中国文化。我有协助组织学校文化活动的经验，这使我能够胜任这份工作。我愿意投入课余时间做好它。"
+            },
+            {
+              "en": "If I am accepted, I will try my best to fulfill my duties and live up to your expectations. I sincerely hope you can give me this opportunity. Thank you for your time and consideration.",
+              "zh": "若有幸被录取，我一定尽力履行职责、不辜负您的期望。真诚希望您能给我这个机会。感谢您的时间与考量。"
+            },
+            {
+              "en": "Yours sincerely,",
+              "zh": "谨启，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
           ]
         }
       ],
@@ -341,6 +605,35 @@
             {
               "en": "Thank you for your time and consideration.",
               "zh": "感谢您的时间与考量。"
+            }
+          ]
+        },
+        {
+          "title": "好词好句 · 传统文化节志愿者申请",
+          "items": [
+            {
+              "en": "I am writing to apply for the position of volunteer for the Chinese Traditional Culture Festival.",
+              "zh": "我写信申请担任中国传统文化节的志愿者。"
+            },
+            {
+              "en": "After learning about the requirements of this position, I am confident that I am qualified for this role.",
+              "zh": "了解该岗位的要求后，我相信自己能够胜任。"
+            },
+            {
+              "en": "I am a responsible and organized person who is good at speaking English and introducing Chinese culture.",
+              "zh": "我认真负责、有条理，善于讲英语和介绍中国文化。"
+            },
+            {
+              "en": "I have experience in helping organize cultural activities at school.",
+              "zh": "我有协助组织学校文化活动的经验。"
+            },
+            {
+              "en": "I am willing to devote my spare time to the job.",
+              "zh": "我愿意投入课余时间做好这份工作。"
+            },
+            {
+              "en": "I sincerely hope you can give me this opportunity.",
+              "zh": "真诚希望您能给我这个机会。"
             }
           ]
         }
@@ -468,6 +761,397 @@
             {
               "en": "Let's read more good books and make reading a habit.",
               "zh": "让我们多读好书，把阅读变成一种习惯。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "genre": "suggestion",
+      "prompts": [
+        {
+          "id": "custom-lucy-museum-volunteer",
+          "source": "用户补充题 46",
+          "isSichuanReal": false,
+          "title": "建议信：博物馆传统艺术展志愿者",
+          "scenario": "Directions: This part is to test your writing ability. You are required to complete the article according to the following information given below.\n假如你是英国的Lucy，你的笔友卢倩暑假要来英国学习。她得知当地的博物馆要举办中国传统艺术展览，想申请做志愿者工作，故写信询问你展览的一些情况以及如何在博物馆展览中国传统艺术品期间做好一名志愿者。请你给出一些建议。\n内容包括：\n（1）介绍博物馆展览的情况：位置，开放时间及展出作品；\n（2）你的建议。\n要求：\n（1）词数：不少于90个词；\n（2）开头和结尾已给出，不计入总词数。",
+          "requirements": [
+            "介绍博物馆展览的情况：位置，开放时间及展出作品",
+            "你的建议"
+          ],
+          "wordLimit": "不少于 90 词",
+          "hints": []
+        },
+        {
+          "id": "custom-lihua-first-aid-suggestion",
+          "source": "用户补充题 51",
+          "isSichuanReal": false,
+          "title": "建议信：建议开设急救课程",
+          "scenario": "Directions: For this part, you are allowed 30 minutes to write a letter about 120 words based on the following information. Please write you letter on the ANSWER SHEET. (30 points)\n假如你是班长李华，你们班最近学习了一些急救常识，同学们普遍对这些知识很感兴趣，都认为学校有必要开设相关课程。请你给你校校长写一封信，信的内容应包括：\n(1) 学习急救知识的意义；\n(2) 具体建议及理由。",
+          "requirements": [
+            "学习急救知识的意义",
+            "具体建议及理由"
+          ],
+          "wordLimit": "120 词左右",
+          "hints": []
+        },
+        {
+          "id": "custom-lihua-beijing-travel-advice",
+          "source": "用户补充题 53",
+          "isSichuanReal": false,
+          "title": "建议信：北京旅游建议",
+          "scenario": "Directions: For this part, you are allowed thirty minutes to write a letter to your foreign friend. You should write at least 80 words, and base your letter on the Chinese outline below:/n你的外国朋友Tom给你来信，打算到北京旅游。请你给他回信，提出旅游建议。你的回信应包括下列内容：/n（1）对朋友要来北京旅行表示开心；/n（2）你对旅游的安排计划及理由；/n（3）表达你希望见到朋友的心愿。",
+          "requirements": [
+            "对朋友要来北京旅行表示开心",
+            "你对旅游的安排计划及理由",
+            "表达你希望见到朋友的心愿"
+          ],
+          "wordLimit": "不少于 80 词",
+          "hints": []
+        }
+      ],
+      "essays": [
+        {
+          "promptId": "custom-lucy-museum-volunteer",
+          "templateId": "suggestion-2",
+          "paragraphs": [
+            {
+              "en": "Dear Lu Qian,",
+              "zh": "亲爱的卢倩："
+            },
+            {
+              "en": "I’m glad you turned to me for advice on the Chinese traditional art exhibition and how to be a good volunteer during it. It’s totally normal to feel confused about this, and I’d like to share some practical suggestions with you based on my experience.",
+              "zh": "很高兴你向我咨询中国传统艺术展览以及如何做好志愿者的建议。对此感到困惑是很正常的，我想根据自己的经验和你分享一些实用的建议。"
+            },
+            {
+              "en": "First and foremost, you’d better visit the City Museum on King Street, open 9 a.m.-5 p.m., showing paper cutting, calligraphy and Chinese paintings. Besides, it is a good idea to learn some basic knowledge about these works so that you can introduce them to visitors. If possible, you could also be patient and friendly when answering visitors’ questions.",
+              "zh": "首先，你最好先去国王街的市博物馆看看，它每天上午九点到下午五点开放，展出剪纸、书法和中国画。此外，了解这些作品的一些基础知识是个好主意，这样你就能向参观者介绍它们。如果可能的话，回答参观者的问题时你也可以耐心、友好。"
+            },
+            {
+              "en": "I believe these suggestions will be useful for you. If you have any other questions, feel free to contact me anytime.",
+              "zh": "我相信这些建议会对你有用。如果你还有其他问题，随时联系我。"
+            },
+            {
+              "en": "Wish you all the best soon!",
+              "zh": "祝你一切顺利！"
+            },
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Lucy",
+              "zh": "露西"
+            }
+          ]
+        },
+        {
+          "promptId": "custom-lihua-first-aid-suggestion",
+          "templateId": "suggestion-1",
+          "paragraphs": [
+            {
+              "en": "Dear Mr. Principal,",
+              "zh": "尊敬的校长："
+            },
+            {
+              "en": "Hope this letter finds you well. I'm writing to offer some suggestions on setting up a first aid course in our school.",
+              "zh": "希望您一切安好。我写信是想就学校开设急救课程提出一些建议。"
+            },
+            {
+              "en": "The main issue, as I see it, is that most students know little about first aid. Additionally, sudden accidents may happen at any time in school. These situations have caused great danger to students, which also affect their safety and growth.",
+              "zh": "在我看来，主要问题在于大多数学生对急救知识知之甚少。此外，突发意外随时可能在学校发生。这些情况已给学生带来极大的危险，也影响着他们的安全与成长。"
+            },
+            {
+              "en": "To address this, I have a few suggestions. First, setting up a first aid course would be a great start. By taking this measure, we can learn basic skills such as bandaging wounds. Second, inviting doctors to give talks could also be beneficial. It would make the lessons more vivid and professional. Last, organizing practice activities might solve the problem from another angle.",
+              "zh": "为解决这一问题，我有几点建议。首先，开设急救课程会是一个很好的开端。通过这一措施，我们可以学到包扎伤口等基本技能。其次，邀请医生来做讲座也会很有益处，这会让课程更生动、更专业。最后，组织实践活动或许能从另一个角度解决问题。"
+            },
+            {
+              "en": "I sincerely hope you'll take my suggestions into consideration. Let's work together to make our school better.",
+              "zh": "我真诚地希望您能考虑我的建议。让我们共同努力，让我们的学校变得更好。"
+            },
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        },
+        {
+          "promptId": "custom-lihua-beijing-travel-advice",
+          "templateId": "suggestion-2",
+          "paragraphs": [
+            {
+              "en": "Dear Tom,",
+              "zh": "亲爱的汤姆："
+            },
+            {
+              "en": "I’m glad you turned to me for advice on your trip to Beijing. It’s totally normal to feel confused about this, and I’d like to share some practical suggestions with you based on my experience. I am so happy to hear that you are coming to Beijing!",
+              "zh": "很高兴你向我咨询北京之行的建议。对此感到困惑是很正常的，我想根据自己的经验和你分享一些实用的建议。听说你要来北京，我真是太开心了！"
+            },
+            {
+              "en": "First and foremost, you’d better visit the Great Wall and the Forbidden City first, because they show the long history of China. Besides, it is a good idea to taste Beijing Roast Duck and visit some old hutongs. If possible, you could also take a walk around the Summer Palace in the late afternoon.",
+              "zh": "首先，你最好先去游览长城和故宫，因为它们展现了中国悠久的历史。此外，品尝北京烤鸭、逛逛老胡同也是个好主意。如果可能的话，你还可以在傍晚到颐和园周边散散步。"
+            },
+            {
+              "en": "I believe these suggestions will be useful for you. If you have any other questions, feel free to contact me anytime. I’m looking forward to seeing you soon!",
+              "zh": "我相信这些建议会对你有用。如果你还有其他问题，随时联系我。期待早日见到你！"
+            },
+            {
+              "en": "Wish you all the best soon!",
+              "zh": "祝你一切顺利！"
+            },
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "phraseGroups": [
+        {
+          "title": "好词好句 · 博物馆志愿者建议",
+          "items": [
+            {
+              "en": "I’m glad you turned to me for advice on the Chinese traditional art exhibition and how to be a good volunteer during it.",
+              "zh": "很高兴你向我咨询中国传统艺术展览以及如何做好志愿者的建议。"
+            },
+            {
+              "en": "It’s totally normal to feel confused about this.",
+              "zh": "对此感到困惑是很正常的。"
+            },
+            {
+              "en": "It is a good idea to learn some basic knowledge about these works so that you can introduce them to visitors.",
+              "zh": "了解这些作品的一些基础知识是个好主意，这样你就能向参观者介绍它们。"
+            },
+            {
+              "en": "You could also be patient and friendly when answering visitors’ questions.",
+              "zh": "回答参观者的问题时，你也可以耐心、友好。"
+            },
+            {
+              "en": "I believe these suggestions will be useful for you.",
+              "zh": "我相信这些建议会对你有用。"
+            },
+            {
+              "en": "If you have any other questions, feel free to contact me anytime.",
+              "zh": "如果你还有其他问题，随时联系我。"
+            }
+          ]
+        },
+        {
+          "title": "好词好句 · 急救课程建议",
+          "items": [
+            {
+              "en": "I'm writing to offer some suggestions on setting up a first aid course in our school.",
+              "zh": "我写信是想就学校开设急救课程提出一些建议。"
+            },
+            {
+              "en": "The main issue, as I see it, is that most students know little about first aid.",
+              "zh": "在我看来，主要问题在于大多数学生对急救知识知之甚少。"
+            },
+            {
+              "en": "Sudden accidents may happen at any time in school.",
+              "zh": "突发意外随时可能在学校发生。"
+            },
+            {
+              "en": "Setting up a first aid course would be a great start.",
+              "zh": "开设急救课程会是一个很好的开端。"
+            },
+            {
+              "en": "By taking this measure, we can learn basic skills such as bandaging wounds.",
+              "zh": "通过这一措施，我们可以学到包扎伤口等基本技能。"
+            },
+            {
+              "en": "I sincerely hope you'll take my suggestions into consideration.",
+              "zh": "我真诚地希望您能考虑我的建议。"
+            }
+          ]
+        },
+        {
+          "title": "好词好句 · 北京旅游建议",
+          "items": [
+            {
+              "en": "I am so happy to hear that you are coming to Beijing!",
+              "zh": "听说你要来北京，我真是太开心了！"
+            },
+            {
+              "en": "You’d better visit the Great Wall and the Forbidden City first, because they show the long history of China.",
+              "zh": "你最好先去游览长城和故宫，因为它们展现了中国悠久的历史。"
+            },
+            {
+              "en": "It is a good idea to taste Beijing Roast Duck and visit some old hutongs.",
+              "zh": "品尝北京烤鸭、逛逛老胡同也是个好主意。"
+            },
+            {
+              "en": "You could also take a walk around the Summer Palace in the late afternoon.",
+              "zh": "你还可以在傍晚到颐和园周边散散步。"
+            },
+            {
+              "en": "I believe these suggestions will be useful for you.",
+              "zh": "我相信这些建议会对你有用。"
+            },
+            {
+              "en": "I’m looking forward to seeing you soon!",
+              "zh": "期待早日见到你！"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "genre": "notice",
+      "prompts": [
+        {
+          "id": "custom-lihua-reading-sharing-notice",
+          "source": "用户补充题 49",
+          "isSichuanReal": false,
+          "title": "通知：校园读书分享会",
+          "scenario": "Directions: For this part you are required to write an essay based on the following information given in Chinese. Remember to write your letter in the space given on the ANSWER SHEET.\n为丰富学生们的校园生活，你校将举办校园读书分享会。假设你是学生会的会长，请你用英语写一则通知，告知你校同学有关事宜。要点包括：\n（1）举办的时间、地点；\n（2）分享会的内容。\n注意：\n（1）词数不少于90；\n（2）适当增加细节，以使行文连贯。",
+          "requirements": [
+            "举办的时间、地点",
+            "分享会的内容"
+          ],
+          "wordLimit": "不少于 90 词",
+          "hints": []
+        },
+        {
+          "id": "custom-lihua-poetry-contest-notice",
+          "source": "用户补充题 52",
+          "isSichuanReal": false,
+          "title": "通知：校园英语诗歌创作大赛",
+          "scenario": "Directions: For this part, you are allowed thirty minutes to write a notice. You should write at least 80 words, and base your letter on the Chinese outline below:/n假设你是学校英语俱乐部的负责人李华，你校英语俱乐部将组织举办校园英语诗歌创作大赛。请你以俱乐部的名义，用英语写一则书面通知。/n内容要求：/n(1) 时间及地点、稿件内容、及截稿时间；\n(2) 鼓励大家踊跃参加；\n(3) 词数80-120。",
+          "requirements": [
+            "时间及地点、稿件内容、及截稿时间",
+            "鼓励大家踊跃参加"
+          ],
+          "wordLimit": "80-120 词",
+          "hints": []
+        }
+      ],
+      "essays": [
+        {
+          "promptId": "custom-lihua-reading-sharing-notice",
+          "templateId": "notice-1",
+          "paragraphs": [
+            {
+              "en": "Dear students,",
+              "zh": "亲爱的同学们："
+            },
+            {
+              "en": "We are pleased to inform you that a campus reading sharing meeting is going to be organized by the Student Union. This event aims to enrich our campus life and encourage students to read more good books.",
+              "zh": "我们很高兴地通知大家，学生会将举办校园读书分享会。此次活动旨在丰富同学们的校园生活，鼓励大家多读好书。"
+            },
+            {
+              "en": "The details are as follows. First of all, the reading sharing meeting will take place in the school library at 3:00 p.m. on next Friday. Secondly, it will include book sharing talks, group discussions and a book exchange activity. What’s more, all students are welcome to participate. Please bring one of your favorite books with you and prepare a short introduction to it.",
+              "zh": "具体安排如下。首先，读书分享会将于下周五下午三点在学校图书馆举行。其次，活动包括读书分享发言、小组讨论和图书交换。此外，欢迎全体同学参加。请带上你最喜欢的一本书，并准备一段简短介绍。"
+            },
+            {
+              "en": "If you have any questions or need further information, please feel free to contact me at lihua@126.com. We look forward to your active participation.",
+              "zh": "如有任何疑问或需要进一步了解，欢迎发邮件至 lihua@126.com 与我联系。期待大家积极参与。"
+            },
+            {
+              "en": "The Student Union",
+              "zh": "学生会"
+            },
+            {
+              "en": "June 1st",
+              "zh": "6 月 1 日"
+            }
+          ]
+        },
+        {
+          "promptId": "custom-lihua-poetry-contest-notice",
+          "templateId": "notice-1",
+          "paragraphs": [
+            {
+              "en": "Dear students,",
+              "zh": "亲爱的同学们："
+            },
+            {
+              "en": "We are pleased to inform you that an English poetry writing competition is going to be organized by our School English Club. This event aims to enrich our campus life and improve students’ interest in English poetry.",
+              "zh": "我们很高兴地通知大家，我校英语俱乐部将组织举办英语诗歌创作大赛。此次活动旨在丰富同学们的校园生活，提高大家对英语诗歌的兴趣。"
+            },
+            {
+              "en": "The details are as follows. First of all, the competition will take place in the school hall at 2:00 p.m. on June 15th. Secondly, it will include a poem writing task about campus life, and all entries should be submitted before June 10th. What’s more, all students are welcome to participate. Please hand in your original poem with your name and class.",
+              "zh": "具体安排如下。首先，大赛将于 6 月 15 日下午两点在学校礼堂举行。其次，比赛内容包括以校园生活为主题的诗歌创作，所有稿件须在 6 月 10 日前提交。此外，欢迎全体同学踊跃参加。请提交原创诗歌，并注明姓名和班级。"
+            },
+            {
+              "en": "If you have any questions or need further information, please feel free to contact me at lihua@126.com. We look forward to your active participation.",
+              "zh": "如有任何疑问或需要进一步了解，欢迎发邮件至 lihua@126.com 与我联系。期待大家积极参与。"
+            },
+            {
+              "en": "The School English Club",
+              "zh": "学校英语俱乐部"
+            },
+            {
+              "en": "June 1st",
+              "zh": "6 月 1 日"
+            }
+          ]
+        }
+      ],
+      "phraseGroups": [
+        {
+          "title": "好词好句 · 读书分享会通知",
+          "items": [
+            {
+              "en": "We are pleased to inform you that a campus reading sharing meeting is going to be organized by the Student Union.",
+              "zh": "我们很高兴地通知大家，学生会将举办校园读书分享会。"
+            },
+            {
+              "en": "This event aims to enrich our campus life and encourage students to read more good books.",
+              "zh": "此次活动旨在丰富同学们的校园生活，鼓励大家多读好书。"
+            },
+            {
+              "en": "The reading sharing meeting will take place in the school library at 3:00 p.m. on next Friday.",
+              "zh": "读书分享会将于下周五下午三点在学校图书馆举行。"
+            },
+            {
+              "en": "It will include book sharing talks, group discussions and a book exchange activity.",
+              "zh": "活动包括读书分享发言、小组讨论和图书交换。"
+            },
+            {
+              "en": "Please bring one of your favorite books with you and prepare a short introduction to it.",
+              "zh": "请带上你最喜欢的一本书，并准备一段简短介绍。"
+            },
+            {
+              "en": "We look forward to your active participation.",
+              "zh": "期待大家积极参与。"
+            }
+          ]
+        },
+        {
+          "title": "好词好句 · 英语诗歌大赛通知",
+          "items": [
+            {
+              "en": "We are pleased to inform you that an English poetry writing competition is going to be organized by our School English Club.",
+              "zh": "我们很高兴地通知大家，我校英语俱乐部将组织举办英语诗歌创作大赛。"
+            },
+            {
+              "en": "This event aims to enrich our campus life and improve students’ interest in English poetry.",
+              "zh": "此次活动旨在丰富同学们的校园生活，提高大家对英语诗歌的兴趣。"
+            },
+            {
+              "en": "The competition will take place in the school hall at 2:00 p.m. on June 15th.",
+              "zh": "大赛将于 6 月 15 日下午两点在学校礼堂举行。"
+            },
+            {
+              "en": "It will include a poem writing task about campus life, and all entries should be submitted before June 10th.",
+              "zh": "比赛内容包括以校园生活为主题的诗歌创作，所有稿件须在 6 月 10 日前提交。"
+            },
+            {
+              "en": "Please hand in your original poem with your name and class.",
+              "zh": "请提交原创诗歌，并注明姓名和班级。"
+            },
+            {
+              "en": "We look forward to your active participation.",
+              "zh": "期待大家积极参与。"
             }
           ]
         }
