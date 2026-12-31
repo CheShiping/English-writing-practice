@@ -312,6 +312,36 @@
           "zh": "李华"
         }
       ]
+    },
+    {
+      "promptId": "custom-lihua-poetry-contest-host",
+      "templateId": "application-2",
+      "paragraphs": [
+        {
+          "en": "Dear Sir or Madam,",
+          "zh": "尊敬的先生/女士："
+        },
+        {
+          "en": "I am Li Hua. I hope you are having a pleasant day. I am writing to apply for the position of English host. After learning about the requirements of this position, I am confident that I am qualified for this role.",
+          "zh": "我是李华。祝您工作顺利、心情愉快。我写信是为了申请英文主持人一职。在了解了这一职位的任职要求后，我有信心自己能够胜任这份工作。"
+        },
+        {
+          "en": "I am a responsible and organized person who is good at public speaking. I have experience in hosting poetry recitations, which enables me to handle the work of this position well. I am willing to devote my spare time to the job.",
+          "zh": "我是一个负责任、有条理的人，擅长公开演讲。我曾主持过诗词朗诵，这些经历让我能胜任这一职位的工作。"
+        },
+        {
+          "en": "If I am accepted, I will try my best to fulfill my duties and live up to your expectations. I sincerely hope you can give me this opportunity. Thank you for your time and consideration.",
+          "zh": "若能有幸入选，我定会竭尽全力履行岗位职责，不辜负您的期望。我衷心希望您能给予我这个机会。感谢您抽出时间审阅我的申请。"
+        },
+        {
+          "en": "Yours sincerely,",
+          "zh": "此致"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
     }
   ],
   "phraseGroups": [
@@ -450,6 +480,35 @@
           "zh": "真诚希望您能给我这个机会。"
         }
       ]
+    },
+    {
+      "title": "好词好句 · 朗诵大赛主持人申请",
+      "items": [
+        {
+          "en": "I am writing to apply for the position of English host of the Chinese and Western Classical Poetry Recitation Contest.",
+          "zh": "我写信是为了申请中西经典诗词英语朗诵大赛的英文主持人一职。"
+        },
+        {
+          "en": "After learning about the requirements of this position, I am confident that I am qualified for this role.",
+          "zh": "在了解了这一职位的任职要求后，我有信心自己能够胜任这份工作。"
+        },
+        {
+          "en": "I am a responsible and organized person who is good at public speaking.",
+          "zh": "我是一个负责任、有条理的人，擅长公开演讲。"
+        },
+        {
+          "en": "I have experience in hosting the Chinese and Western Classical Poetry Recitation Contest.",
+          "zh": "我曾主持过中西经典诗词英语朗诵大赛。"
+        },
+        {
+          "en": "which enables me to handle the work of this position well",
+          "zh": "这些经历让我能胜任这一职位的工作。"
+        },
+        {
+          "en": "I sincerely hope you can give me this opportunity.",
+          "zh": "我衷心希望您能给予我这个机会。"
+        }
+      ]
     }
   ],
   "prompts": [
@@ -525,6 +584,22 @@
       ],
       "wordLimit": "120 词左右",
       "hints": [],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-poetry-contest-host",
+      "source": "用户补充题 32",
+      "isSichuanReal": false,
+      "title": "申请信：英文主持人应聘",
+      "scenario": "32、假定你是李华，你校正在筹备一场中西经典诗词英语朗诵大赛 (the Chinese and Western Classical Poetry Recitation Contest)，正在招募英文主持人，请你写信给相关老师，应聘该主持人职位，要求字数在80-120之间。\n提示：\n（1）写信目的；\n（2）自身优势：喜爱诗词、沟通能力、主持经验等。",
+      "requirements": [
+        "写信目的",
+        "自身优势：喜爱诗词、沟通能力、主持经验等"
+      ],
+      "wordLimit": "80-120 词",
+      "hints": [
+        "the Chinese and Western Classical Poetry Recitation Contest 中西经典诗词英语朗诵大赛"
+      ],
       "hasEssay": true
     }
   ]

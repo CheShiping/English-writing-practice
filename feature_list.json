@@ -376,6 +376,17 @@
       ],
       "status": "done",
       "evidence": "./init.sh 全绿：audit_data OK（templates=30 essays=43 prompts=47 vocab=270）/ audit_exam_genre OK / audit_exam_overrides OK / tsc 0 / build 18/18 / verify_ui 全项 PASS，套写补充题 16 项全 true（新增 Museum/Paper/Alice/Festival/Lucy/FirstAid/Beijing/Sharing/Poetry），好词好句闪卡 邀请信=5组 申请信=3组 建议信=3组 通知=2组（2026-12-31）"
+    },
+    {
+      "id": "feat-038",
+      "name": "用户补充题 29、30、32、36：建议信 / 投诉信 / 申请信 / 议论文四道题（模板套写 + 好词好句）",
+      "description": "按 AGENTS.md 约定把用户新给的 4 道题写入 genre_additions.json（全部套讲义现有模板、不改模板、不自创模板）：题 29 李华给 Mr. Williams 询问乒乓友谊赛食宿交通与日程安排并提建议（80-120 词）套「建议信 · 模板二 · 回复他人求助」，/draft 出 4 空位（the arrangements of the friendly match / tell us about the hotel and the meals / give us the local transport details / send us the match schedule in advance）；题 30 李华给代购店主 Bob 投诉手表质量问题并提诉求（80-120 词）套「投诉信 · 产品质量 · 模板一」，5 空位；题 32 李华应聘中西经典诗词英语朗诵大赛英文主持人（80-120 词）套「申请信 · 模板二 · 志愿者/求职」，3 空位；题 36 Learn from Failure 征文投稿（不少于 90 词）套「谚语类议论文 · 范文结构」，7 空位。题 31（Mary 中国传统民间艺术展邀请信）此前已作为 custom-mary-folk-art 入库，本轮核对后不重复添加。为让议论文也能走同一条补充题管线，extract_writing.py 的议论文分支改为 build_arg → apply_additions → number_templates，议论文仍保持精简口径（范文 + 结构 + 题目，不补闪卡）。另在 draft 页模板切换按钮加 data-template-btn，verify_ui.mjs 改用该稳定选择器统计模板数（原正则 /^模板[一二三四]/ 匹配不到「产品质量 · 模板一」「范文结构 · 谚语类议论文」这类讲义原名）。新增 3 组好词好句进 /memorize 闪卡：乒乓友谊赛安排询问、代购手表投诉、朗诵大赛主持人申请。",
+      "dependencies": [
+        "feat-034",
+        "feat-037"
+      ],
+      "status": "done",
+      "evidence": "./init.sh 6/6 全绿：audit_data OK（templates=30 essays=47 prompts=51 sichuan-real=3 vocab=288）/ audit_exam_genre OK / audit_exam_overrides OK / tsc 0 / build 18/18 / verify_ui 全项 PASS（套写补充题 21 项全 true，新增 Tennis=true 建议信模板二 4 空、Watch=true 投诉信模板一 5 空、Host=true 申请信模板二 3 空、Failure=true 谚语类议论文模板 7 空；好词好句闪卡 建议信=4组 投诉信=1组 申请信=4组）/ verify_mock_grade PASS（2026-12-31）"
     }
   ]
 }

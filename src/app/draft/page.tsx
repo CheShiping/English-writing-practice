@@ -216,6 +216,7 @@ function DraftSession({
                     key={t.id}
                     type="button"
                     disabled={!usable}
+                    data-template-btn
                     onClick={() => { setTplId(t.id); setChoices({}); setRevealed({}); }}
                     title={usable ? t.when : "这个模板和范文差异较大，请在对照模式查看"}
                     className={cn(

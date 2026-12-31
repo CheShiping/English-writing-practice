@@ -301,6 +301,8 @@ if __name__ == "__main__":
         if t in ("pros-cons", "cause", "problem-solution", "opinion", "picture-chart", "proverb"):
             sys.path.insert(0, str(ROOT / "scripts" / "genres"))
             import argument
-            emit(t, number_templates(argument.build_arg(t), t))
+            # Argumentative genres stay lean (范文 + 结构 + 题目), but a hand-reviewed
+            # exercise may still be added through the same additions pipeline.
+            emit(t, number_templates(apply_additions(argument.build_arg(t), t), t))
         else:
             build(t, t)

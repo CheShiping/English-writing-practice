@@ -10,7 +10,10 @@
           "isSichuanReal": false,
           "title": "介绍信：回信分享志愿者经历",
           "scenario": "Directions: For this part you are required to write an essay based on the following information given in Chinese. Remember to write your letter in the space given on the Answer Sheet.\n假设你是李明，你的美国朋友Judy看了你的朋友圈后发来邮件，对你上周去做志愿者的经历很感兴趣。请你写一封回信, 词数不少于100，内容包括:\n（1） 分享志愿者经历;\n（2） 表达个人感受。",
-          "requirements": ["分享志愿者经历", "表达个人感受"],
+          "requirements": [
+            "分享志愿者经历",
+            "表达个人感受"
+          ],
           "wordLimit": "不少于 100 词",
           "hints": []
         }
@@ -20,7 +23,10 @@
           "promptId": "custom-judy-volunteer",
           "templateId": "recommendation-3",
           "paragraphs": [
-            { "en": "Dear Judy,", "zh": "亲爱的朱迪：" },
+            {
+              "en": "Dear Judy,",
+              "zh": "亲爱的朱迪："
+            },
             {
               "en": "I am glad to hear from you. You asked about my volunteer work last week. I am writing to recommend my volunteer experience to you. I believe it is well worth your attention.",
               "zh": "很高兴收到你的来信。你问起我上周做的志愿活动，我想跟你讲讲这段经历，相信它很值得分享。"
@@ -33,8 +39,14 @@
               "en": "I am sure you will benefit a lot from it. I hope you will like it.",
               "zh": "相信你也会从中有所收获，希望你会喜欢这段分享。"
             },
-            { "en": "Yours,", "zh": "你的，" },
-            { "en": "Li Ming", "zh": "李明" }
+            {
+              "en": "Yours,",
+              "zh": "你的，"
+            },
+            {
+              "en": "Li Ming",
+              "zh": "李明"
+            }
           ]
         }
       ],
@@ -104,9 +116,14 @@
           "isSichuanReal": false,
           "title": "邀请信：中国传统民间艺术展",
           "scenario": "你是李华，得知外教 Mary 对中国艺术和文化感兴趣，请你给她写一封电子邮件，邀请她参加你校近期将举办的“中国传统民间艺术展”。\n内容要求：\n(1) 展会的时间、地点及内容；\n(2) 邀请外教分享英国的文化艺术；\n(3) 词数80—120。\n参考词汇：the Traditional Chinese Folk Art Exhibition(中国传统民间艺术展)",
-          "requirements": ["展会的时间、地点及内容", "邀请外教分享英国的文化艺术"],
+          "requirements": [
+            "展会的时间、地点及内容",
+            "邀请外教分享英国的文化艺术"
+          ],
           "wordLimit": "80-120 词",
-          "hints": ["the Traditional Chinese Folk Art Exhibition 中国传统民间艺术展"]
+          "hints": [
+            "the Traditional Chinese Folk Art Exhibition 中国传统民间艺术展"
+          ]
         },
         {
           "id": "custom-amy-oral-partner",
@@ -114,7 +131,11 @@
           "isSichuanReal": false,
           "title": "邀请信：中英口语互练搭档",
           "scenario": "假定你是李华，你想跟你的交换生同学Amy多交流练习口语。请你给她写一封电子邮件，邀请她作为你的中英口语互练搭档，要求字数在80-120之间。\n提示：\n（1）说明原因；\n（2）发出结伴邀请；\n（3）期待回复。",
-          "requirements": ["说明原因", "发出结伴邀请", "期待回复"],
+          "requirements": [
+            "说明原因",
+            "发出结伴邀请",
+            "期待回复"
+          ],
           "wordLimit": "80-120 词",
           "hints": []
         },
@@ -168,7 +189,10 @@
           "promptId": "custom-mary-folk-art",
           "templateId": "invitation-1",
           "paragraphs": [
-            { "en": "Dear Mary,", "zh": "亲爱的玛丽：" },
+            {
+              "en": "Dear Mary,",
+              "zh": "亲爱的玛丽："
+            },
             {
               "en": "I am writing to invite you to a wonderful event - the Traditional Chinese Folk Art Exhibition. It will be held on next Friday at 2:00 p.m. in our school art hall.",
               "zh": "我写信想邀请你参加一个精彩的活动——“中国传统民间艺术展”。展览将于下周五下午两点在我们学校艺术馆举行。"
@@ -181,15 +205,24 @@
               "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by next Wednesday.",
               "zh": "若你能前来参加，我们将倍感荣幸。请于下周三前告知能否出席。"
             },
-            { "en": "Best regards,", "zh": "致以最诚挚的问候，" },
-            { "en": "Li Hua", "zh": "李华" }
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
           ]
         },
         {
           "promptId": "custom-amy-oral-partner",
           "templateId": "invitation-1",
           "paragraphs": [
-            { "en": "Dear Amy,", "zh": "亲爱的艾米：" },
+            {
+              "en": "Dear Amy,",
+              "zh": "亲爱的艾米："
+            },
             {
               "en": "I am writing to invite you to a wonderful event - our Chinese-English oral practice. It will be held on every Tuesday and Thursday at 4:00 p.m. in the school library.",
               "zh": "我写信想邀请你参加一个有意义的活动——我们的中英口语互练。活动将于每周二和周四下午四点在学校图书馆进行。"
@@ -202,8 +235,14 @@
               "en": "We would be extremely honored if you could join us. Please let me know if you are able to attend by this Sunday.",
               "zh": "若你能加入，我们将倍感荣幸。请于本周日前告知能否参加。"
             },
-            { "en": "Best regards,", "zh": "致以最诚挚的问候，" },
-            { "en": "Li Hua", "zh": "李华" }
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
           ]
         },
         {
@@ -446,7 +485,10 @@
           "isSichuanReal": false,
           "title": "申请信：爱心读书员",
           "scenario": "Directions: This part is to test your writing ability. You are required to complete the article according to the following information given below.\n学校的读书俱乐部正在征集爱心读书员，希望通过此活动，共赏优美的中国诗词，分享精彩的中国故事，弘扬中国传统文化。假如你是王林，请你根据以下要点和要求，给活动负责人Miss Chen写一份英语申请书。\n要点：\n（1）说出自己想成为爱心读书员的理由；\n（2）介绍自己打算阅读的内容并阐述原因。\n要求：\n（1）词数：不少于90个词；\n（2）开头和结尾已给出，不计入总词数。\nDear Miss Chen,\nI am Wang Lin. I’m writing to apply to be a member of the reading club.\nLooking forward to your early reply.\nYours,\nWang Lin",
-          "requirements": ["说出自己想成为爱心读书员的理由", "介绍自己打算阅读的内容并阐述原因"],
+          "requirements": [
+            "说出自己想成为爱心读书员的理由",
+            "介绍自己打算阅读的内容并阐述原因"
+          ],
           "wordLimit": "不少于 90 词",
           "givenOpening": "Dear Miss Chen, I am Wang Lin. I’m writing to apply to be a member of the reading club."
         },
@@ -456,7 +498,11 @@
           "isSichuanReal": false,
           "title": "申请信：垃圾分类志愿者",
           "scenario": "你是李华。暑假在伦敦学习，得知所在学校要招聘垃圾分类志愿者，你想成为其中一员。请给该校学生会主席写一封申请信，内容包括以下要点：(1)写信目的；(2)个人优势；(3)能做的事。",
-          "requirements": ["写信目的", "个人优势", "能做的事"],
+          "requirements": [
+            "写信目的",
+            "个人优势",
+            "能做的事"
+          ],
           "wordLimit": "建议 100 词左右",
           "hints": []
         },
@@ -472,6 +518,21 @@
           ],
           "wordLimit": "120 词左右",
           "hints": []
+        },
+        {
+          "id": "custom-lihua-poetry-contest-host",
+          "source": "用户补充题 32",
+          "isSichuanReal": false,
+          "title": "申请信：英文主持人应聘",
+          "scenario": "32、假定你是李华，你校正在筹备一场中西经典诗词英语朗诵大赛 (the Chinese and Western Classical Poetry Recitation Contest)，正在招募英文主持人，请你写信给相关老师，应聘该主持人职位，要求字数在80-120之间。\n提示：\n（1）写信目的；\n（2）自身优势：喜爱诗词、沟通能力、主持经验等。",
+          "requirements": [
+            "写信目的",
+            "自身优势：喜爱诗词、沟通能力、主持经验等"
+          ],
+          "wordLimit": "80-120 词",
+          "hints": [
+            "the Chinese and Western Classical Poetry Recitation Contest 中西经典诗词英语朗诵大赛"
+          ]
         }
       ],
       "essays": [
@@ -479,7 +540,10 @@
           "promptId": "custom-wanglin-reading-club",
           "templateId": "application-1",
           "paragraphs": [
-            { "en": "Dear Miss Chen,", "zh": "亲爱的陈老师：" },
+            {
+              "en": "Dear Miss Chen,",
+              "zh": "亲爱的陈老师："
+            },
             {
               "en": "I am Wang Lin. I hope this letter finds you well. I am writing to apply for membership in your reading club. I have long been interested in Chinese poems and traditional stories and hope to join your team.",
               "zh": "我是王林。希望您一切安好。我写信申请加入贵读书俱乐部。我一直热爱中国诗词与传统故事，希望成为团队的一员。"
@@ -492,16 +556,28 @@
               "en": "I would greatly appreciate it if you could consider my application. I am looking forward to having the chance to grow with the club. Please feel free to contact me if you need more information.",
               "zh": "若您能考虑我的申请，我将不胜感激。期待有机会与俱乐部一同成长。如需了解更多信息，欢迎随时联系我。"
             },
-            { "en": "Looking forward to your early reply.", "zh": "期待您早日回复。" },
-            { "en": "Yours,", "zh": "您的，" },
-            { "en": "Wang Lin", "zh": "王林" }
+            {
+              "en": "Looking forward to your early reply.",
+              "zh": "期待您早日回复。"
+            },
+            {
+              "en": "Yours,",
+              "zh": "您的，"
+            },
+            {
+              "en": "Wang Lin",
+              "zh": "王林"
+            }
           ]
         },
         {
           "promptId": "custom-lihua-garbage-sorting",
           "templateId": "application-2",
           "paragraphs": [
-            { "en": "Dear President of the Student Union,", "zh": "尊敬的学生会主席：" },
+            {
+              "en": "Dear President of the Student Union,",
+              "zh": "尊敬的学生会主席："
+            },
             {
               "en": "I am Li Hua. I hope you are having a pleasant day. I am writing to apply for the position of garbage sorting volunteer. After learning about the requirements of this position, I am confident that I am qualified for this role.",
               "zh": "我是李华。希望您度过愉快的一天。我写信申请垃圾分类志愿者这一岗位。了解该岗位的要求后，我相信自己能够胜任。"
@@ -514,8 +590,14 @@
               "en": "If I am accepted, I will try my best to fulfill my duties and live up to your expectations. I sincerely hope you can give me this opportunity. Thank you for your time and consideration.",
               "zh": "若有幸被录取，我一定尽力履行职责、不辜负您的期望。真诚希望您能给我这个机会。感谢您的时间与考量。"
             },
-            { "en": "Yours sincerely,", "zh": "谨启，" },
-            { "en": "Li Hua", "zh": "李华" }
+            {
+              "en": "Yours sincerely,",
+              "zh": "谨启，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
           ]
         },
         {
@@ -541,6 +623,36 @@
             {
               "en": "Yours sincerely,",
               "zh": "谨启，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        },
+        {
+          "promptId": "custom-lihua-poetry-contest-host",
+          "templateId": "application-2",
+          "paragraphs": [
+            {
+              "en": "Dear Sir or Madam,",
+              "zh": "尊敬的先生/女士："
+            },
+            {
+              "en": "I am Li Hua. I hope you are having a pleasant day. I am writing to apply for the position of English host. After learning about the requirements of this position, I am confident that I am qualified for this role.",
+              "zh": "我是李华。祝您工作顺利、心情愉快。我写信是为了申请英文主持人一职。在了解了这一职位的任职要求后，我有信心自己能够胜任这份工作。"
+            },
+            {
+              "en": "I am a responsible and organized person who is good at public speaking. I have experience in hosting poetry recitations, which enables me to handle the work of this position well. I am willing to devote my spare time to the job.",
+              "zh": "我是一个负责任、有条理的人，擅长公开演讲。我曾主持过诗词朗诵，这些经历让我能胜任这一职位的工作。"
+            },
+            {
+              "en": "If I am accepted, I will try my best to fulfill my duties and live up to your expectations. I sincerely hope you can give me this opportunity. Thank you for your time and consideration.",
+              "zh": "若能有幸入选，我定会竭尽全力履行岗位职责，不辜负您的期望。我衷心希望您能给予我这个机会。感谢您抽出时间审阅我的申请。"
+            },
+            {
+              "en": "Yours sincerely,",
+              "zh": "此致"
             },
             {
               "en": "Li Hua",
@@ -636,6 +748,35 @@
               "zh": "真诚希望您能给我这个机会。"
             }
           ]
+        },
+        {
+          "title": "好词好句 · 朗诵大赛主持人申请",
+          "items": [
+            {
+              "en": "I am writing to apply for the position of English host of the Chinese and Western Classical Poetry Recitation Contest.",
+              "zh": "我写信是为了申请中西经典诗词英语朗诵大赛的英文主持人一职。"
+            },
+            {
+              "en": "After learning about the requirements of this position, I am confident that I am qualified for this role.",
+              "zh": "在了解了这一职位的任职要求后，我有信心自己能够胜任这份工作。"
+            },
+            {
+              "en": "I am a responsible and organized person who is good at public speaking.",
+              "zh": "我是一个负责任、有条理的人，擅长公开演讲。"
+            },
+            {
+              "en": "I have experience in hosting the Chinese and Western Classical Poetry Recitation Contest.",
+              "zh": "我曾主持过中西经典诗词英语朗诵大赛。"
+            },
+            {
+              "en": "which enables me to handle the work of this position well",
+              "zh": "这些经历让我能胜任这一职位的工作。"
+            },
+            {
+              "en": "I sincerely hope you can give me this opportunity.",
+              "zh": "我衷心希望您能给予我这个机会。"
+            }
+          ]
         }
       ]
     },
@@ -648,7 +789,11 @@
           "isSichuanReal": false,
           "title": "演讲稿：保护眼睛",
           "scenario": "Directions: For this part, you are allowed 30 minutes to write A Speech. You should write at least 160 words, and your composition should be based on the outline given in Chinese below and write your composition on the ANSWER SHEET.\n假如你是李华，你校将举办以保护眼睛为主题的英语演讲比赛。你有意报名参加，请写一篇演讲稿，内容包括：\n（1）学生近视的现状；\n（2）造成近视的原因；\n（3）呼吁大家保护眼睛。",
-          "requirements": ["学生近视的现状", "造成近视的原因", "呼吁大家保护眼睛"],
+          "requirements": [
+            "学生近视的现状",
+            "造成近视的原因",
+            "呼吁大家保护眼睛"
+          ],
           "wordLimit": "不少于 160 词",
           "hints": []
         },
@@ -658,7 +803,11 @@
           "isSichuanReal": false,
           "title": "演讲稿：好书影响人生",
           "scenario": "你校今年英语节将举行以“Good Books Can Affect Our Life”为主题的英语演讲比赛，鼓励大家“多读书、读好书”。请你写一篇演讲稿，内容包括：\n(1) 书籍的重要性;\n(2) 你喜欢的书籍类型;\n(3) 读书给你带来的好处。\n注意：\n(1) 词数100左右;\n(2) 可适当增加细节，使行文连贯。",
-          "requirements": ["书籍的重要性", "你喜欢的书籍类型", "读书给你带来的好处"],
+          "requirements": [
+            "书籍的重要性",
+            "你喜欢的书籍类型",
+            "读书给你带来的好处"
+          ],
           "wordLimit": "100 词左右",
           "hints": []
         }
@@ -668,7 +817,10 @@
           "promptId": "custom-lihua-eye-care-speech",
           "templateId": "speech-1",
           "paragraphs": [
-            { "en": "Good morning, ladies and gentlemen,", "zh": "早上好，女士们、先生们：" },
+            {
+              "en": "Good morning, ladies and gentlemen,",
+              "zh": "早上好，女士们、先生们："
+            },
             {
               "en": "My name is Li Hua, and it’s my great honor to stand here today to share with you something about protecting our eyes. In our daily lives, we are constantly faced with situations related to this issue, therefore, protecting our eyesight is an essential part of our existence. What’s the reason? What can we do to solve such a serious problem?",
               "zh": "我叫李华，非常荣幸今天能站在这里，与大家分享关于保护眼睛的一些想法。在日常生活中，我们不断面临与这一问题相关的情况，因此，保护视力是我们生活中不可或缺的一部分。原因是什么呢？我们又该如何解决如此严峻的问题呢？"
@@ -681,14 +833,20 @@
               "en": "In conclusion, protecting our eyes is not only relevant but crucial to our lives. I sincerely hope that each and every one of you will take action and take it seriously.",
               "zh": "总之，保护眼睛不仅与我们的生活息息相关，而且至关重要。我真诚地希望每一位同学都能采取行动，认真对待这件事。"
             },
-            { "en": "Thank you for your attention!", "zh": "感谢大家的聆听！" }
+            {
+              "en": "Thank you for your attention!",
+              "zh": "感谢大家的聆听！"
+            }
           ]
         },
         {
           "promptId": "custom-lihua-good-books-speech",
           "templateId": "speech-2",
           "paragraphs": [
-            { "en": "Good morning, dear students,", "zh": "早上好，亲爱的同学们：" },
+            {
+              "en": "Good morning, dear students,",
+              "zh": "早上好，亲爱的同学们："
+            },
             {
               "en": "My name is Li Hua, and it's my great honor to stand here and deliver a speech. Recently, the topic of reading good books has been brought into focus. It has become a vital issue that concerns each and every one of us.",
               "zh": "我叫李华，非常荣幸能站在这里发表演讲。最近，“读好书”这一话题备受关注。它已成为一个关乎我们每个人的重要议题。"
@@ -701,7 +859,10 @@
               "en": "In conclusion, reading good books is not just a simple matter. It reflects our values and choices. Let's strive to create a more harmonious and prosperous world.",
               "zh": "总之，读好书绝非一件小事。它折射出我们的价值观与选择。让我们共同努力，创造一个更和谐、更繁荣的世界。"
             },
-            { "en": "Thank you for listening!", "zh": "感谢大家的聆听！" }
+            {
+              "en": "Thank you for listening!",
+              "zh": "感谢大家的聆听！"
+            }
           ]
         }
       ],
@@ -808,6 +969,21 @@
           ],
           "wordLimit": "不少于 80 词",
           "hints": []
+        },
+        {
+          "id": "custom-lihua-table-tennis-match",
+          "source": "用户补充题 29",
+          "isSichuanReal": false,
+          "title": "建议信：乒乓球友谊赛安排与建议",
+          "scenario": "29、你是李华，来自北方大学，你校乒乓球队应邀去澳大利亚参加乒乓球友谊赛。请你给举办学校相关负责人Mr.Williams写一封邮件询问相关事宜。\n内容要求：\n(1) 接受邀请，表示感谢；\n(2) 询问食宿、交通及比赛日程等方面的安排，并提出相关建议；\n(3) 词数80—120。",
+          "requirements": [
+            "接受邀请，表示感谢",
+            "询问食宿、交通及比赛日程等方面的安排，并提出相关建议"
+          ],
+          "wordLimit": "80-120 词",
+          "hints": [
+            "Mr. Williams 举办学校相关负责人"
+          ]
         }
       ],
       "essays": [
@@ -912,6 +1088,40 @@
               "zh": "李华"
             }
           ]
+        },
+        {
+          "promptId": "custom-lihua-table-tennis-match",
+          "templateId": "suggestion-2",
+          "paragraphs": [
+            {
+              "en": "Dear Mr. Williams,",
+              "zh": "尊敬的威廉姆斯先生："
+            },
+            {
+              "en": "Our table tennis team is grateful for your invitation to Australia and is happy to accept it. I’m glad you turned to me for advice on the arrangements of the friendly match. It’s totally normal to feel confused about this, and I’d like to share some practical suggestions with you based on my experience.",
+              "zh": "我们乒乓球队感谢您邀请我们前往澳大利亚，并且乐于接受这份邀请。很高兴您就友谊赛的各项安排来征求我的意见。对此感到困惑是很正常的，我想结合自己的经验与您分享一些实用的建议。"
+            },
+            {
+              "en": "First and foremost, you’d better tell us about the hotel and the meals. Besides, it is a good idea to give us the local transport details. If possible, you could also send us the match schedule in advance.",
+              "zh": "首先，您最好告知我们酒店和餐食的安排情况。其次，把当地交通的详细信息告诉我们会很有帮助。如果可能的话，您也可以提前把比赛日程发给我们。"
+            },
+            {
+              "en": "I believe these suggestions will be useful for you. If you have any other questions, feel free to contact me anytime.",
+              "zh": "我相信这些建议对您会很有帮助。如果你还有任何问题，随时可以联系我。"
+            },
+            {
+              "en": "Wish you all the best soon!",
+              "zh": "祝你一切顺利！"
+            },
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
         }
       ],
       "phraseGroups": [
@@ -999,6 +1209,35 @@
             {
               "en": "I’m looking forward to seeing you soon!",
               "zh": "期待早日见到你！"
+            }
+          ]
+        },
+        {
+          "title": "好词好句 · 乒乓友谊赛安排询问",
+          "items": [
+            {
+              "en": "Our table tennis team is grateful for your invitation to Australia and is happy to accept it.",
+              "zh": "我们乒乓球队感谢您邀请我们前往澳大利亚，并且乐于接受这份邀请。"
+            },
+            {
+              "en": "I'd like to share some practical suggestions with you based on my experience.",
+              "zh": "我想结合自己的经验与您分享一些实用的建议。"
+            },
+            {
+              "en": "you'd better tell us about the hotel and the meals",
+              "zh": "你最好告知我们酒店和餐食的安排情况。"
+            },
+            {
+              "en": "it is a good idea to give us the local transport details",
+              "zh": "把当地交通的详细信息告诉我们会很有帮助。"
+            },
+            {
+              "en": "you could also send us the match schedule in advance",
+              "zh": "你也可以提前把比赛日程发给我们。"
+            },
+            {
+              "en": "I believe these suggestions will be useful for you.",
+              "zh": "我相信这些建议对您会很有帮助。"
             }
           ]
         }
@@ -1156,6 +1395,138 @@
           ]
         }
       ]
+    },
+    {
+      "genre": "complaint",
+      "prompts": [
+        {
+          "id": "custom-lihua-watch-complaint",
+          "source": "用户补充题 30",
+          "isSichuanReal": false,
+          "title": "投诉信：代购手表质量问题",
+          "scenario": "30、你是李华，在海外代购网店买了一块手表，但是收货后发现了一些问题。请给该店店主Bob写信投诉。\n内容要求：\n(1) 遇到的具体问题；\n(2) 表达诉求;\n(3) 词数80-120。",
+          "requirements": [
+            "遇到的具体问题",
+            "表达诉求"
+          ],
+          "wordLimit": "80-120 词",
+          "hints": [
+            "Bob 店主"
+          ]
+        }
+      ],
+      "essays": [
+        {
+          "promptId": "custom-lihua-watch-complaint",
+          "templateId": "complaint-1",
+          "paragraphs": [
+            {
+              "en": "Dear Mr. Bob,",
+              "zh": "尊敬的鲍勃先生："
+            },
+            {
+              "en": "I am Li Hua, a customer who recently purchased a watchfrom your store. I am writing to express my deep disappointment and frustration.",
+              "zh": "我是李华，近期从贵网店购买了一块手表的顾客。我写信是为了表达我深深的失望与不满。"
+            },
+            {
+              "en": "Upon receiving the product and unpacking it, I noticed the watch stopped working after only two days. Additionally, one of the key functions, the waterproof function, doesn't work properly at all. I have followed the instruction manual meticulously, but to no avail. This has not only wasted my money but also caused me great inconvenience.",
+              "zh": "收到产品并拆开包装后，我发现手表仅两天就停止走时。此外，其中一项关键功能——防水功能——完全无法正常工作。我已严格按照使用说明操作，却毫无效果。这不仅浪费了我的钱，还给我造成极大不便。"
+            },
+            {
+              "en": "I sincerely hope you will take immediate action. I demand either a replacement with a flawless product or a full refund. Please respond within sevenbusiness days.",
+              "zh": "我真诚地希望您能立即采取行动。我要求要么更换一块无瑕疵的手表，要么全额退款。请在七个工作日内回复。"
+            },
+            {
+              "en": "Thank you.",
+              "zh": "谢谢。"
+            },
+            {
+              "en": "Yours sincerely,",
+              "zh": "衷心地，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "phraseGroups": [
+        {
+          "title": "好词好句 · 代购手表投诉",
+          "items": [
+            {
+              "en": "I am a customer who recently purchased a watch from your online store.",
+              "zh": "我是一名顾客，近期从贵网店购买了一块手表。"
+            },
+            {
+              "en": "I am writing to express my deep disappointment and frustration.",
+              "zh": "我写信是为了表达我深深的失望与不满。"
+            },
+            {
+              "en": "Upon receiving the product and unpacking it, I noticed the watch stopped working after only two days.",
+              "zh": "收到产品并拆开包装后，我发现手表仅两天就停止走时。"
+            },
+            {
+              "en": "one of the key functions, the waterproof function, doesn't work properly at all",
+              "zh": "其中一项关键功能——防水功能——完全无法正常工作。"
+            },
+            {
+              "en": "I demand either a replacement with a flawless product or a full refund.",
+              "zh": "我要求要么更换一块无瑕疵的产品，要么全额退款。"
+            },
+            {
+              "en": "Please respond within seven business days.",
+              "zh": "请在七个工作日内回复。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "genre": "proverb",
+      "prompts": [
+        {
+          "id": "custom-learn-from-failure",
+          "source": "用户补充题 36",
+          "isSichuanReal": false,
+          "title": "Learn from Failure（征文投稿）",
+          "scenario": "36、Directions: This part is to test your writing ability. You are required to complete the article according to the following information given below.\n在每个人的成长过程中，都难免经历失败。只有在失败中不断反思和成长，才能取得成功。某英语报社正在举办以 “Learn from Failure” 为题的征文活动。请你用英语写一篇短文投稿，内容包括：\n（1）你的一次失败经历；\n（2）从中得到的收获与感悟。\n注意：\n（1）不少于90个词；\n（2）可以适当增加细节，以使行文连贯。",
+          "requirements": [
+            "你的一次失败经历",
+            "从中得到的收获与感悟"
+          ],
+          "wordLimit": "不少于 90 词",
+          "hints": [
+            "Learn from Failure 从失败中学习"
+          ]
+        }
+      ],
+      "essays": [
+        {
+          "promptId": "custom-learn-from-failure",
+          "templateId": "proverb-1",
+          "paragraphs": [
+            {
+              "en": "Learn from Failure",
+              "zh": "从失败中学习"
+            },
+            {
+              "en": "As the old saying goes, failure is the mother of success. This proverb has been passed down through generations, carrying profound wisdom. What this proverb means is that we should learn from our failures instead of being frightened by them, since only reflection and growth lead to success. Numerous reasons/examples can be found to illustrate this saying.",
+              "zh": "正如古训所言，失败是成功之母。这句谚语代代相传，蕴含着深刻的智慧。它的含义是：我们应该从失败中学习而不是害怕失败，因为只有反思与成长才能带来成功。有许多理由和例子可以说明这一点。"
+            },
+            {
+              "en": "Above all, I once failed the campus English speech contest and froze on the stage. Besides, that failure taught me that preparation alone is not enough, for a speaker also needs confidence. Last but not least, every should admit that a setback is the best teacher we can ever have, because it shows us what to improve next time.",
+              "zh": "首先，我曾经在校园英语演讲比赛中失败过，在台上僵住了。其次，那次失败让我明白，光有准备是不够的，演讲者还需要自信。最后，不得不承认，挫折是我们能遇到的最好的老师，因为它清楚地告诉我们下一次该改进什么。"
+            },
+            {
+              "en": "In conclusion, the proverb holds great truth in our daily lives. It reminds us that only by reflecting on our failures can we keep moving forward. And before we achieve a more successful person, there is still a long way to go.",
+              "zh": "总之，这句谚语在日常生活中蕴含着至理。它提醒我们：只有不断反思自己的失败，我们才能继续前进。在我们成为更成功的自己之前，仍有很长的路要走。"
+            }
+          ]
+        }
+      ],
+      "phraseGroups": []
     }
   ]
 }

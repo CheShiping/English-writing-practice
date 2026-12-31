@@ -81,6 +81,28 @@
           "zh": "总之，这句谚语在我们的日常生活中极具现实意义。它提醒我们，无论取得何种成就，都应保持谦逊态度，摒弃傲慢之心。而想要成为更优秀、更上进的人，我们还有很长的路要走。"
         }
       ]
+    },
+    {
+      "promptId": "custom-learn-from-failure",
+      "templateId": "proverb-1",
+      "paragraphs": [
+        {
+          "en": "Learn from Failure",
+          "zh": "从失败中学习"
+        },
+        {
+          "en": "As the old saying goes, failure is the mother of success. This proverb has been passed down through generations, carrying profound wisdom. What this proverb means is that we should learn from our failures instead of being frightened by them, since only reflection and growth lead to success. Numerous reasons/examples can be found to illustrate this saying.",
+          "zh": "正如古训所言，失败是成功之母。这句谚语代代相传，蕴含着深刻的智慧。它的含义是：我们应该从失败中学习而不是害怕失败，因为只有反思与成长才能带来成功。有许多理由和例子可以说明这一点。"
+        },
+        {
+          "en": "Above all, I once failed the campus English speech contest and froze on the stage. Besides, that failure taught me that preparation alone is not enough, for a speaker also needs confidence. Last but not least, every should admit that a setback is the best teacher we can ever have, because it shows us what to improve next time.",
+          "zh": "首先，我曾经在校园英语演讲比赛中失败过，在台上僵住了。其次，那次失败让我明白，光有准备是不够的，演讲者还需要自信。最后，不得不承认，挫折是我们能遇到的最好的老师，因为它清楚地告诉我们下一次该改进什么。"
+        },
+        {
+          "en": "In conclusion, the proverb holds great truth in our daily lives. It reminds us that only by reflecting on our failures can we keep moving forward. And before we achieve a more successful person, there is still a long way to go.",
+          "zh": "总之，这句谚语在日常生活中蕴含着至理。它提醒我们：只有不断反思自己的失败，我们才能继续前进。在我们成为更成功的自己之前，仍有很长的路要走。"
+        }
+      ]
     }
   ],
   "phraseGroups": [],
@@ -96,6 +118,22 @@
         "用理由或例子阐释这句谚语"
       ],
       "wordLimit": "不少于 120 词",
+      "hasEssay": true
+    },
+    {
+      "id": "custom-learn-from-failure",
+      "source": "用户补充题 36",
+      "isSichuanReal": false,
+      "title": "Learn from Failure（征文投稿）",
+      "scenario": "36、Directions: This part is to test your writing ability. You are required to complete the article according to the following information given below.\n在每个人的成长过程中，都难免经历失败。只有在失败中不断反思和成长，才能取得成功。某英语报社正在举办以 “Learn from Failure” 为题的征文活动。请你用英语写一篇短文投稿，内容包括：\n（1）你的一次失败经历；\n（2）从中得到的收获与感悟。\n注意：\n（1）不少于90个词；\n（2）可以适当增加细节，以使行文连贯。",
+      "requirements": [
+        "你的一次失败经历",
+        "从中得到的收获与感悟"
+      ],
+      "wordLimit": "不少于 90 词",
+      "hints": [
+        "Learn from Failure 从失败中学习"
+      ],
       "hasEssay": true
     }
   ]

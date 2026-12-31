@@ -367,6 +367,40 @@
           "zh": "李华"
         }
       ]
+    },
+    {
+      "promptId": "custom-lihua-watch-complaint",
+      "templateId": "complaint-1",
+      "paragraphs": [
+        {
+          "en": "Dear Mr. Bob,",
+          "zh": "尊敬的鲍勃先生："
+        },
+        {
+          "en": "I am Li Hua, a customer who recently purchased a watchfrom your store. I am writing to express my deep disappointment and frustration.",
+          "zh": "我是李华，近期从贵网店购买了一块手表的顾客。我写信是为了表达我深深的失望与不满。"
+        },
+        {
+          "en": "Upon receiving the product and unpacking it, I noticed the watch stopped working after only two days. Additionally, one of the key functions, the waterproof function, doesn't work properly at all. I have followed the instruction manual meticulously, but to no avail. This has not only wasted my money but also caused me great inconvenience.",
+          "zh": "收到产品并拆开包装后，我发现手表仅两天就停止走时。此外，其中一项关键功能——防水功能——完全无法正常工作。我已严格按照使用说明操作，却毫无效果。这不仅浪费了我的钱，还给我造成极大不便。"
+        },
+        {
+          "en": "I sincerely hope you will take immediate action. I demand either a replacement with a flawless product or a full refund. Please respond within sevenbusiness days.",
+          "zh": "我真诚地希望您能立即采取行动。我要求要么更换一块无瑕疵的手表，要么全额退款。请在七个工作日内回复。"
+        },
+        {
+          "en": "Thank you.",
+          "zh": "谢谢。"
+        },
+        {
+          "en": "Yours sincerely,",
+          "zh": "衷心地，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
     }
   ],
   "phraseGroups": [
@@ -495,6 +529,35 @@
           "zh": "过敏"
         }
       ]
+    },
+    {
+      "title": "好词好句 · 代购手表投诉",
+      "items": [
+        {
+          "en": "I am a customer who recently purchased a watch from your online store.",
+          "zh": "我是一名顾客，近期从贵网店购买了一块手表。"
+        },
+        {
+          "en": "I am writing to express my deep disappointment and frustration.",
+          "zh": "我写信是为了表达我深深的失望与不满。"
+        },
+        {
+          "en": "Upon receiving the product and unpacking it, I noticed the watch stopped working after only two days.",
+          "zh": "收到产品并拆开包装后，我发现手表仅两天就停止走时。"
+        },
+        {
+          "en": "one of the key functions, the waterproof function, doesn't work properly at all",
+          "zh": "其中一项关键功能——防水功能——完全无法正常工作。"
+        },
+        {
+          "en": "I demand either a replacement with a flawless product or a full refund.",
+          "zh": "我要求要么更换一块无瑕疵的产品，要么全额退款。"
+        },
+        {
+          "en": "Please respond within seven business days.",
+          "zh": "请在七个工作日内回复。"
+        }
+      ]
     }
   ],
   "prompts": [
@@ -524,6 +587,22 @@
         "要求对方道歉及给出合理改进方案"
       ],
       "wordLimit": "100 词左右，格式规范",
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-watch-complaint",
+      "source": "用户补充题 30",
+      "isSichuanReal": false,
+      "title": "投诉信：代购手表质量问题",
+      "scenario": "30、你是李华，在海外代购网店买了一块手表，但是收货后发现了一些问题。请给该店店主Bob写信投诉。\n内容要求：\n(1) 遇到的具体问题；\n(2) 表达诉求;\n(3) 词数80-120。",
+      "requirements": [
+        "遇到的具体问题",
+        "表达诉求"
+      ],
+      "wordLimit": "80-120 词",
+      "hints": [
+        "Bob 店主"
+      ],
       "hasEssay": true
     }
   ]

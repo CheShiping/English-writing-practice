@@ -352,7 +352,7 @@ const inspectSession = async (tplName, blankTotal, scenarioNeedle, expectedTplCo
     const text = document.body.innerText;
     const tpl = [...document.querySelectorAll('button')].find((b) => b.innerText.includes('${tplName}'));
     const progress = (text.match(/已填[^\\n]*/) || [''])[0];
-    const tplCount = [...document.querySelectorAll('button')].filter((b) => /^模板[一二三四]/.test(b.innerText.trim())).length;
+    const tplCount = document.querySelectorAll('button[data-template-btn]').length;
     return JSON.stringify({
       scenario: text.includes('${scenarioNeedle}'),
       templateActive: tpl?.className.includes('bg-primary') ?? false,
@@ -461,9 +461,44 @@ if (!sharing.scenario || !sharing.templateActive || !sharing.blanksOk || !sharin
 await nextPrompt("校园英语诗歌创作大赛", "英语诗歌创作大赛通知题卡片未找到");
 const poetry = await inspectSession("模板一 · 万能通知", "0 \\/ 3", "英语俱乐部的负责人李华", 3);
 if (!poetry.scenario || !poetry.templateActive || !poetry.blanksOk || !poetry.tplCountOk) addonIssues.push(`英语诗歌创作大赛通知题套写不符: ${JSON.stringify(poetry)}`);
+
+// 切回选题页，再切到目标体裁开题。GenreSwitcher 只在选题阶段渲染，
+// 议论文还折叠在「展开议论文」后面，必须先展开。
+const backToPick = async () => {
+  await evalJson(`(() => { const b = [...document.querySelectorAll('button')].find((x) => x.innerText.includes('换一道题')); b?.click(); return '1'; })()`);
+  await wait(300);
+};
+const openGenre = async (label, expandArgument = false) => {
+  await backToPick();
+  if (expandArgument) {
+    await evalJson(`(() => { const b = [...document.querySelectorAll('button')].find((x) => x.innerText.includes('展开议论文')); b?.click(); return '1'; })()`);
+    await wait(300);
+  }
+  return switchGenre(label);
+};
+
+if (!(await openGenre("建议信")).switched) addonIssues.push("建议信按钮未找到");
+if (!(await clickCard("乒乓球友谊赛安排与建议")).clicked) addonIssues.push("李华乒乓友谊赛建议题卡片未找到");
+const tennis = await inspectSession("模板二 · 回复他人求助", "0 \\/ 4", "Mr.Williams", 2);
+if (!tennis.scenario || !tennis.templateActive || !tennis.blanksOk || !tennis.tplCountOk) addonIssues.push(`李华乒乓友谊赛建议题套写不符: ${JSON.stringify(tennis)}`);
+
+if (!(await openGenre("投诉信")).switched) addonIssues.push("投诉信按钮未找到");
+if (!(await clickCard("代购手表质量问题")).clicked) addonIssues.push("李华手表投诉题卡片未找到");
+const watch = await inspectSession("产品质量 · 模板一", "0 \\/ 5", "Bob", 4);
+if (!watch.scenario || !watch.templateActive || !watch.blanksOk || !watch.tplCountOk) addonIssues.push(`李华手表投诉题套写不符: ${JSON.stringify(watch)}`);
+
+if (!(await openGenre("申请信")).switched) addonIssues.push("申请信按钮未找到");
+if (!(await clickCard("英文主持人应聘")).clicked) addonIssues.push("李华主持人应聘题卡片未找到");
+const host = await inspectSession("模板二 · 志愿者/求职", "0 \\/ 3", "Recitation Contest", 2);
+if (!host.scenario || !host.templateActive || !host.blanksOk || !host.tplCountOk) addonIssues.push(`李华主持人应聘题套写不符: ${JSON.stringify(host)}`);
+
+if (!(await openGenre("谚语类议论文", true)).switched) addonIssues.push("谚语类议论文按钮未找到");
+if (!(await clickCard("Learn from Failure")).clicked) addonIssues.push("Learn from Failure 征文题卡片未找到");
+const failure = await inspectSession("范文结构 · 谚语类议论文", "0 \\/ 7", "Learn from Failure", 1);
+if (!failure.scenario || !failure.templateActive || !failure.blanksOk || !failure.tplCountOk) addonIssues.push(`Learn from Failure 征文题套写不符: ${JSON.stringify(failure)}`);
 if (consoleErrors.length) addonIssues.push(`console errors: ${consoleErrors[0]}`);
 if (addonIssues.length) broken += 1;
-console.log(`${addonIssues.length ? "FAIL" : "PASS"}  套写补充题  Judy=${judy.blanksOk} Mary=${mary.blanksOk} Amy=${amy.blanksOk} Wang=${wang.blanksOk} Li=${li.blanksOk} Eye=${eye.blanksOk} Book=${book.blanksOk} Museum=${museum.blanksOk} Paper=${paper.blanksOk} Alice=${alice.blanksOk} Festival=${festival.blanksOk} Lucy=${lucy.blanksOk} FirstAid=${firstAid.blanksOk} Beijing=${beijing.blanksOk} Sharing=${sharing.blanksOk} Poetry=${poetry.blanksOk}${addonIssues.length ? "  → " + addonIssues.join(" | ") : ""}`);
+console.log(`${addonIssues.length ? "FAIL" : "PASS"}  套写补充题  Judy=${judy.blanksOk} Mary=${mary.blanksOk} Amy=${amy.blanksOk} Wang=${wang.blanksOk} Li=${li.blanksOk} Eye=${eye.blanksOk} Book=${book.blanksOk} Museum=${museum.blanksOk} Paper=${paper.blanksOk} Alice=${alice.blanksOk} Festival=${festival.blanksOk} Lucy=${lucy.blanksOk} FirstAid=${firstAid.blanksOk} Beijing=${beijing.blanksOk} Sharing=${sharing.blanksOk} Poetry=${poetry.blanksOk} Tennis=${tennis.blanksOk} Watch=${watch.blanksOk} Host=${host.blanksOk} Failure=${failure.blanksOk}${addonIssues.length ? "  → " + addonIssues.join(" | ") : ""}`);
 
 // ---- 背模板 · 好词好句闪卡：补充题产出的词组必须可见 ----
 consoleErrors.length = 0;
@@ -481,6 +516,7 @@ const appFlash = await flashGroups("application");
 const speechFlash = await flashGroups("speech");
 const suggestionFlash = await flashGroups("suggestion");
 const noticeFlash = await flashGroups("notice");
+const complaintFlash = await flashGroups("complaint");
 const flashOk = recFlash.includes("好词好句 · 四川2022推荐景点")
   && recFlash.includes("好词好句 · 志愿者经历回信")
   && invFlash.includes("好词好句 · 民间艺术展邀请")
@@ -498,9 +534,12 @@ const flashOk = recFlash.includes("好词好句 · 四川2022推荐景点")
   && suggestionFlash.includes("好词好句 · 北京旅游建议")
   && noticeFlash.includes("好词好句 · 读书分享会通知")
   && noticeFlash.includes("好词好句 · 英语诗歌大赛通知")
+  && suggestionFlash.includes("好词好句 · 乒乓友谊赛安排询问")
+  && complaintFlash.includes("好词好句 · 代购手表投诉")
+  && appFlash.includes("好词好句 · 朗诵大赛主持人申请")
   && !consoleErrors.length;
 if (!flashOk) broken += 1;
-console.log(`${flashOk ? "PASS" : "FAIL"}  好词好句闪卡  推荐信=${recFlash.length}组 邀请信=${invFlash.length}组 申请信=${appFlash.length}组 演讲稿=${speechFlash.length}组 建议信=${suggestionFlash.length}组 通知=${noticeFlash.length}组${flashOk ? "" : "  → " + JSON.stringify({ recFlash, invFlash, appFlash, speechFlash, suggestionFlash, noticeFlash })}`);
+console.log(`${flashOk ? "PASS" : "FAIL"}  好词好句闪卡  推荐信=${recFlash.length}组 邀请信=${invFlash.length}组 申请信=${appFlash.length}组 演讲稿=${speechFlash.length}组 建议信=${suggestionFlash.length}组 通知=${noticeFlash.length}组 投诉信=${complaintFlash.length}组${flashOk ? "" : "  → " + JSON.stringify({ recFlash, invFlash, appFlash, speechFlash, suggestionFlash, noticeFlash, complaintFlash })}`);
 
 // ---- 模拟实战 · AI 评分与选中句优化入口 ----
 consoleErrors.length = 0;

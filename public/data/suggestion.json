@@ -343,6 +343,40 @@
           "zh": "李华"
         }
       ]
+    },
+    {
+      "promptId": "custom-lihua-table-tennis-match",
+      "templateId": "suggestion-2",
+      "paragraphs": [
+        {
+          "en": "Dear Mr. Williams,",
+          "zh": "尊敬的威廉姆斯先生："
+        },
+        {
+          "en": "Our table tennis team is grateful for your invitation to Australia and is happy to accept it. I’m glad you turned to me for advice on the arrangements of the friendly match. It’s totally normal to feel confused about this, and I’d like to share some practical suggestions with you based on my experience.",
+          "zh": "我们乒乓球队感谢您邀请我们前往澳大利亚，并且乐于接受这份邀请。很高兴您就友谊赛的各项安排来征求我的意见。对此感到困惑是很正常的，我想结合自己的经验与您分享一些实用的建议。"
+        },
+        {
+          "en": "First and foremost, you’d better tell us about the hotel and the meals. Besides, it is a good idea to give us the local transport details. If possible, you could also send us the match schedule in advance.",
+          "zh": "首先，您最好告知我们酒店和餐食的安排情况。其次，把当地交通的详细信息告诉我们会很有帮助。如果可能的话，您也可以提前把比赛日程发给我们。"
+        },
+        {
+          "en": "I believe these suggestions will be useful for you. If you have any other questions, feel free to contact me anytime.",
+          "zh": "我相信这些建议对您会很有帮助。如果你还有任何问题，随时可以联系我。"
+        },
+        {
+          "en": "Wish you all the best soon!",
+          "zh": "祝你一切顺利！"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
     }
   ],
   "phraseGroups": [
@@ -532,6 +566,35 @@
           "zh": "期待早日见到你！"
         }
       ]
+    },
+    {
+      "title": "好词好句 · 乒乓友谊赛安排询问",
+      "items": [
+        {
+          "en": "Our table tennis team is grateful for your invitation to Australia and is happy to accept it.",
+          "zh": "我们乒乓球队感谢您邀请我们前往澳大利亚，并且乐于接受这份邀请。"
+        },
+        {
+          "en": "I'd like to share some practical suggestions with you based on my experience.",
+          "zh": "我想结合自己的经验与您分享一些实用的建议。"
+        },
+        {
+          "en": "you'd better tell us about the hotel and the meals",
+          "zh": "你最好告知我们酒店和餐食的安排情况。"
+        },
+        {
+          "en": "it is a good idea to give us the local transport details",
+          "zh": "把当地交通的详细信息告诉我们会很有帮助。"
+        },
+        {
+          "en": "you could also send us the match schedule in advance",
+          "zh": "你也可以提前把比赛日程发给我们。"
+        },
+        {
+          "en": "I believe these suggestions will be useful for you.",
+          "zh": "我相信这些建议对您会很有帮助。"
+        }
+      ]
     }
   ],
   "prompts": [
@@ -604,6 +667,22 @@
       ],
       "wordLimit": "不少于 80 词",
       "hints": [],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-table-tennis-match",
+      "source": "用户补充题 29",
+      "isSichuanReal": false,
+      "title": "建议信：乒乓球友谊赛安排与建议",
+      "scenario": "29、你是李华，来自北方大学，你校乒乓球队应邀去澳大利亚参加乒乓球友谊赛。请你给举办学校相关负责人Mr.Williams写一封邮件询问相关事宜。\n内容要求：\n(1) 接受邀请，表示感谢；\n(2) 询问食宿、交通及比赛日程等方面的安排，并提出相关建议；\n(3) 词数80—120。",
+      "requirements": [
+        "接受邀请，表示感谢",
+        "询问食宿、交通及比赛日程等方面的安排，并提出相关建议"
+      ],
+      "wordLimit": "80-120 词",
+      "hints": [
+        "Mr. Williams 举办学校相关负责人"
+      ],
       "hasEssay": true
     }
   ]
