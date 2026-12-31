@@ -2,9 +2,17 @@
 
 ## 当前状态
 
-**最后更新：** 2026-12-29 11:40
-**会话 ID：** 2026-12-29-mock-ai-grading
-**当前功能：** feat-035 模拟实战 AI 评分（四川细则 25 分制）+ 绿/红点评 + 选句 AI 优化，已交付
+**最后更新：** 2026-12-31 22:50
+**会话 ID：** 2026-12-31-user-prompts-speech
+**当前功能：** feat-036 用户补充题 44、45 演讲稿两篇（保护眼睛 / 好书影响人生），已交付
+
+## 本轮（22:35–22:50）用户给题 44、45：两道演讲稿套模板入库
+
+- [x] 题 44 李华「保护眼睛」演讲（不少于 160 词，范文 230 词，要点：近视现状 / 造成原因 / 呼吁护眼）套「演讲稿 · 模板一 · 面向听众分享话题（含设问引入）」；/draft 出 4 空位（Li Hua / protecting our eyes / protecting our eyesight / protecting our eyes）
+- [x] 题 45「Good Books Can Affect Our Life」好书演讲（100 词左右，范文 160 词，要点：书籍重要性 / 喜欢的书籍类型 / 读书好处）套「演讲稿 · 模板二 · 面向同学发表演讲」；/draft 出 3 空位（Li Hua / reading good books / reading good books）
+- [x] 两组各 6 条好词好句进 /memorize 闪卡「好词好句 · 保护眼睛演讲」「好词好句 · 好书影响人生演讲」
+- [x] `scripts/genre_additions.json` 新增 speech 条目（不改模板、不自创模板）；`verify_ui.mjs` 套写补充题加 Eye/Book 断言、好词好句闪卡加 演讲稿=2组
+- [x] 验证：`./init.sh` 全绿（audit_data templates=30 essays=34 prompts=38 vocab=216 / audit_exam_genre / audit_exam_overrides / tsc 0 / build 18/18 / verify_ui 全项 PASS / verify_mock_grade PASS）
 
 ## 本轮（11:14–11:40）模拟实战 AI 评分
 

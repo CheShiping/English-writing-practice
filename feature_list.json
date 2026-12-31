@@ -355,6 +355,16 @@
       ],
       "status": "done",
       "evidence": "./init.sh 6/6 全绿：audit_data / audit_exam_genre / audit_exam_overrides / tsc 0 / build 18/18 / verify_ui 全项 PASS（新增「模拟实战 AI 评分」评分区与选句优化入口断言）/ verify_mock_grade PASS（mock 模型真实浏览器：20/25、亮点绿、问题红、提分建议、选句 AI 优化结果全部可见）；mock-llm + jiti 跑通 gradeEssay/polishEssay 新字段解析（2026-12-29）"
+    },
+    {
+      "id": "feat-036",
+      "name": "用户补充题 44、45：演讲稿两篇（保护眼睛 / 好书影响人生，模板套写 + 好词好句）",
+      "description": "按 AGENTS.md 约定把两道演讲题写入 genre_additions.json，均套用讲义现有模板、不改模板：题 44 李华「保护眼睛」演讲（不少于 160 词，范文 230 词覆盖近视现状 / 造成原因 / 呼吁护眼）套「演讲稿 · 模板一 · 面向听众分享话题（含设问引入）」，/draft 出 4 空位（Li Hua / protecting our eyes / protecting our eyesight / protecting our eyes）；题 45「Good Books Can Affect Our Life」好书演讲（100 词左右，范文 160 词覆盖书籍重要性 / 喜欢的书籍类型 / 读书好处）套「演讲稿 · 模板二 · 面向同学发表演讲」，/draft 出 3 空位（Li Hua / reading good books / reading good books）；两组各 6 条好词好句进 /memorize 闪卡「好词好句 · 保护眼睛演讲」「好词好句 · 好书影响人生演讲」。",
+      "dependencies": [
+        "feat-034"
+      ],
+      "status": "done",
+      "evidence": "./init.sh 全绿：audit_data OK（templates=30 essays=34 prompts=38 vocab=216）/ audit_exam_genre OK / audit_exam_overrides OK / tsc 0 / build 18/18 / verify_ui 全项 PASS，套写补充题新增 Eye=true（模板一、0/4 空位）与 Book=true（模板二、0/3 空位），好词好句闪卡 演讲稿=2组（2026-12-31）"
     }
   ]
 }

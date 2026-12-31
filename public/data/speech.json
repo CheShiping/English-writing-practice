@@ -209,9 +209,120 @@
           "zh": "感谢大家的聆听！"
         }
       ]
+    },
+    {
+      "promptId": "custom-lihua-eye-care-speech",
+      "templateId": "speech-1",
+      "paragraphs": [
+        {
+          "en": "Good morning, ladies and gentlemen,",
+          "zh": "早上好，女士们、先生们："
+        },
+        {
+          "en": "My name is Li Hua, and it’s my great honor to stand here today to share with you something about protecting our eyes. In our daily lives, we are constantly faced with situations related to this issue, therefore, protecting our eyesight is an essential part of our existence. What’s the reason? What can we do to solve such a serious problem?",
+          "zh": "我叫李华，非常荣幸今天能站在这里，与大家分享关于保护眼睛的一些想法。在日常生活中，我们不断面临与这一问题相关的情况，因此，保护视力是我们生活中不可或缺的一部分。原因是什么呢？我们又该如何解决如此严峻的问题呢？"
+        },
+        {
+          "en": "Firstly, nearsightedness is becoming more and more common among students. According to a recent survey, more than half of the students in our school have to wear glasses, and the number is still rising. Secondly, there are several reasons for this problem. Many students spend too much time staring at mobile phones and computer screens, which makes their eyes very tired. Besides, some of them read in dim light or keep their eyes too close to books, and few of them take enough exercise outdoors. Thirdly, we must take action to protect our eyes. We should take a short break and look far away after using our eyes for a while. It is also a good idea to spend more time on outdoor sports and get enough sleep.",
+          "zh": "首先，近视在学生中越来越普遍。据最近的一项调查，我校一半以上的学生不得不戴眼镜，而且这个数字仍在上升。其次，造成这一问题的原因有好几个。许多学生花太多时间盯着手机和电脑屏幕，这让他们的眼睛非常疲劳。此外，有些人在昏暗的光线下看书，或把眼睛离书本太近，而且很少有人到户外进行足够的锻炼。第三，我们必须行动起来保护眼睛。用眼一段时间后，我们应该短暂休息并眺望远方。多参加户外运动、保证充足睡眠也是好主意。"
+        },
+        {
+          "en": "In conclusion, protecting our eyes is not only relevant but crucial to our lives. I sincerely hope that each and every one of you will take action and take it seriously.",
+          "zh": "总之，保护眼睛不仅与我们的生活息息相关，而且至关重要。我真诚地希望每一位同学都能采取行动，认真对待这件事。"
+        },
+        {
+          "en": "Thank you for your attention!",
+          "zh": "感谢大家的聆听！"
+        }
+      ]
+    },
+    {
+      "promptId": "custom-lihua-good-books-speech",
+      "templateId": "speech-2",
+      "paragraphs": [
+        {
+          "en": "Good morning, dear students,",
+          "zh": "早上好，亲爱的同学们："
+        },
+        {
+          "en": "My name is Li Hua, and it's my great honor to stand here and deliver a speech. Recently, the topic of reading good books has been brought into focus. It has become a vital issue that concerns each and every one of us.",
+          "zh": "我叫李华，非常荣幸能站在这里发表演讲。最近，“读好书”这一话题备受关注。它已成为一个关乎我们每个人的重要议题。"
+        },
+        {
+          "en": "Firstly, books are very important to our growth, because they open up a new world to us and teach us how to think. Secondly, among all kinds of books, I like novels and history books best, as they tell me stories about different people and times. Thirdly, reading good books brings me many benefits. It makes me wiser and more confident, and it also helps me relax after a busy day. Therefore, let's read more good books and make reading a habit.",
+          "zh": "首先，书籍对我们的成长非常重要，因为它们为我们打开了一个新世界，并教会我们如何思考。其次，在各类书籍中，我最喜欢小说和历史书，因为它们向我讲述不同人物和时代的故事。第三，读好书带给我许多益处。它让我更明智、更自信，也帮我在忙碌一天后放松身心。因此，让我们多读好书，把阅读变成一种习惯。"
+        },
+        {
+          "en": "In conclusion, reading good books is not just a simple matter. It reflects our values and choices. Let's strive to create a more harmonious and prosperous world.",
+          "zh": "总之，读好书绝非一件小事。它折射出我们的价值观与选择。让我们共同努力，创造一个更和谐、更繁荣的世界。"
+        },
+        {
+          "en": "Thank you for listening!",
+          "zh": "感谢大家的聆听！"
+        }
+      ]
     }
   ],
-  "phraseGroups": [],
+  "phraseGroups": [
+    {
+      "title": "好词好句 · 保护眼睛演讲",
+      "items": [
+        {
+          "en": "My name is Li Hua, and it’s my great honor to stand here today to share with you something about protecting our eyes.",
+          "zh": "我叫李华，非常荣幸今天能站在这里，与大家分享关于保护眼睛的一些想法。"
+        },
+        {
+          "en": "Firstly, nearsightedness is becoming more and more common among students.",
+          "zh": "首先，近视在学生中越来越普遍。"
+        },
+        {
+          "en": "More than half of the students in our school have to wear glasses, and the number is still rising.",
+          "zh": "我校一半以上的学生不得不戴眼镜，而且这个数字仍在上升。"
+        },
+        {
+          "en": "Many students spend too much time staring at mobile phones and computer screens, which makes their eyes very tired.",
+          "zh": "许多学生花太多时间盯着手机和电脑屏幕，这让他们的眼睛非常疲劳。"
+        },
+        {
+          "en": "We should take a short break and look far away after using our eyes for a while.",
+          "zh": "用眼一段时间后，我们应该短暂休息并眺望远方。"
+        },
+        {
+          "en": "I sincerely hope that each and every one of you will take action and take it seriously.",
+          "zh": "我真诚地希望每一位同学都能采取行动，认真对待这件事。"
+        }
+      ]
+    },
+    {
+      "title": "好词好句 · 好书影响人生演讲",
+      "items": [
+        {
+          "en": "Recently, the topic of reading good books has been brought into focus.",
+          "zh": "最近，“读好书”这一话题备受关注。"
+        },
+        {
+          "en": "Books are very important to our growth, because they open up a new world to us and teach us how to think.",
+          "zh": "书籍对我们的成长非常重要，因为它们为我们打开了一个新世界，并教会我们如何思考。"
+        },
+        {
+          "en": "Among all kinds of books, I like novels and history books best, as they tell me stories about different people and times.",
+          "zh": "在各类书籍中，我最喜欢小说和历史书，因为它们向我讲述不同人物和时代的故事。"
+        },
+        {
+          "en": "Reading good books makes me wiser and more confident.",
+          "zh": "读好书让我更明智、更自信。"
+        },
+        {
+          "en": "It also helps me relax after a busy day.",
+          "zh": "它还能帮我在忙碌一天后放松身心。"
+        },
+        {
+          "en": "Let's read more good books and make reading a habit.",
+          "zh": "让我们多读好书，把阅读变成一种习惯。"
+        }
+      ]
+    }
+  ],
   "prompts": [
     {
       "id": "speech-sc-2025",
@@ -238,6 +349,36 @@
         "环境"
       ],
       "wordLimit": "100-120 词",
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-eye-care-speech",
+      "source": "用户补充题 44",
+      "isSichuanReal": false,
+      "title": "演讲稿：保护眼睛",
+      "scenario": "Directions: For this part, you are allowed 30 minutes to write A Speech. You should write at least 160 words, and your composition should be based on the outline given in Chinese below and write your composition on the ANSWER SHEET.\n假如你是李华，你校将举办以保护眼睛为主题的英语演讲比赛。你有意报名参加，请写一篇演讲稿，内容包括：\n（1）学生近视的现状；\n（2）造成近视的原因；\n（3）呼吁大家保护眼睛。",
+      "requirements": [
+        "学生近视的现状",
+        "造成近视的原因",
+        "呼吁大家保护眼睛"
+      ],
+      "wordLimit": "不少于 160 词",
+      "hints": [],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-good-books-speech",
+      "source": "用户补充题 45",
+      "isSichuanReal": false,
+      "title": "演讲稿：好书影响人生",
+      "scenario": "你校今年英语节将举行以“Good Books Can Affect Our Life”为主题的英语演讲比赛，鼓励大家“多读书、读好书”。请你写一篇演讲稿，内容包括：\n(1) 书籍的重要性;\n(2) 你喜欢的书籍类型;\n(3) 读书给你带来的好处。\n注意：\n(1) 词数100左右;\n(2) 可适当增加细节，使行文连贯。",
+      "requirements": [
+        "书籍的重要性",
+        "你喜欢的书籍类型",
+        "读书给你带来的好处"
+      ],
+      "wordLimit": "100 词左右",
+      "hints": [],
       "hasEssay": true
     }
   ]

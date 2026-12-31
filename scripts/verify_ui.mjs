@@ -395,9 +395,22 @@ await wait(300);
 if (!(await clickCard("垃圾分类志愿者")).clicked) addonIssues.push("李华垃圾分类志愿者题卡片未找到");
 const li = await inspectSession("模板二 · 志愿者/求职", "0 \\/ 3", "伦敦");
 if (!li.scenario || !li.templateActive || !li.blanksOk) addonIssues.push(`李华题套写不符: ${JSON.stringify(li)}`);
+
+await evalJson(`(() => { const b = [...document.querySelectorAll('button')].find((x) => x.innerText.includes('换一道题')); b?.click(); return '1'; })()`);
+await wait(300);
+if (!(await switchGenre("演讲稿")).switched) addonIssues.push("演讲稿按钮未找到");
+if (!(await clickCard("保护眼睛")).clicked) addonIssues.push("李华护眼演讲题卡片未找到");
+const eye = await inspectSession("模板一", "0 \\/ 4", "at least 160 words", 2);
+if (!eye.scenario || !eye.templateActive || !eye.blanksOk || !eye.tplCountOk) addonIssues.push(`李华护眼演讲题套写不符: ${JSON.stringify(eye)}`);
+
+await evalJson(`(() => { const b = [...document.querySelectorAll('button')].find((x) => x.innerText.includes('换一道题')); b?.click(); return '1'; })()`);
+await wait(300);
+if (!(await clickCard("好书影响人生")).clicked) addonIssues.push("李华好书演讲题卡片未找到");
+const book = await inspectSession("模板二", "0 \\/ 3", "Good Books Can Affect Our Life", 2);
+if (!book.scenario || !book.templateActive || !book.blanksOk || !book.tplCountOk) addonIssues.push(`李华好书演讲题套写不符: ${JSON.stringify(book)}`);
 if (consoleErrors.length) addonIssues.push(`console errors: ${consoleErrors[0]}`);
 if (addonIssues.length) broken += 1;
-console.log(`${addonIssues.length ? "FAIL" : "PASS"}  套写补充题  Judy=${judy.blanksOk} Mary=${mary.blanksOk} Amy=${amy.blanksOk} Wang=${wang.blanksOk} Li=${li.blanksOk}${addonIssues.length ? "  → " + addonIssues.join(" | ") : ""}`);
+console.log(`${addonIssues.length ? "FAIL" : "PASS"}  套写补充题  Judy=${judy.blanksOk} Mary=${mary.blanksOk} Amy=${amy.blanksOk} Wang=${wang.blanksOk} Li=${li.blanksOk} Eye=${eye.blanksOk} Book=${book.blanksOk}${addonIssues.length ? "  → " + addonIssues.join(" | ") : ""}`);
 
 // ---- 背模板 · 好词好句闪卡：补充题产出的词组必须可见 ----
 consoleErrors.length = 0;
@@ -412,15 +425,18 @@ const flashGroups = async (genre) => {
 const recFlash = await flashGroups("recommendation");
 const invFlash = await flashGroups("invitation");
 const appFlash = await flashGroups("application");
+const speechFlash = await flashGroups("speech");
 const flashOk = recFlash.includes("好词好句 · 四川2022推荐景点")
   && recFlash.includes("好词好句 · 志愿者经历回信")
   && invFlash.includes("好词好句 · 民间艺术展邀请")
   && invFlash.includes("好词好句 · 口语互练邀请")
   && appFlash.includes("好词好句 · 爱心读书员申请")
   && appFlash.includes("好词好句 · 垃圾分类志愿者申请")
+  && speechFlash.includes("好词好句 · 保护眼睛演讲")
+  && speechFlash.includes("好词好句 · 好书影响人生演讲")
   && !consoleErrors.length;
 if (!flashOk) broken += 1;
-console.log(`${flashOk ? "PASS" : "FAIL"}  好词好句闪卡  推荐信=${recFlash.length}组 邀请信=${invFlash.length}组 申请信=${appFlash.length}组${flashOk ? "" : "  → " + JSON.stringify({ recFlash, invFlash, appFlash })}`);
+console.log(`${flashOk ? "PASS" : "FAIL"}  好词好句闪卡  推荐信=${recFlash.length}组 邀请信=${invFlash.length}组 申请信=${appFlash.length}组 演讲稿=${speechFlash.length}组${flashOk ? "" : "  → " + JSON.stringify({ recFlash, invFlash, appFlash, speechFlash })}`);
 
 // ---- 模拟实战 · AI 评分与选中句优化入口 ----
 consoleErrors.length = 0;
