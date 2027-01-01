@@ -496,9 +496,51 @@ if (!(await openGenre("谚语类议论文", true)).switched) addonIssues.push("�
 if (!(await clickCard("Learn from Failure")).clicked) addonIssues.push("Learn from Failure 征文题卡片未找到");
 const failure = await inspectSession("范文结构 · 谚语类议论文", "0 \\/ 7", "Learn from Failure", 1);
 if (!failure.scenario || !failure.templateActive || !failure.blanksOk || !failure.tplCountOk) addonIssues.push(`Learn from Failure 征文题套写不符: ${JSON.stringify(failure)}`);
+
+if (!(await openGenre("建议信")).switched) addonIssues.push("建议信按钮未找到");
+if (!(await clickCard("成都生活与学习建议")).clicked) addonIssues.push("David 成都生活学习建议题卡片未找到");
+const chengdu = await inspectSession("模板二 · 回复他人求助", "0 \\/ 4", "David", 2);
+if (!chengdu.scenario || !chengdu.templateActive || !chengdu.blanksOk || !chengdu.tplCountOk) addonIssues.push(`David 成都建议题套写不符: ${JSON.stringify(chengdu)}`);
+
+await nextPrompt("给大一新生的心理健康建议", "大一新生心理健康建议题卡片未找到");
+const mental = await inspectSession("模板一 · 针对问题提建议", "0 \\/ 11", "心理健康", 2);
+if (!mental.scenario || !mental.templateActive || !mental.blanksOk || !mental.tplCountOk) addonIssues.push(`新生心理健康建议题套写不符: ${JSON.stringify(mental)}`);
+
+await nextPrompt("Jim 融入寄宿家庭", "Jim 寄宿家庭建议题卡片未找到");
+const jim = await inspectSession("模板二 · 回复他人求助", "0 \\/ 4", "Jim", 2);
+if (!jim.scenario || !jim.templateActive || !jim.blanksOk || !jim.tplCountOk) addonIssues.push(`Jim 寄宿家庭建议题套写不符: ${JSON.stringify(jim)}`);
+
+await nextPrompt("建议 Peter 乘坐高铁", "Peter 高铁建议题卡片未找到");
+const rail = await inspectSession("模板二 · 回复他人求助", "0 \\/ 4", "Peter", 2);
+if (!rail.scenario || !rail.templateActive || !rail.blanksOk || !rail.tplCountOk) addonIssues.push(`Peter 高铁建议题套写不符: ${JSON.stringify(rail)}`);
+
+if (!(await openGenre("申请信")).switched) addonIssues.push("申请信按钮未找到");
+if (!(await clickCard("晨光希望小学英语辅导")).clicked) addonIssues.push("希望小学辅导申请题卡片未找到");
+const tutor = await inspectSession("模板二 · 志愿者/求职", "0 \\/ 3", "Chenguang Hope School", 2);
+if (!tutor.scenario || !tutor.templateActive || !tutor.blanksOk || !tutor.tplCountOk) addonIssues.push(`希望小学辅导申请题套写不符: ${JSON.stringify(tutor)}`);
+
+if (!(await openGenre("感谢信")).switched) addonIssues.push("感谢信按钮未找到");
+if (!(await clickCard("感谢新加坡导游 Cathy")).clicked) addonIssues.push("感谢导游 Cathy 题卡片未找到");
+const cathy = await inspectSession("模板二", "0 \\/ 3", "Cathy", 2);
+if (!cathy.scenario || !cathy.templateActive || !cathy.blanksOk || !cathy.tplCountOk) addonIssues.push(`感谢导游 Cathy 题套写不符: ${JSON.stringify(cathy)}`);
+
+if (!(await openGenre("投诉信")).switched) addonIssues.push("投诉信按钮未找到");
+if (!(await clickCard("英国手机店的手机故障")).clicked) addonIssues.push("英国手机店投诉题卡片未找到");
+const ukPhone = await inspectSession("产品质量 · 模板一", "0 \\/ 5", "手机店", 4);
+if (!ukPhone.scenario || !ukPhone.templateActive || !ukPhone.blanksOk || !ukPhone.tplCountOk) addonIssues.push(`英国手机店投诉题套写不符: ${JSON.stringify(ukPhone)}`);
+
+if (!(await openGenre("通知")).switched) addonIssues.push("通知按钮未找到");
+if (!(await clickCard("月亮湖徒步旅行")).clicked) addonIssues.push("月亮湖徒步通知题卡片未找到");
+const moon = await inspectSession("模板二 · 活动通知", "0 \\/ 4", "月亮湖", 3);
+if (!moon.scenario || !moon.templateActive || !moon.blanksOk || !moon.tplCountOk) addonIssues.push(`月亮湖徒步通知题套写不符: ${JSON.stringify(moon)}`);
+
+if (!(await openGenre("演讲稿")).switched) addonIssues.push("演讲稿按钮未找到");
+if (!(await clickCard("介绍我的家乡")).clicked) addonIssues.push("介绍家乡发言题卡片未找到");
+const hometown = await inspectSession("模板二", "0 \\/ 3", "国际青年联谊会", 2);
+if (!hometown.scenario || !hometown.templateActive || !hometown.blanksOk || !hometown.tplCountOk) addonIssues.push(`介绍家乡发言题套写不符: ${JSON.stringify(hometown)}`);
 if (consoleErrors.length) addonIssues.push(`console errors: ${consoleErrors[0]}`);
 if (addonIssues.length) broken += 1;
-console.log(`${addonIssues.length ? "FAIL" : "PASS"}  套写补充题  Judy=${judy.blanksOk} Mary=${mary.blanksOk} Amy=${amy.blanksOk} Wang=${wang.blanksOk} Li=${li.blanksOk} Eye=${eye.blanksOk} Book=${book.blanksOk} Museum=${museum.blanksOk} Paper=${paper.blanksOk} Alice=${alice.blanksOk} Festival=${festival.blanksOk} Lucy=${lucy.blanksOk} FirstAid=${firstAid.blanksOk} Beijing=${beijing.blanksOk} Sharing=${sharing.blanksOk} Poetry=${poetry.blanksOk} Tennis=${tennis.blanksOk} Watch=${watch.blanksOk} Host=${host.blanksOk} Failure=${failure.blanksOk}${addonIssues.length ? "  → " + addonIssues.join(" | ") : ""}`);
+console.log(`${addonIssues.length ? "FAIL" : "PASS"}  套写补充题  Judy=${judy.blanksOk} Mary=${mary.blanksOk} Amy=${amy.blanksOk} Wang=${wang.blanksOk} Li=${li.blanksOk} Eye=${eye.blanksOk} Book=${book.blanksOk} Museum=${museum.blanksOk} Paper=${paper.blanksOk} Alice=${alice.blanksOk} Festival=${festival.blanksOk} Lucy=${lucy.blanksOk} FirstAid=${firstAid.blanksOk} Beijing=${beijing.blanksOk} Sharing=${sharing.blanksOk} Poetry=${poetry.blanksOk} Tennis=${tennis.blanksOk} Watch=${watch.blanksOk} Host=${host.blanksOk} Failure=${failure.blanksOk} Chengdu=${chengdu.blanksOk} Mental=${mental.blanksOk} Jim=${jim.blanksOk} Rail=${rail.blanksOk} Tutor=${tutor.blanksOk} Cathy=${cathy.blanksOk} UKPhone=${ukPhone.blanksOk} Moon=${moon.blanksOk} Hometown=${hometown.blanksOk}${addonIssues.length ? "  → " + addonIssues.join(" | ") : ""}`);
 
 // ---- 背模板 · 好词好句闪卡：补充题产出的词组必须可见 ----
 consoleErrors.length = 0;
@@ -517,6 +559,7 @@ const speechFlash = await flashGroups("speech");
 const suggestionFlash = await flashGroups("suggestion");
 const noticeFlash = await flashGroups("notice");
 const complaintFlash = await flashGroups("complaint");
+const thanksFlash = await flashGroups("thanks");
 const flashOk = recFlash.includes("好词好句 · 四川2022推荐景点")
   && recFlash.includes("好词好句 · 志愿者经历回信")
   && invFlash.includes("好词好句 · 民间艺术展邀请")
@@ -535,11 +578,20 @@ const flashOk = recFlash.includes("好词好句 · 四川2022推荐景点")
   && noticeFlash.includes("好词好句 · 读书分享会通知")
   && noticeFlash.includes("好词好句 · 英语诗歌大赛通知")
   && suggestionFlash.includes("好词好句 · 乒乓友谊赛安排询问")
+  && suggestionFlash.includes("好词好句 · 成都生活学习建议")
+  && suggestionFlash.includes("好词好句 · 新生心理健康建议")
+  && suggestionFlash.includes("好词好句 · 寄宿家庭融入建议")
+  && suggestionFlash.includes("好词好句 · 高铁出行建议")
   && complaintFlash.includes("好词好句 · 代购手表投诉")
+  && complaintFlash.includes("好词好句 · 英国手机店投诉")
   && appFlash.includes("好词好句 · 朗诵大赛主持人申请")
+  && appFlash.includes("好词好句 · 希望小学辅导申请")
+  && thanksFlash.includes("好词好句 · 感谢导游 Cathy")
+  && noticeFlash.includes("好词好句 · 月亮湖徒步通知")
+  && speechFlash.includes("好词好句 · 介绍家乡发言")
   && !consoleErrors.length;
 if (!flashOk) broken += 1;
-console.log(`${flashOk ? "PASS" : "FAIL"}  好词好句闪卡  推荐信=${recFlash.length}组 邀请信=${invFlash.length}组 申请信=${appFlash.length}组 演讲稿=${speechFlash.length}组 建议信=${suggestionFlash.length}组 通知=${noticeFlash.length}组 投诉信=${complaintFlash.length}组${flashOk ? "" : "  → " + JSON.stringify({ recFlash, invFlash, appFlash, speechFlash, suggestionFlash, noticeFlash, complaintFlash })}`);
+console.log(`${flashOk ? "PASS" : "FAIL"}  好词好句闪卡  推荐信=${recFlash.length}组 邀请信=${invFlash.length}组 申请信=${appFlash.length}组 演讲稿=${speechFlash.length}组 建议信=${suggestionFlash.length}组 通知=${noticeFlash.length}组 投诉信=${complaintFlash.length}组 感谢信=${thanksFlash.length}组${flashOk ? "" : "  → " + JSON.stringify({ recFlash, invFlash, appFlash, speechFlash, suggestionFlash, noticeFlash, complaintFlash, thanksFlash })}`);
 
 // ---- 模拟实战 · AI 评分与选中句优化入口 ----
 consoleErrors.length = 0;

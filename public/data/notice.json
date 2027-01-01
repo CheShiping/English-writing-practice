@@ -307,6 +307,32 @@
           "zh": "6 月 1 日"
         }
       ]
+    },
+    {
+      "promptId": "custom-lihua-moon-lake-hiking-notice",
+      "templateId": "notice-2",
+      "paragraphs": [
+        {
+          "en": "Dear students,",
+          "zh": "亲爱的同学们："
+        },
+        {
+          "en": "We are excited to announce that an outdoor hiking trip to the Moon Lake is scheduled to take place. The activity/event is designed to strengthen our physical fitness and enjoy the natural beauty.",
+          "zh": "我们很高兴地宣布，由学生会组织一次前往月亮湖的户外徒步旅行。此次活动旨在增强我们的体质、欣赏自然之美。"
+        },
+        {
+          "en": "The specific details are as follows. It will be held on this Saturdayat 8:00 a.m.in the north gate area of our school. The highlights of the activity involve a walking tour around the lake, a simple outdoor picnic, and collecting a small sample of lake water for the test, wear sports shoes, bring enough drinking water and never litter on the way, and _________（活动亮点或主要内容 3）. Moreover, participants are advised to _______（注意事项）.",
+          "zh": "具体安排如下：本周六上午八点在学校北门区域集合。活动内容包括环湖徒步、简短的户外野餐，以及采集少量湖水样本用于检验湖水是否被污染。此外，请穿运动鞋、带足饮用水，并且沿途不要乱扔垃圾。"
+        },
+        {
+          "en": "If you have any questions or concerns, please don't hesitate to reach out to Li Hua atlihua@126.com. We look forward to your enthusiastic participation and hope you have a great time.",
+          "zh": "如有任何疑问或顾虑，请随时通过 lihua@126.com 与我联系。我们期待你的积极参与，也祝大家玩得开心。"
+        },
+        {
+          "en": "The Students' Union",
+          "zh": "学生会"
+        }
+      ]
     }
   ],
   "phraseGroups": [
@@ -482,6 +508,35 @@
           "zh": "期待大家积极参与。"
         }
       ]
+    },
+    {
+      "title": "好词好句 · 月亮湖徒步通知",
+      "items": [
+        {
+          "en": "We are pleased to inform you that a hiking trip to the Moon Lake is going to be organized by our Students' Union.",
+          "zh": "我们很高兴地通知大家，由学生会组织一次前往月亮湖的徒步旅行。"
+        },
+        {
+          "en": "This event aims to strengthen our physical fitness and enjoy the natural beauty.",
+          "zh": "此次活动旨在增强我们的体质、欣赏自然之美。"
+        },
+        {
+          "en": "the hiking trip will take place at the north gate of our school at 8:00 a.m. on this Saturday",
+          "zh": "徒步旅行将于本周六上午八点在学校北门口集合。"
+        },
+        {
+          "en": "the activity will include a walking tour around the lake and a simple outdoor picnic",
+          "zh": "活动内容包括环湖徒步和简短的户外野餐。"
+        },
+        {
+          "en": "all students are welcome to take part",
+          "zh": "欢迎所有同学参加。"
+        },
+        {
+          "en": "wear sports shoes, bring enough drinking water and never litter on the way",
+          "zh": "请穿运动鞋、带足饮用水，并且沿途不要乱扔垃圾。"
+        }
+      ]
     }
   ],
   "prompts": [
@@ -552,6 +607,22 @@
         "鼓励大家踊跃参加"
       ],
       "wordLimit": "80-120 词",
+      "hints": [],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-moon-lake-hiking-notice",
+      "source": "用户补充题 28",
+      "isSichuanReal": false,
+      "title": "通知：月亮湖徒步旅行",
+      "scenario": "28、假如你是校学生会主席，你们学校要组织一次去月亮湖的徒步旅行。请你用英文写一则通知。内容应包括集合时间（本周六上午8:00）、集合地点（学校北门口）、必备物品（运动鞋、饮用水等），还应说明注意事项（如不随地扔垃圾、采集湖水样本用于检验湖水是否被污染等）。",
+      "requirements": [
+        "集合时间（本周六上午8:00）",
+        "集合地点（学校北门口）",
+        "必备物品（运动鞋、饮用水等）",
+        "注意事项（不随地扔垃圾、采集湖水样本用于检验湖水是否被污染等）"
+      ],
+      "wordLimit": "100 词左右",
       "hints": [],
       "hasEssay": true
     }

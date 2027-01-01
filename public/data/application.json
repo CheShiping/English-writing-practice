@@ -342,6 +342,36 @@
           "zh": "李华"
         }
       ]
+    },
+    {
+      "promptId": "custom-lihua-chenguang-hope-school-tutor",
+      "templateId": "application-2",
+      "paragraphs": [
+        {
+          "en": "Dear Members of the Selection Committee,",
+          "zh": "尊敬的评选组各位委员："
+        },
+        {
+          "en": "I am Li Hua. I hope you are having a pleasant day. I am writing to apply for the position of an English tutor for the summer volunteer program at Chenguang Hope School. After learning about the requirements of this position, I am confident that I am qualified for this role.",
+          "zh": "我是李华。祝您工作顺利、心情愉快。我写信是为了申请晨光希望小学暑假英语辅导志愿者的岗位。在了解了这一岗位的任职要求后，我有信心自己能够胜任这份工作。"
+        },
+        {
+          "en": "I am a responsible and organized person who is good at patient and responsible. I have experience in helping two classmates from primary school with their English, which enables me to handle the work of this position well. I am willing to devote my spare time to the job.",
+          "zh": "我是一个耐心而有责任感的人，擅长与小学生沟通。我曾帮助过两名小学生辅导功课，他们的英语有了明显进步，这段经历让我能胜任这一岗位的工作。我愿意把自己的暑假时间投入到这份工作中。"
+        },
+        {
+          "en": "If I am accepted, I will try my best to fulfill my duties and live up to your expectations. I sincerely hope you can give me this opportunity. Thank you for your time and consideration.",
+          "zh": "若能有幸入选，我定会竭尽全力履行岗位职责，不辜负您的期望。我衷心希望您能给予我这个机会。感谢您抽出时间审阅我的申请。"
+        },
+        {
+          "en": "Yours sincerely,",
+          "zh": "此致"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
     }
   ],
   "phraseGroups": [
@@ -509,6 +539,35 @@
           "zh": "我衷心希望您能给予我这个机会。"
         }
       ]
+    },
+    {
+      "title": "好词好句 · 希望小学辅导申请",
+      "items": [
+        {
+          "en": "I am writing to apply for the position of an English tutor for the summer volunteer program at Chenguang Hope School.",
+          "zh": "我写信是为了申请晨光希望小学暑假英语辅导志愿者的岗位。"
+        },
+        {
+          "en": "After learning about the requirements of this position, I am confident that I am qualified for this role.",
+          "zh": "在了解了这一岗位的任职要求后，我有信心自己能够胜任这份工作。"
+        },
+        {
+          "en": "I am a patient and responsible person who is good at communicating with children.",
+          "zh": "我是一个耐心而有责任感的人，擅长与小学生沟通。"
+        },
+        {
+          "en": "I have experience in helping two classmates from primary school with their English.",
+          "zh": "我曾帮助过两名小学生辅导功课，他们的英语有了明显进步。"
+        },
+        {
+          "en": "which enables me to handle the work of this position well",
+          "zh": "这段经历让我能胜任这一岗位的工作。"
+        },
+        {
+          "en": "I sincerely hope you can give me this opportunity.",
+          "zh": "我衷心希望您能给予我这个机会。"
+        }
+      ]
     }
   ],
   "prompts": [
@@ -599,6 +658,23 @@
       "wordLimit": "80-120 词",
       "hints": [
         "the Chinese and Western Classical Poetry Recitation Contest 中西经典诗词英语朗诵大赛"
+      ],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-chenguang-hope-school-tutor",
+      "source": "用户补充题 16",
+      "isSichuanReal": false,
+      "title": "申请信：晨光希望小学英语辅导志愿者",
+      "scenario": "16、Directions: For this part, you are allowed 30 minutes to write A Letter of Application. You should write in no less than 100 words, and base your composition on the outline given in Chinese below:\n假设你是一名在校大学生，你校拟选拔一些优秀大学生，利用暑假到晨光希望小学为学生辅导英语。你希望参加此活动，请根据以下提示，给校评选组写一封申请信。\n（1）自我介绍;\n（2）个人优势（如性格，独立生活能力，语言能力等）;\n（3）期待回复，并表示感谢。\n参考词汇：Chenguang Hope School",
+      "requirements": [
+        "自我介绍",
+        "个人优势（如性格、独立生活能力、语言能力等）",
+        "期待回复，并表示感谢"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hints": [
+        "Chenguang Hope School 晨光希望小学"
       ],
       "hasEssay": true
     }

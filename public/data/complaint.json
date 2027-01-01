@@ -401,6 +401,40 @@
           "zh": "李华"
         }
       ]
+    },
+    {
+      "promptId": "custom-lihua-uk-phone-shop-complaint",
+      "templateId": "complaint-1",
+      "paragraphs": [
+        {
+          "en": "Dear Sir/Madam,",
+          "zh": "尊敬的先生 / 女士："
+        },
+        {
+          "en": "I am Li Hua, a customer who recently purchased a mobile phonefrom your store. I am writing to express my deep disappointment and frustration.",
+          "zh": "我是李华，近期从贵店购买了一部手机的顾客。我写信是为了表达我深深的失望与懊恼。"
+        },
+        {
+          "en": "Upon receiving the product and unpacking it, I noticed the phone could not be switched on at all. Additionally, one of the key functions, the battery could not be charged, doesn't work properly at all. I have followed the instruction manual meticulously, but to no avail. This has not only wasted my money but also caused me great inconvenience.",
+          "zh": "收到产品并打开包装后，我发现手机完全无法开机。此外，一个关键功能，即电池充电功能，也完全无法正常使用。我已仔细按照使用手册操作，却毫无效果。这不仅浪费了我的钱，还给我造成极大不便。"
+        },
+        {
+          "en": "I sincerely hope you will take immediate action. I demand either a replacement with a flawless product or a full refund. Please respond within sevenbusiness days.",
+          "zh": "我真诚地希望您能立即采取行动。我要求要么更换一部完好无损的手机，要么全额退款。请在七个工作日内回复。"
+        },
+        {
+          "en": "Thank you.",
+          "zh": "感谢您。"
+        },
+        {
+          "en": "Yours sincerely,",
+          "zh": "衷心地，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
     }
   ],
   "phraseGroups": [
@@ -558,6 +592,35 @@
           "zh": "请在七个工作日内回复。"
         }
       ]
+    },
+    {
+      "title": "好词好句 · 英国手机店投诉",
+      "items": [
+        {
+          "en": "I am a customer who recently purchased a mobile phone from your store.",
+          "zh": "我是近期从贵店购买了一部手机的顾客。"
+        },
+        {
+          "en": "I am writing to express my deep disappointment and frustration.",
+          "zh": "我写信是为了表达我深深的失望与懊恼。"
+        },
+        {
+          "en": "I noticed the phone could not be switched on at all.",
+          "zh": "我发现手机完全无法开机。"
+        },
+        {
+          "en": "one of the key functions, the battery could not be charged, doesn't work properly at all",
+          "zh": "一个关键功能，即电池充电功能，完全无法正常使用。"
+        },
+        {
+          "en": "I demand either a replacement with a flawless product or a full refund.",
+          "zh": "我要求要么更换一部完好无损的手机，要么全额退款。"
+        },
+        {
+          "en": "Please respond within seven business days.",
+          "zh": "请在七个工作日内回复。"
+        }
+      ]
     }
   ],
   "prompts": [
@@ -603,6 +666,21 @@
       "hints": [
         "Bob 店主"
       ],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-uk-phone-shop-complaint",
+      "source": "用户补充题 23",
+      "isSichuanReal": false,
+      "title": "投诉信：英国手机店的手机故障",
+      "scenario": "23、Directions: In this part, you are required to write a letter of complaint in no less than 100 words according to the following Chinese outline. Please remember to write it on the Answer Sheet.\n假设你是李华，你在英国当交换生。几天前你在某手机店买了一部手机，但不知为何，手机坏了。请你给手机店写一封投诉信，内容包括以下要点：\n（1）写信的原因；\n（2）手机出现的故障；\n（3）解决问题的建议。",
+      "requirements": [
+        "写信的原因",
+        "手机出现的故障",
+        "解决问题的建议"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hints": [],
       "hasEssay": true
     }
   ]

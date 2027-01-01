@@ -261,6 +261,32 @@
           "zh": "感谢大家的聆听！"
         }
       ]
+    },
+    {
+      "promptId": "custom-li-ming-introduce-hometown",
+      "templateId": "speech-2",
+      "paragraphs": [
+        {
+          "en": "Good morning, dear friends,",
+          "zh": "早上好，亲爱的朋友们："
+        },
+        {
+          "en": "My name is Li Ming, and it's my great honor to stand here and deliver a speech. Recently, the topic of my hometownhas been brought into focus. It has become a vital issue that concerns each and every one of us.",
+          "zh": "我叫李明，很荣幸今天能站在这里发表演讲。最近，介绍我的家乡这一话题备受关注。它已成为关乎我们每个人的重要议题。"
+        },
+        {
+          "en": "Firstly, my hometown is a small city in northern China with a long history. Secondly, it has a temperate climate with four clear seasons. Thirdly, we are famous for our traditional food and our old town. In recent years, new high-speed trains and cleaner streets have made it much more convenient.",
+          "zh": "首先，我的家乡是中国北方一座历史悠久的小城。其次，那里气候温和、四季分明。第三，我们以传统美食和古街闻名。近几年，新建的高铁和更整洁的街道让这里方便多了。"
+        },
+        {
+          "en": "In conclusion, introducing my hometown is not just a simple matter. It reflects our values and choices. Let's strive to create a more harmonious and prosperous world.",
+          "zh": "总之，介绍我的家乡绝非一件小事。它折射出我们的价值观与选择。让我们共同努力，创造一个更和谐、更繁荣的世界。"
+        },
+        {
+          "en": "Thank you for listening!",
+          "zh": "感谢大家的聆听！"
+        }
+      ]
     }
   ],
   "phraseGroups": [
@@ -321,6 +347,35 @@
           "zh": "让我们多读好书，把阅读变成一种习惯。"
         }
       ]
+    },
+    {
+      "title": "好词好句 · 介绍家乡发言",
+      "items": [
+        {
+          "en": "my hometown is a small but beautiful city in the north of China, with a long history and friendly people",
+          "zh": "我的家乡是中国北方一座小而美丽的城市，历史悠久、民风淳朴。"
+        },
+        {
+          "en": "it has a temperate climate with four clear seasons",
+          "zh": "那里气候温和，四季分明。"
+        },
+        {
+          "en": "spring brings blossom and autumn brings golden rice fields",
+          "zh": "春天繁花盛开，秋天稻田金黄。"
+        },
+        {
+          "en": "we are famous for our traditional food and our old town, which attracts thousands of visitors every year",
+          "zh": "我们以传统美食和古街闻名，每年吸引成千上万的游客。"
+        },
+        {
+          "en": "new high-speed trains, cleaner streets and more comfortable hotels have made it far more convenient than before",
+          "zh": "新建的高铁、更整洁的街道和更舒适的酒店让这里比从前方便得多。"
+        },
+        {
+          "en": "the warm smiles of the local people have never changed",
+          "zh": "而当地人热情的笑容从未改变。"
+        }
+      ]
     }
   ],
   "prompts": [
@@ -379,6 +434,26 @@
       ],
       "wordLimit": "100 词左右",
       "hints": [],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-li-ming-introduce-hometown",
+      "source": "用户补充题 30",
+      "isSichuanReal": false,
+      "title": "演讲稿：介绍我的家乡",
+      "scenario": "30、Directions: Write on the ANSWER SHEET a composition of about 100 words based on the outline and words given below.\n假设你是李明，将参加一个国际青年联谊会，要用英语简要介绍自己的家乡，请根据以下要点写一篇发言稿。要点:\n（1）家乡地点（hometown）;\n（2）气候特点（weather）;\n（3）著名景点或物产（places of interest, traditional foods）;\n（4）近年变化。",
+      "requirements": [
+        "家乡地点（hometown）",
+        "气候特点（weather）",
+        "著名景点或物产（places of interest, traditional foods）",
+        "近年变化"
+      ],
+      "wordLimit": "100 词左右",
+      "hints": [
+        "hometown 家乡",
+        "places of interest 著名景点",
+        "traditional foods 传统食品"
+      ],
       "hasEssay": true
     }
   ]

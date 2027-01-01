@@ -215,6 +215,36 @@
           "zh": "敬礼！"
         }
       ]
+    },
+    {
+      "promptId": "custom-lihua-thanks-guide-cathy",
+      "templateId": "thanks-2",
+      "paragraphs": [
+        {
+          "en": "Dear Cathy,",
+          "zh": "亲爱的凯茜："
+        },
+        {
+          "en": "I am writing to express my sincere gratitude to you for your thoughtful service and help during the international exchange program in Singapore. Your kindness and support have brought me great warmth and help.",
+          "zh": "我写信是为了就你在新加坡国际交流活动期间的周到服务与帮助向你表达诚挚的谢意。你的善意与支持给了我莫大的温暖和帮助。"
+        },
+        {
+          "en": "Without your help, I would not have enjoyed such a wonderful and memorable week. You always showed me around the city and explained the local customs with great patience, which made me gain not only help but also courage.",
+          "zh": "要是没有你的帮助，我绝不会有这样一段美好而难忘的经历。你总是带我参观这座城市，耐心讲解当地的风俗习惯，这让我不仅得到了帮助，更收获了勇气。"
+        },
+        {
+          "en": "Again, I would like to express my deepest thanks to you. I hope you will be healthy and happy every day. If there is anything I can do for you, please feel free to tell me.",
+          "zh": "再次向你致以最深切的感谢。愿你日日安康、事事顺意。如果有任何我能为你效劳的地方，欢迎随时告知我。"
+        },
+        {
+          "en": "Yours sincerely,",
+          "zh": "此致"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
     }
   ],
   "phraseGroups": [
@@ -312,6 +342,35 @@
           "zh": ""
         }
       ]
+    },
+    {
+      "title": "好词好句 · 感谢导游 Cathy",
+      "items": [
+        {
+          "en": "I am writing to express my sincere gratitude to you for your thoughtful service and help during the international exchange program in Singapore.",
+          "zh": "我写信是为了就你在新加坡国际交流活动期间的周到服务与帮助向你表达诚挚的谢意。"
+        },
+        {
+          "en": "Your kindness and support have brought me great warmth and help.",
+          "zh": "你的善意与支持给了我莫大的温暖和帮助。"
+        },
+        {
+          "en": "Without your help, I would not have enjoyed such a wonderful and memorable week.",
+          "zh": "要是没有你的帮助，我绝不会有这样一段美好而难忘的经历。"
+        },
+        {
+          "en": "You always showed me around the city and explained the local customs with great patience.",
+          "zh": "你总是带我参观这座城市，耐心讲解当地的风俗习惯。"
+        },
+        {
+          "en": "Again, I would like to express my deepest thanks to you.",
+          "zh": "再次向你致以最深切的感谢。"
+        },
+        {
+          "en": "If there is anything I can do for you, please feel free to tell me.",
+          "zh": "如果有任何我能为你效劳的地方，欢迎随时告知我。"
+        }
+      ]
     }
   ],
   "prompts": [
@@ -342,6 +401,20 @@
         "邀请 Johnson 夫妇访问中国"
       ],
       "wordLimit": "不少于 100 词",
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-thanks-guide-cathy",
+      "source": "用户补充题 21",
+      "isSichuanReal": false,
+      "title": "感谢信：感谢新加坡导游 Cathy 并邀请她来华",
+      "scenario": "21、假设你是李华，上个月你去新加坡参加了一场为期一周的国际交流活动。在此期间，导游Cathy给你留下了深刻印象。请给她写一封感谢信，感谢她的周到服务和帮助，并邀请她到中国旅游。",
+      "requirements": [
+        "感谢她的周到服务和帮助",
+        "邀请她到中国旅游"
+      ],
+      "wordLimit": "100 词左右",
+      "hints": [],
       "hasEssay": true
     }
   ]

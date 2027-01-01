@@ -387,6 +387,16 @@
       ],
       "status": "done",
       "evidence": "./init.sh 6/6 全绿：audit_data OK（templates=30 essays=47 prompts=51 sichuan-real=3 vocab=288）/ audit_exam_genre OK / audit_exam_overrides OK / tsc 0 / build 18/18 / verify_ui 全项 PASS（套写补充题 21 项全 true，新增 Tennis=true 建议信模板二 4 空、Watch=true 投诉信模板一 5 空、Host=true 申请信模板二 3 空、Failure=true 谚语类议论文模板 7 空；好词好句闪卡 建议信=4组 投诉信=1组 申请信=4组）/ verify_mock_grade PASS（2026-12-31）"
+    },
+    {
+      "id": "feat-039",
+      "name": "用户补充题 13、14、16、20、21、23、28、30、31：九道题套模板入库（建议信4/申请信1/感谢信1/投诉信1/通知1/演讲稿1）",
+      "description": "按 AGENTS.md 约定把用户新给的 9 道题写入 genre_additions.json，全部套讲义现有模板、不改模板、不自创模板：题 13 李华给 David 成都生活与学习建议（100 词左右）套「建议信 · 模板二 · 回复他人求助」，4 空位；题 14 给大一新生的心理健康建议（不少于 100 词）套「建议信 · 模板一 · 针对问题提建议」，11 空位；题 16 李华申请晨光希望小学暑假英语辅导志愿者（不少于 100 词）套「申请信 · 模板二 · 志愿者/求职」，3 空位；题 20 李华给 Jim 融入寄宿家庭的生活与餐桌礼仪建议（不少于 100 词）套「建议信 · 模板二」，4 空位；题 21 李华感谢新加坡导游 Cathy 并邀请她来华（100 词左右）套「感谢信 · 模板二」，3 空位；题 23 李华投诉英国手机店的手机故障（不少于 100 词）套「投诉信 · 产品质量 · 模板一」，5 空位；题 28 学生会月亮湖徒步旅行通知（100 词左右）套「通知 · 模板二 · 活动通知」，4 空位；题 30 李明介绍家乡的发言稿（约 100 词）套「演讲稿 · 模板二」，3 空位；题 31 李华建议 Peter 乘坐高铁并阐述原因（不少于 100 词）套「建议信 · 模板二」，4 空位。9 组各 6 条好词好句进 /memorize 闪卡。题 28 改用「通知 · 模板二」而非模板一：notice-1 的 body 行是 \"will take place on/in ___（地点）at ___（时间）on ___（日期）\"，地点槽夹在 on/in 与 at 之间，写「在北门口集合」时地点槽会与时间槽合并导致对齐失败；notice-2 的 \"It will be held on ___（日期）at ___（时间）in ___（地点）\" 槽位干净可对齐。",
+      "dependencies": [
+        "feat-038"
+      ],
+      "status": "done",
+      "evidence": "./init.sh 6/6 全绿：audit_data OK（templates=30 essays=56 prompts=60 sichuan-real=3 vocab=342）/ audit_exam_genre OK / audit_exam_overrides OK / tsc 0 / build 18/18 / verify_ui 全项 PASS（套写补充题 30 项全 true，新增 Chengdu/Mental/Jim/Rail/Tutor/Cathy/UKPhone/Moon/Hometown；好词好句闪卡 建议信=8组 申请信=5组 通知=3组 演讲稿=3组 投诉信=2组 感谢信=1组）/ verify_mock_grade PASS（2027-01-01）"
     }
   ]
 }

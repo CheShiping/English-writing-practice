@@ -377,6 +377,150 @@
           "zh": "李华"
         }
       ]
+    },
+    {
+      "promptId": "custom-lihua-chengdu-life-study-advice",
+      "templateId": "suggestion-2",
+      "paragraphs": [
+        {
+          "en": "Dear David,",
+          "zh": "亲爱的戴维："
+        },
+        {
+          "en": "I’m glad you turned to me for advice on living and studying in Chengdu for two weeks. It’s totally normal to feel confused about this, and I’d like to share some practical suggestions with you based on my experience.",
+          "zh": "很高兴你就来成都交流学习两周这件事来征求我的意见。对此感到困惑是很正常的，我想结合自己的经验与你分享一些实用的建议。"
+        },
+        {
+          "en": "First and foremost, you’d better try some spicy Sichuan food and visit the historic sites around the city. Besides, it is a good idea to get involved in our campus clubs and talk with local students. If possible, you could also join the English corner every Friday evening.",
+          "zh": "首先，你最好尝一尝地道的四川菜，顺便逛一逛城里的历史名胜。其次，参加我们的校园社团、多和本地同学交流会很有帮助。如果可能的话，你还可以每周五晚上来参加英语角。"
+        },
+        {
+          "en": "I believe these suggestions will be useful for you. If you have any other questions, feel free to contact me anytime.",
+          "zh": "我相信这些建议对你会很有帮助。如果你还有其他问题，随时都可以联系我。"
+        },
+        {
+          "en": "I am really looking forward to seeing you in Chengdu this November.",
+          "zh": "我真的非常期待今年十一月能在成都见到你。"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
+    },
+    {
+      "promptId": "custom-lihua-freshmen-mental-health",
+      "templateId": "suggestion-1",
+      "paragraphs": [
+        {
+          "en": "Dear Freshmen,",
+          "zh": "亲爱的同学们："
+        },
+        {
+          "en": "Hope this letter finds you well. I'm writing to offer some suggestions on keeping a sound mental health in college.",
+          "zh": "希望这封信能让你一切安好。我写信是想就大学期间如何保持心理健康提出一些建议。"
+        },
+        {
+          "en": "The main issue, as I see it, is freshmen often feel pressure from heavy course loads and unfamiliar surroundings. Additionally, some of them keep their worries to themselves. These situations have caused poor sleep and low mood, which also affect their studies and their health.",
+          "zh": "在我看来，主要问题是新生常常承受着繁重课业和陌生环境的压力。此外，有些人把烦恼藏在心里。这些情况已经导致睡眠不好、情绪低落，也影响着他们的学习和身心健康。"
+        },
+        {
+          "en": "To address this, I have a few suggestions. First, keeping a regular sleep schedule and taking exercise would be a great start. By taking this measure, we can it can relieve stress and improve sleep quality. Second, talking openly with teachers and classmates could also be beneficial. It would we can release our emotions and solve problems in time. Last, joining psychological counseling sessions might solve the problem from another angle.",
+          "zh": "为解决这一问题，我有几点建议。首先，保持规律的作息、适当运动会是个很好的开端。通过这一做法，我们可以缓解压力、改善睡眠质量。其次，坦诚地与老师和同学交流也很有益处，这能让我们及时释放情绪、解决问题。最后，参加心理咨询或许能从另一个角度解决问题。"
+        },
+        {
+          "en": "I sincerely hope you'll take my suggestions into consideration. Let's work together to make our campus life better.",
+          "zh": "我衷心希望你能考虑我的建议。让我们共同努力，把我们的校园生活变得更美好。"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
+    },
+    {
+      "promptId": "custom-lihua-jim-host-family-advice",
+      "templateId": "suggestion-2",
+      "paragraphs": [
+        {
+          "en": "Dear Jim,",
+          "zh": "亲爱的吉姆："
+        },
+        {
+          "en": "I’m glad you turned to me for advice on fitting into a Chinese host family. It’s totally normal to feel confused about this, and I’d like to share some practical suggestions with you based on my experience.",
+          "zh": "很高兴你就如何融入中国的寄宿家庭来征求我的意见。对此感到困惑是很正常的，我想结合自己的经验与你分享一些实用的建议。"
+        },
+        {
+          "en": "First and foremost, you’d better respect the rules your host family follows at home. Besides, it is a good idea to keep your bedroom and the shared areas tidy. If possible, you could also speak a little Chinese with them every day.",
+          "zh": "首先，你最好尊重寄宿家庭在家里的生活习惯。其次，保持自己的房间和公共区域整洁也是个办法。如果可能的话，你还可以每天和家人说几句中文。"
+        },
+        {
+          "en": "I believe these suggestions will be useful for you. If you have any other questions, feel free to contact me anytime.",
+          "zh": "我相信这些建议对你会很有帮助。如果你还有其他问题，随时都可以联系我。"
+        },
+        {
+          "en": "Wish you all the best soon!",
+          "zh": "祝你一切顺利！"
+        },
+        {
+          "en": "I am looking forward to welcoming you to China.",
+          "zh": "我期待着在中国迎接你的到来。"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
+    },
+    {
+      "promptId": "custom-lihua-peter-high-speed-rail",
+      "templateId": "suggestion-2",
+      "paragraphs": [
+        {
+          "en": "Dear Peter,",
+          "zh": "亲爱的彼得："
+        },
+        {
+          "en": "I’m glad you turned to me for advice on the best way to travel around China. It’s totally normal to feel confused about this, and I’d like to share some practical suggestions with you based on my experience.",
+          "zh": "很高兴你就在中国乘坐何种交通工具比较合适来征求我的意见。对此感到困惑是很正常的，我想结合自己的经验与你分享一些实用的建议。"
+        },
+        {
+          "en": "First and foremost, you’d better take the high-speed railway. Besides, it is a good idea to it is fast, safe and far more comfortable than a long bus journey. If possible, you could also buy the tickets online in advance.",
+          "zh": "首先，你最好乘坐高铁。其次，它既快捷又安全，比坐长途汽车舒适得多。如果可能的话，你还可以提前在网上买票。"
+        },
+        {
+          "en": "I believe these suggestions will be useful for you. If you have any other questions, feel free to contact me anytime.",
+          "zh": "我相信这些建议对你会很有帮助。如果你还有其他问题，随时都可以联系我。"
+        },
+        {
+          "en": "Wish you all the best soon!",
+          "zh": "祝你一切顺利！"
+        },
+        {
+          "en": "I am looking forward to seeing you in China soon.",
+          "zh": "我期待着很快在中国见到你。"
+        },
+        {
+          "en": "Best regards,",
+          "zh": "致以最诚挚的问候，"
+        },
+        {
+          "en": "Li Hua",
+          "zh": "李华"
+        }
+      ]
     }
   ],
   "phraseGroups": [
@@ -595,6 +739,122 @@
           "zh": "我相信这些建议对您会很有帮助。"
         }
       ]
+    },
+    {
+      "title": "好词好句 · 成都生活学习建议",
+      "items": [
+        {
+          "en": "I'd like to share some practical suggestions with you based on my experience.",
+          "zh": "我想结合自己的经验与你分享一些实用的建议。"
+        },
+        {
+          "en": "try some spicy Sichuan food and visit the historic sites around the city",
+          "zh": "尝一尝地道的四川菜，顺便逛一逛城里的历史名胜。"
+        },
+        {
+          "en": "get involved in our campus clubs and talk with local students",
+          "zh": "参加我们的校园社团、多和本地同学交流。"
+        },
+        {
+          "en": "join the English corner every Friday evening",
+          "zh": "每周五晚上来参加英语角。"
+        },
+        {
+          "en": "I believe these suggestions will be useful for you.",
+          "zh": "我相信这些建议对你会很有帮助。"
+        },
+        {
+          "en": "I am really looking forward to seeing you in Chengdu this November.",
+          "zh": "我真的非常期待今年十一月能在成都见到你。"
+        }
+      ]
+    },
+    {
+      "title": "好词好句 · 新生心理健康建议",
+      "items": [
+        {
+          "en": "I'm writing to offer some suggestions on keeping a sound mental health in college.",
+          "zh": "我写信是想就大学期间如何保持心理健康提出一些建议。"
+        },
+        {
+          "en": "freshmen often feel pressure from heavy course loads and unfamiliar surroundings",
+          "zh": "新生常常承受着繁重课业和陌生环境的压力。"
+        },
+        {
+          "en": "some of them keep their worries to themselves",
+          "zh": "有些人把烦恼藏在心里。"
+        },
+        {
+          "en": "keeping a regular sleep schedule and taking exercise would be a great start",
+          "zh": "保持规律的作息、适当运动会是个很好的开端。"
+        },
+        {
+          "en": "talking openly with teachers and classmates could also be beneficial",
+          "zh": "坦诚地与老师和同学交流也很有益处。"
+        },
+        {
+          "en": "Let's work together to make our campus life better.",
+          "zh": "让我们共同努力，把我们的校园生活变得更美好。"
+        }
+      ]
+    },
+    {
+      "title": "好词好句 · 寄宿家庭融入建议",
+      "items": [
+        {
+          "en": "I'm glad you turned to me for advice on fitting into a Chinese host family.",
+          "zh": "很高兴你就如何融入中国的寄宿家庭来征求我的意见。"
+        },
+        {
+          "en": "respect the rules your host family follows at home",
+          "zh": "尊重寄宿家庭在家里的生活习惯。"
+        },
+        {
+          "en": "keep your bedroom and the shared areas tidy",
+          "zh": "保持自己的房间和公共区域整洁。"
+        },
+        {
+          "en": "speak a little Chinese with them every day",
+          "zh": "每天和家人说几句中文。"
+        },
+        {
+          "en": "I believe these suggestions will be useful for you.",
+          "zh": "我相信这些建议对你会很有帮助。"
+        },
+        {
+          "en": "I am looking forward to welcoming you to China.",
+          "zh": "我期待着在中国迎接你的到来。"
+        }
+      ]
+    },
+    {
+      "title": "好词好句 · 高铁出行建议",
+      "items": [
+        {
+          "en": "I'm glad you turned to me for advice on the best way to travel around China.",
+          "zh": "很高兴你就在中国乘坐何种交通工具比较合适来征求我的意见。"
+        },
+        {
+          "en": "you'd better take the high-speed railway",
+          "zh": "你最好乘坐高铁。"
+        },
+        {
+          "en": "it is fast, safe and far more comfortable than a long bus journey",
+          "zh": "它既快捷又安全，比坐长途汽车舒适得多。"
+        },
+        {
+          "en": "buy the tickets online in advance",
+          "zh": "提前在网上买票。"
+        },
+        {
+          "en": "I believe these suggestions will be useful for you.",
+          "zh": "我相信这些建议对你会很有帮助。"
+        },
+        {
+          "en": "I am looking forward to seeing you in China soon.",
+          "zh": "我期待着很快在中国见到你。"
+        }
+      ]
     }
   ],
   "prompts": [
@@ -682,6 +942,67 @@
       "wordLimit": "80-120 词",
       "hints": [
         "Mr. Williams 举办学校相关负责人"
+      ],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-chengdu-life-study-advice",
+      "source": "用户补充题 13",
+      "isSichuanReal": false,
+      "title": "建议信：成都生活与学习建议",
+      "scenario": "13、假设你是李华，你的英国朋友David今年11月将到成都交流学习两周，写信向你询问生活和学习方面的建议。请根据下面的中文提示，写一封英文建议信。（100词左右）\n内容包括以下事项：\n(1) 生活方面的建议；\n(2) 学习方面的建议；\n(3) 期盼他的到来。\n\nDate: October 10th\nTo: David\nFrom: Li Hua\nSubject: Suggestions About the Life and Study in Chengdu",
+      "requirements": [
+        "生活方面的建议",
+        "学习方面的建议",
+        "期盼他的到来"
+      ],
+      "wordLimit": "100 词左右",
+      "hints": [],
+      "givenOpening": "Dear David,",
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-freshmen-mental-health",
+      "source": "用户补充题 14",
+      "isSichuanReal": false,
+      "title": "建议信：给大一新生的心理健康建议",
+      "scenario": "14、Directions: For this part, you are required to write A Letter of Suggestion according to the outline given below. You should write it on the Answer Sheet.\n假如你是李华，请给大一新生就如何保持心理健康写一封建议信。内容应包括：说明大学生面对的问题，提出建议，表达愿望。",
+      "requirements": [
+        "说明大学生面对的问题",
+        "提出建议",
+        "表达愿望"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hints": [],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-jim-host-family-advice",
+      "source": "用户补充题 20",
+      "isSichuanReal": false,
+      "title": "建议信：Jim 融入寄宿家庭的建议",
+      "scenario": "20、Directions: In this part, you are required to write a letter of suggestion according to the information given below. Please remember to write it on the Answer Sheet.\n假设你是李华, 你的美国朋友 Jim 将作为交换生来中国学习, 他向你询问如何更好地融入寄宿家庭。请你给 Jim 写一封建议信, 为他提供关于生活和餐桌礼仪方面的建议, 并表示期盼他的到来。",
+      "requirements": [
+        "提供关于生活和餐桌礼仪方面的建议",
+        "表示期盼他的到来"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hints": [],
+      "hasEssay": true
+    },
+    {
+      "id": "custom-lihua-peter-high-speed-rail",
+      "source": "用户补充题 31",
+      "isSichuanReal": false,
+      "title": "建议信：建议 Peter 乘坐高铁",
+      "scenario": "31、Directions: In this part, you are required to write a letter of suggestion according to the information given below. You should write no less than 100 words in the corresponding space on the Answer Sheet.\n假设你是李华，你的美国朋友Peter写信说要来中国旅行，向你询问他乘坐何种交通工具比较合适。请你写一封建议信，建议他乘坐高铁，并阐述原因。",
+      "requirements": [
+        "建议他乘坐高铁",
+        "阐述原因"
+      ],
+      "wordLimit": "不少于 100 词",
+      "hints": [
+        "high-speed railway 高铁"
       ],
       "hasEssay": true
     }

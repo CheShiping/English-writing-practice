@@ -533,6 +533,22 @@
           "hints": [
             "the Chinese and Western Classical Poetry Recitation Contest 中西经典诗词英语朗诵大赛"
           ]
+        },
+        {
+          "id": "custom-lihua-chenguang-hope-school-tutor",
+          "source": "用户补充题 16",
+          "isSichuanReal": false,
+          "title": "申请信：晨光希望小学英语辅导志愿者",
+          "scenario": "16、Directions: For this part, you are allowed 30 minutes to write A Letter of Application. You should write in no less than 100 words, and base your composition on the outline given in Chinese below:\n假设你是一名在校大学生，你校拟选拔一些优秀大学生，利用暑假到晨光希望小学为学生辅导英语。你希望参加此活动，请根据以下提示，给校评选组写一封申请信。\n（1）自我介绍;\n（2）个人优势（如性格，独立生活能力，语言能力等）;\n（3）期待回复，并表示感谢。\n参考词汇：Chenguang Hope School",
+          "requirements": [
+            "自我介绍",
+            "个人优势（如性格、独立生活能力、语言能力等）",
+            "期待回复，并表示感谢"
+          ],
+          "wordLimit": "不少于 100 词",
+          "hints": [
+            "Chenguang Hope School 晨光希望小学"
+          ]
         }
       ],
       "essays": [
@@ -645,6 +661,36 @@
             {
               "en": "I am a responsible and organized person who is good at public speaking. I have experience in hosting poetry recitations, which enables me to handle the work of this position well. I am willing to devote my spare time to the job.",
               "zh": "我是一个负责任、有条理的人，擅长公开演讲。我曾主持过诗词朗诵，这些经历让我能胜任这一职位的工作。"
+            },
+            {
+              "en": "If I am accepted, I will try my best to fulfill my duties and live up to your expectations. I sincerely hope you can give me this opportunity. Thank you for your time and consideration.",
+              "zh": "若能有幸入选，我定会竭尽全力履行岗位职责，不辜负您的期望。我衷心希望您能给予我这个机会。感谢您抽出时间审阅我的申请。"
+            },
+            {
+              "en": "Yours sincerely,",
+              "zh": "此致"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        },
+        {
+          "promptId": "custom-lihua-chenguang-hope-school-tutor",
+          "templateId": "application-2",
+          "paragraphs": [
+            {
+              "en": "Dear Members of the Selection Committee,",
+              "zh": "尊敬的评选组各位委员："
+            },
+            {
+              "en": "I am Li Hua. I hope you are having a pleasant day. I am writing to apply for the position of an English tutor for the summer volunteer program at Chenguang Hope School. After learning about the requirements of this position, I am confident that I am qualified for this role.",
+              "zh": "我是李华。祝您工作顺利、心情愉快。我写信是为了申请晨光希望小学暑假英语辅导志愿者的岗位。在了解了这一岗位的任职要求后，我有信心自己能够胜任这份工作。"
+            },
+            {
+              "en": "I am a responsible and organized person who is good at patient and responsible. I have experience in helping two classmates from primary school with their English, which enables me to handle the work of this position well. I am willing to devote my spare time to the job.",
+              "zh": "我是一个耐心而有责任感的人，擅长与小学生沟通。我曾帮助过两名小学生辅导功课，他们的英语有了明显进步，这段经历让我能胜任这一岗位的工作。我愿意把自己的暑假时间投入到这份工作中。"
             },
             {
               "en": "If I am accepted, I will try my best to fulfill my duties and live up to your expectations. I sincerely hope you can give me this opportunity. Thank you for your time and consideration.",
@@ -777,6 +823,35 @@
               "zh": "我衷心希望您能给予我这个机会。"
             }
           ]
+        },
+        {
+          "title": "好词好句 · 希望小学辅导申请",
+          "items": [
+            {
+              "en": "I am writing to apply for the position of an English tutor for the summer volunteer program at Chenguang Hope School.",
+              "zh": "我写信是为了申请晨光希望小学暑假英语辅导志愿者的岗位。"
+            },
+            {
+              "en": "After learning about the requirements of this position, I am confident that I am qualified for this role.",
+              "zh": "在了解了这一岗位的任职要求后，我有信心自己能够胜任这份工作。"
+            },
+            {
+              "en": "I am a patient and responsible person who is good at communicating with children.",
+              "zh": "我是一个耐心而有责任感的人，擅长与小学生沟通。"
+            },
+            {
+              "en": "I have experience in helping two classmates from primary school with their English.",
+              "zh": "我曾帮助过两名小学生辅导功课，他们的英语有了明显进步。"
+            },
+            {
+              "en": "which enables me to handle the work of this position well",
+              "zh": "这段经历让我能胜任这一岗位的工作。"
+            },
+            {
+              "en": "I sincerely hope you can give me this opportunity.",
+              "zh": "我衷心希望您能给予我这个机会。"
+            }
+          ]
         }
       ]
     },
@@ -810,6 +885,25 @@
           ],
           "wordLimit": "100 词左右",
           "hints": []
+        },
+        {
+          "id": "custom-li-ming-introduce-hometown",
+          "source": "用户补充题 30",
+          "isSichuanReal": false,
+          "title": "演讲稿：介绍我的家乡",
+          "scenario": "30、Directions: Write on the ANSWER SHEET a composition of about 100 words based on the outline and words given below.\n假设你是李明，将参加一个国际青年联谊会，要用英语简要介绍自己的家乡，请根据以下要点写一篇发言稿。要点:\n（1）家乡地点（hometown）;\n（2）气候特点（weather）;\n（3）著名景点或物产（places of interest, traditional foods）;\n（4）近年变化。",
+          "requirements": [
+            "家乡地点（hometown）",
+            "气候特点（weather）",
+            "著名景点或物产（places of interest, traditional foods）",
+            "近年变化"
+          ],
+          "wordLimit": "100 词左右",
+          "hints": [
+            "hometown 家乡",
+            "places of interest 著名景点",
+            "traditional foods 传统食品"
+          ]
         }
       ],
       "essays": [
@@ -858,6 +952,32 @@
             {
               "en": "In conclusion, reading good books is not just a simple matter. It reflects our values and choices. Let's strive to create a more harmonious and prosperous world.",
               "zh": "总之，读好书绝非一件小事。它折射出我们的价值观与选择。让我们共同努力，创造一个更和谐、更繁荣的世界。"
+            },
+            {
+              "en": "Thank you for listening!",
+              "zh": "感谢大家的聆听！"
+            }
+          ]
+        },
+        {
+          "promptId": "custom-li-ming-introduce-hometown",
+          "templateId": "speech-2",
+          "paragraphs": [
+            {
+              "en": "Good morning, dear friends,",
+              "zh": "早上好，亲爱的朋友们："
+            },
+            {
+              "en": "My name is Li Ming, and it's my great honor to stand here and deliver a speech. Recently, the topic of my hometownhas been brought into focus. It has become a vital issue that concerns each and every one of us.",
+              "zh": "我叫李明，很荣幸今天能站在这里发表演讲。最近，介绍我的家乡这一话题备受关注。它已成为关乎我们每个人的重要议题。"
+            },
+            {
+              "en": "Firstly, my hometown is a small city in northern China with a long history. Secondly, it has a temperate climate with four clear seasons. Thirdly, we are famous for our traditional food and our old town. In recent years, new high-speed trains and cleaner streets have made it much more convenient.",
+              "zh": "首先，我的家乡是中国北方一座历史悠久的小城。其次，那里气候温和、四季分明。第三，我们以传统美食和古街闻名。近几年，新建的高铁和更整洁的街道让这里方便多了。"
+            },
+            {
+              "en": "In conclusion, introducing my hometown is not just a simple matter. It reflects our values and choices. Let's strive to create a more harmonious and prosperous world.",
+              "zh": "总之，介绍我的家乡绝非一件小事。它折射出我们的价值观与选择。让我们共同努力，创造一个更和谐、更繁荣的世界。"
             },
             {
               "en": "Thank you for listening!",
@@ -924,6 +1044,35 @@
               "zh": "让我们多读好书，把阅读变成一种习惯。"
             }
           ]
+        },
+        {
+          "title": "好词好句 · 介绍家乡发言",
+          "items": [
+            {
+              "en": "my hometown is a small but beautiful city in the north of China, with a long history and friendly people",
+              "zh": "我的家乡是中国北方一座小而美丽的城市，历史悠久、民风淳朴。"
+            },
+            {
+              "en": "it has a temperate climate with four clear seasons",
+              "zh": "那里气候温和，四季分明。"
+            },
+            {
+              "en": "spring brings blossom and autumn brings golden rice fields",
+              "zh": "春天繁花盛开，秋天稻田金黄。"
+            },
+            {
+              "en": "we are famous for our traditional food and our old town, which attracts thousands of visitors every year",
+              "zh": "我们以传统美食和古街闻名，每年吸引成千上万的游客。"
+            },
+            {
+              "en": "new high-speed trains, cleaner streets and more comfortable hotels have made it far more convenient than before",
+              "zh": "新建的高铁、更整洁的街道和更舒适的酒店让这里比从前方便得多。"
+            },
+            {
+              "en": "the warm smiles of the local people have never changed",
+              "zh": "而当地人热情的笑容从未改变。"
+            }
+          ]
         }
       ]
     },
@@ -983,6 +1132,63 @@
           "wordLimit": "80-120 词",
           "hints": [
             "Mr. Williams 举办学校相关负责人"
+          ]
+        },
+        {
+          "id": "custom-lihua-chengdu-life-study-advice",
+          "source": "用户补充题 13",
+          "isSichuanReal": false,
+          "title": "建议信：成都生活与学习建议",
+          "scenario": "13、假设你是李华，你的英国朋友David今年11月将到成都交流学习两周，写信向你询问生活和学习方面的建议。请根据下面的中文提示，写一封英文建议信。（100词左右）\n内容包括以下事项：\n(1) 生活方面的建议；\n(2) 学习方面的建议；\n(3) 期盼他的到来。\n\nDate: October 10th\nTo: David\nFrom: Li Hua\nSubject: Suggestions About the Life and Study in Chengdu",
+          "requirements": [
+            "生活方面的建议",
+            "学习方面的建议",
+            "期盼他的到来"
+          ],
+          "wordLimit": "100 词左右",
+          "hints": [],
+          "givenOpening": "Dear David,"
+        },
+        {
+          "id": "custom-lihua-freshmen-mental-health",
+          "source": "用户补充题 14",
+          "isSichuanReal": false,
+          "title": "建议信：给大一新生的心理健康建议",
+          "scenario": "14、Directions: For this part, you are required to write A Letter of Suggestion according to the outline given below. You should write it on the Answer Sheet.\n假如你是李华，请给大一新生就如何保持心理健康写一封建议信。内容应包括：说明大学生面对的问题，提出建议，表达愿望。",
+          "requirements": [
+            "说明大学生面对的问题",
+            "提出建议",
+            "表达愿望"
+          ],
+          "wordLimit": "不少于 100 词",
+          "hints": []
+        },
+        {
+          "id": "custom-lihua-jim-host-family-advice",
+          "source": "用户补充题 20",
+          "isSichuanReal": false,
+          "title": "建议信：Jim 融入寄宿家庭的建议",
+          "scenario": "20、Directions: In this part, you are required to write a letter of suggestion according to the information given below. Please remember to write it on the Answer Sheet.\n假设你是李华, 你的美国朋友 Jim 将作为交换生来中国学习, 他向你询问如何更好地融入寄宿家庭。请你给 Jim 写一封建议信, 为他提供关于生活和餐桌礼仪方面的建议, 并表示期盼他的到来。",
+          "requirements": [
+            "提供关于生活和餐桌礼仪方面的建议",
+            "表示期盼他的到来"
+          ],
+          "wordLimit": "不少于 100 词",
+          "hints": []
+        },
+        {
+          "id": "custom-lihua-peter-high-speed-rail",
+          "source": "用户补充题 31",
+          "isSichuanReal": false,
+          "title": "建议信：建议 Peter 乘坐高铁",
+          "scenario": "31、Directions: In this part, you are required to write a letter of suggestion according to the information given below. You should write no less than 100 words in the corresponding space on the Answer Sheet.\n假设你是李华，你的美国朋友Peter写信说要来中国旅行，向你询问他乘坐何种交通工具比较合适。请你写一封建议信，建议他乘坐高铁，并阐述原因。",
+          "requirements": [
+            "建议他乘坐高铁",
+            "阐述原因"
+          ],
+          "wordLimit": "不少于 100 词",
+          "hints": [
+            "high-speed railway 高铁"
           ]
         }
       ],
@@ -1122,6 +1328,150 @@
               "zh": "李华"
             }
           ]
+        },
+        {
+          "promptId": "custom-lihua-chengdu-life-study-advice",
+          "templateId": "suggestion-2",
+          "paragraphs": [
+            {
+              "en": "Dear David,",
+              "zh": "亲爱的戴维："
+            },
+            {
+              "en": "I’m glad you turned to me for advice on living and studying in Chengdu for two weeks. It’s totally normal to feel confused about this, and I’d like to share some practical suggestions with you based on my experience.",
+              "zh": "很高兴你就来成都交流学习两周这件事来征求我的意见。对此感到困惑是很正常的，我想结合自己的经验与你分享一些实用的建议。"
+            },
+            {
+              "en": "First and foremost, you’d better try some spicy Sichuan food and visit the historic sites around the city. Besides, it is a good idea to get involved in our campus clubs and talk with local students. If possible, you could also join the English corner every Friday evening.",
+              "zh": "首先，你最好尝一尝地道的四川菜，顺便逛一逛城里的历史名胜。其次，参加我们的校园社团、多和本地同学交流会很有帮助。如果可能的话，你还可以每周五晚上来参加英语角。"
+            },
+            {
+              "en": "I believe these suggestions will be useful for you. If you have any other questions, feel free to contact me anytime.",
+              "zh": "我相信这些建议对你会很有帮助。如果你还有其他问题，随时都可以联系我。"
+            },
+            {
+              "en": "I am really looking forward to seeing you in Chengdu this November.",
+              "zh": "我真的非常期待今年十一月能在成都见到你。"
+            },
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        },
+        {
+          "promptId": "custom-lihua-freshmen-mental-health",
+          "templateId": "suggestion-1",
+          "paragraphs": [
+            {
+              "en": "Dear Freshmen,",
+              "zh": "亲爱的同学们："
+            },
+            {
+              "en": "Hope this letter finds you well. I'm writing to offer some suggestions on keeping a sound mental health in college.",
+              "zh": "希望这封信能让你一切安好。我写信是想就大学期间如何保持心理健康提出一些建议。"
+            },
+            {
+              "en": "The main issue, as I see it, is freshmen often feel pressure from heavy course loads and unfamiliar surroundings. Additionally, some of them keep their worries to themselves. These situations have caused poor sleep and low mood, which also affect their studies and their health.",
+              "zh": "在我看来，主要问题是新生常常承受着繁重课业和陌生环境的压力。此外，有些人把烦恼藏在心里。这些情况已经导致睡眠不好、情绪低落，也影响着他们的学习和身心健康。"
+            },
+            {
+              "en": "To address this, I have a few suggestions. First, keeping a regular sleep schedule and taking exercise would be a great start. By taking this measure, we can it can relieve stress and improve sleep quality. Second, talking openly with teachers and classmates could also be beneficial. It would we can release our emotions and solve problems in time. Last, joining psychological counseling sessions might solve the problem from another angle.",
+              "zh": "为解决这一问题，我有几点建议。首先，保持规律的作息、适当运动会是个很好的开端。通过这一做法，我们可以缓解压力、改善睡眠质量。其次，坦诚地与老师和同学交流也很有益处，这能让我们及时释放情绪、解决问题。最后，参加心理咨询或许能从另一个角度解决问题。"
+            },
+            {
+              "en": "I sincerely hope you'll take my suggestions into consideration. Let's work together to make our campus life better.",
+              "zh": "我衷心希望你能考虑我的建议。让我们共同努力，把我们的校园生活变得更美好。"
+            },
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        },
+        {
+          "promptId": "custom-lihua-jim-host-family-advice",
+          "templateId": "suggestion-2",
+          "paragraphs": [
+            {
+              "en": "Dear Jim,",
+              "zh": "亲爱的吉姆："
+            },
+            {
+              "en": "I’m glad you turned to me for advice on fitting into a Chinese host family. It’s totally normal to feel confused about this, and I’d like to share some practical suggestions with you based on my experience.",
+              "zh": "很高兴你就如何融入中国的寄宿家庭来征求我的意见。对此感到困惑是很正常的，我想结合自己的经验与你分享一些实用的建议。"
+            },
+            {
+              "en": "First and foremost, you’d better respect the rules your host family follows at home. Besides, it is a good idea to keep your bedroom and the shared areas tidy. If possible, you could also speak a little Chinese with them every day.",
+              "zh": "首先，你最好尊重寄宿家庭在家里的生活习惯。其次，保持自己的房间和公共区域整洁也是个办法。如果可能的话，你还可以每天和家人说几句中文。"
+            },
+            {
+              "en": "I believe these suggestions will be useful for you. If you have any other questions, feel free to contact me anytime.",
+              "zh": "我相信这些建议对你会很有帮助。如果你还有其他问题，随时都可以联系我。"
+            },
+            {
+              "en": "Wish you all the best soon!",
+              "zh": "祝你一切顺利！"
+            },
+            {
+              "en": "I am looking forward to welcoming you to China.",
+              "zh": "我期待着在中国迎接你的到来。"
+            },
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        },
+        {
+          "promptId": "custom-lihua-peter-high-speed-rail",
+          "templateId": "suggestion-2",
+          "paragraphs": [
+            {
+              "en": "Dear Peter,",
+              "zh": "亲爱的彼得："
+            },
+            {
+              "en": "I’m glad you turned to me for advice on the best way to travel around China. It’s totally normal to feel confused about this, and I’d like to share some practical suggestions with you based on my experience.",
+              "zh": "很高兴你就在中国乘坐何种交通工具比较合适来征求我的意见。对此感到困惑是很正常的，我想结合自己的经验与你分享一些实用的建议。"
+            },
+            {
+              "en": "First and foremost, you’d better take the high-speed railway. Besides, it is a good idea to it is fast, safe and far more comfortable than a long bus journey. If possible, you could also buy the tickets online in advance.",
+              "zh": "首先，你最好乘坐高铁。其次，它既快捷又安全，比坐长途汽车舒适得多。如果可能的话，你还可以提前在网上买票。"
+            },
+            {
+              "en": "I believe these suggestions will be useful for you. If you have any other questions, feel free to contact me anytime.",
+              "zh": "我相信这些建议对你会很有帮助。如果你还有其他问题，随时都可以联系我。"
+            },
+            {
+              "en": "Wish you all the best soon!",
+              "zh": "祝你一切顺利！"
+            },
+            {
+              "en": "I am looking forward to seeing you in China soon.",
+              "zh": "我期待着很快在中国见到你。"
+            },
+            {
+              "en": "Best regards,",
+              "zh": "致以最诚挚的问候，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
         }
       ],
       "phraseGroups": [
@@ -1240,6 +1590,122 @@
               "zh": "我相信这些建议对您会很有帮助。"
             }
           ]
+        },
+        {
+          "title": "好词好句 · 成都生活学习建议",
+          "items": [
+            {
+              "en": "I'd like to share some practical suggestions with you based on my experience.",
+              "zh": "我想结合自己的经验与你分享一些实用的建议。"
+            },
+            {
+              "en": "try some spicy Sichuan food and visit the historic sites around the city",
+              "zh": "尝一尝地道的四川菜，顺便逛一逛城里的历史名胜。"
+            },
+            {
+              "en": "get involved in our campus clubs and talk with local students",
+              "zh": "参加我们的校园社团、多和本地同学交流。"
+            },
+            {
+              "en": "join the English corner every Friday evening",
+              "zh": "每周五晚上来参加英语角。"
+            },
+            {
+              "en": "I believe these suggestions will be useful for you.",
+              "zh": "我相信这些建议对你会很有帮助。"
+            },
+            {
+              "en": "I am really looking forward to seeing you in Chengdu this November.",
+              "zh": "我真的非常期待今年十一月能在成都见到你。"
+            }
+          ]
+        },
+        {
+          "title": "好词好句 · 新生心理健康建议",
+          "items": [
+            {
+              "en": "I'm writing to offer some suggestions on keeping a sound mental health in college.",
+              "zh": "我写信是想就大学期间如何保持心理健康提出一些建议。"
+            },
+            {
+              "en": "freshmen often feel pressure from heavy course loads and unfamiliar surroundings",
+              "zh": "新生常常承受着繁重课业和陌生环境的压力。"
+            },
+            {
+              "en": "some of them keep their worries to themselves",
+              "zh": "有些人把烦恼藏在心里。"
+            },
+            {
+              "en": "keeping a regular sleep schedule and taking exercise would be a great start",
+              "zh": "保持规律的作息、适当运动会是个很好的开端。"
+            },
+            {
+              "en": "talking openly with teachers and classmates could also be beneficial",
+              "zh": "坦诚地与老师和同学交流也很有益处。"
+            },
+            {
+              "en": "Let's work together to make our campus life better.",
+              "zh": "让我们共同努力，把我们的校园生活变得更美好。"
+            }
+          ]
+        },
+        {
+          "title": "好词好句 · 寄宿家庭融入建议",
+          "items": [
+            {
+              "en": "I'm glad you turned to me for advice on fitting into a Chinese host family.",
+              "zh": "很高兴你就如何融入中国的寄宿家庭来征求我的意见。"
+            },
+            {
+              "en": "respect the rules your host family follows at home",
+              "zh": "尊重寄宿家庭在家里的生活习惯。"
+            },
+            {
+              "en": "keep your bedroom and the shared areas tidy",
+              "zh": "保持自己的房间和公共区域整洁。"
+            },
+            {
+              "en": "speak a little Chinese with them every day",
+              "zh": "每天和家人说几句中文。"
+            },
+            {
+              "en": "I believe these suggestions will be useful for you.",
+              "zh": "我相信这些建议对你会很有帮助。"
+            },
+            {
+              "en": "I am looking forward to welcoming you to China.",
+              "zh": "我期待着在中国迎接你的到来。"
+            }
+          ]
+        },
+        {
+          "title": "好词好句 · 高铁出行建议",
+          "items": [
+            {
+              "en": "I'm glad you turned to me for advice on the best way to travel around China.",
+              "zh": "很高兴你就在中国乘坐何种交通工具比较合适来征求我的意见。"
+            },
+            {
+              "en": "you'd better take the high-speed railway",
+              "zh": "你最好乘坐高铁。"
+            },
+            {
+              "en": "it is fast, safe and far more comfortable than a long bus journey",
+              "zh": "它既快捷又安全，比坐长途汽车舒适得多。"
+            },
+            {
+              "en": "buy the tickets online in advance",
+              "zh": "提前在网上买票。"
+            },
+            {
+              "en": "I believe these suggestions will be useful for you.",
+              "zh": "我相信这些建议对你会很有帮助。"
+            },
+            {
+              "en": "I am looking forward to seeing you in China soon.",
+              "zh": "我期待着很快在中国见到你。"
+            }
+          ]
         }
       ]
     },
@@ -1270,6 +1736,21 @@
             "鼓励大家踊跃参加"
           ],
           "wordLimit": "80-120 词",
+          "hints": []
+        },
+        {
+          "id": "custom-lihua-moon-lake-hiking-notice",
+          "source": "用户补充题 28",
+          "isSichuanReal": false,
+          "title": "通知：月亮湖徒步旅行",
+          "scenario": "28、假如你是校学生会主席，你们学校要组织一次去月亮湖的徒步旅行。请你用英文写一则通知。内容应包括集合时间（本周六上午8:00）、集合地点（学校北门口）、必备物品（运动鞋、饮用水等），还应说明注意事项（如不随地扔垃圾、采集湖水样本用于检验湖水是否被污染等）。",
+          "requirements": [
+            "集合时间（本周六上午8:00）",
+            "集合地点（学校北门口）",
+            "必备物品（运动鞋、饮用水等）",
+            "注意事项（不随地扔垃圾、采集湖水样本用于检验湖水是否被污染等）"
+          ],
+          "wordLimit": "100 词左右",
           "hints": []
         }
       ],
@@ -1333,6 +1814,32 @@
               "zh": "6 月 1 日"
             }
           ]
+        },
+        {
+          "promptId": "custom-lihua-moon-lake-hiking-notice",
+          "templateId": "notice-2",
+          "paragraphs": [
+            {
+              "en": "Dear students,",
+              "zh": "亲爱的同学们："
+            },
+            {
+              "en": "We are excited to announce that an outdoor hiking trip to the Moon Lake is scheduled to take place. The activity/event is designed to strengthen our physical fitness and enjoy the natural beauty.",
+              "zh": "我们很高兴地宣布，由学生会组织一次前往月亮湖的户外徒步旅行。此次活动旨在增强我们的体质、欣赏自然之美。"
+            },
+            {
+              "en": "The specific details are as follows. It will be held on this Saturdayat 8:00 a.m.in the north gate area of our school. The highlights of the activity involve a walking tour around the lake, a simple outdoor picnic, and collecting a small sample of lake water for the test, wear sports shoes, bring enough drinking water and never litter on the way, and _________（活动亮点或主要内容 3）. Moreover, participants are advised to _______（注意事项）.",
+              "zh": "具体安排如下：本周六上午八点在学校北门区域集合。活动内容包括环湖徒步、简短的户外野餐，以及采集少量湖水样本用于检验湖水是否被污染。此外，请穿运动鞋、带足饮用水，并且沿途不要乱扔垃圾。"
+            },
+            {
+              "en": "If you have any questions or concerns, please don't hesitate to reach out to Li Hua atlihua@126.com. We look forward to your enthusiastic participation and hope you have a great time.",
+              "zh": "如有任何疑问或顾虑，请随时通过 lihua@126.com 与我联系。我们期待你的积极参与，也祝大家玩得开心。"
+            },
+            {
+              "en": "The Students' Union",
+              "zh": "学生会"
+            }
+          ]
         }
       ],
       "phraseGroups": [
@@ -1393,6 +1900,35 @@
               "zh": "期待大家积极参与。"
             }
           ]
+        },
+        {
+          "title": "好词好句 · 月亮湖徒步通知",
+          "items": [
+            {
+              "en": "We are pleased to inform you that a hiking trip to the Moon Lake is going to be organized by our Students' Union.",
+              "zh": "我们很高兴地通知大家，由学生会组织一次前往月亮湖的徒步旅行。"
+            },
+            {
+              "en": "This event aims to strengthen our physical fitness and enjoy the natural beauty.",
+              "zh": "此次活动旨在增强我们的体质、欣赏自然之美。"
+            },
+            {
+              "en": "the hiking trip will take place at the north gate of our school at 8:00 a.m. on this Saturday",
+              "zh": "徒步旅行将于本周六上午八点在学校北门口集合。"
+            },
+            {
+              "en": "the activity will include a walking tour around the lake and a simple outdoor picnic",
+              "zh": "活动内容包括环湖徒步和简短的户外野餐。"
+            },
+            {
+              "en": "all students are welcome to take part",
+              "zh": "欢迎所有同学参加。"
+            },
+            {
+              "en": "wear sports shoes, bring enough drinking water and never litter on the way",
+              "zh": "请穿运动鞋、带足饮用水，并且沿途不要乱扔垃圾。"
+            }
+          ]
         }
       ]
     },
@@ -1413,6 +1949,20 @@
           "hints": [
             "Bob 店主"
           ]
+        },
+        {
+          "id": "custom-lihua-uk-phone-shop-complaint",
+          "source": "用户补充题 23",
+          "isSichuanReal": false,
+          "title": "投诉信：英国手机店的手机故障",
+          "scenario": "23、Directions: In this part, you are required to write a letter of complaint in no less than 100 words according to the following Chinese outline. Please remember to write it on the Answer Sheet.\n假设你是李华，你在英国当交换生。几天前你在某手机店买了一部手机，但不知为何，手机坏了。请你给手机店写一封投诉信，内容包括以下要点：\n（1）写信的原因；\n（2）手机出现的故障；\n（3）解决问题的建议。",
+          "requirements": [
+            "写信的原因",
+            "手机出现的故障",
+            "解决问题的建议"
+          ],
+          "wordLimit": "不少于 100 词",
+          "hints": []
         }
       ],
       "essays": [
@@ -1449,6 +1999,40 @@
               "zh": "李华"
             }
           ]
+        },
+        {
+          "promptId": "custom-lihua-uk-phone-shop-complaint",
+          "templateId": "complaint-1",
+          "paragraphs": [
+            {
+              "en": "Dear Sir/Madam,",
+              "zh": "尊敬的先生 / 女士："
+            },
+            {
+              "en": "I am Li Hua, a customer who recently purchased a mobile phonefrom your store. I am writing to express my deep disappointment and frustration.",
+              "zh": "我是李华，近期从贵店购买了一部手机的顾客。我写信是为了表达我深深的失望与懊恼。"
+            },
+            {
+              "en": "Upon receiving the product and unpacking it, I noticed the phone could not be switched on at all. Additionally, one of the key functions, the battery could not be charged, doesn't work properly at all. I have followed the instruction manual meticulously, but to no avail. This has not only wasted my money but also caused me great inconvenience.",
+              "zh": "收到产品并打开包装后，我发现手机完全无法开机。此外，一个关键功能，即电池充电功能，也完全无法正常使用。我已仔细按照使用手册操作，却毫无效果。这不仅浪费了我的钱，还给我造成极大不便。"
+            },
+            {
+              "en": "I sincerely hope you will take immediate action. I demand either a replacement with a flawless product or a full refund. Please respond within sevenbusiness days.",
+              "zh": "我真诚地希望您能立即采取行动。我要求要么更换一部完好无损的手机，要么全额退款。请在七个工作日内回复。"
+            },
+            {
+              "en": "Thank you.",
+              "zh": "感谢您。"
+            },
+            {
+              "en": "Yours sincerely,",
+              "zh": "衷心地，"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
         }
       ],
       "phraseGroups": [
@@ -1474,6 +2058,35 @@
             {
               "en": "I demand either a replacement with a flawless product or a full refund.",
               "zh": "我要求要么更换一块无瑕疵的产品，要么全额退款。"
+            },
+            {
+              "en": "Please respond within seven business days.",
+              "zh": "请在七个工作日内回复。"
+            }
+          ]
+        },
+        {
+          "title": "好词好句 · 英国手机店投诉",
+          "items": [
+            {
+              "en": "I am a customer who recently purchased a mobile phone from your store.",
+              "zh": "我是近期从贵店购买了一部手机的顾客。"
+            },
+            {
+              "en": "I am writing to express my deep disappointment and frustration.",
+              "zh": "我写信是为了表达我深深的失望与懊恼。"
+            },
+            {
+              "en": "I noticed the phone could not be switched on at all.",
+              "zh": "我发现手机完全无法开机。"
+            },
+            {
+              "en": "one of the key functions, the battery could not be charged, doesn't work properly at all",
+              "zh": "一个关键功能，即电池充电功能，完全无法正常使用。"
+            },
+            {
+              "en": "I demand either a replacement with a flawless product or a full refund.",
+              "zh": "我要求要么更换一部完好无损的手机，要么全额退款。"
             },
             {
               "en": "Please respond within seven business days.",
@@ -1527,6 +2140,87 @@
         }
       ],
       "phraseGroups": []
+    },
+    {
+      "genre": "thanks",
+      "prompts": [
+        {
+          "id": "custom-lihua-thanks-guide-cathy",
+          "source": "用户补充题 21",
+          "isSichuanReal": false,
+          "title": "感谢信：感谢新加坡导游 Cathy 并邀请她来华",
+          "scenario": "21、假设你是李华，上个月你去新加坡参加了一场为期一周的国际交流活动。在此期间，导游Cathy给你留下了深刻印象。请给她写一封感谢信，感谢她的周到服务和帮助，并邀请她到中国旅游。",
+          "requirements": [
+            "感谢她的周到服务和帮助",
+            "邀请她到中国旅游"
+          ],
+          "wordLimit": "100 词左右",
+          "hints": []
+        }
+      ],
+      "essays": [
+        {
+          "promptId": "custom-lihua-thanks-guide-cathy",
+          "templateId": "thanks-2",
+          "paragraphs": [
+            {
+              "en": "Dear Cathy,",
+              "zh": "亲爱的凯茜："
+            },
+            {
+              "en": "I am writing to express my sincere gratitude to you for your thoughtful service and help during the international exchange program in Singapore. Your kindness and support have brought me great warmth and help.",
+              "zh": "我写信是为了就你在新加坡国际交流活动期间的周到服务与帮助向你表达诚挚的谢意。你的善意与支持给了我莫大的温暖和帮助。"
+            },
+            {
+              "en": "Without your help, I would not have enjoyed such a wonderful and memorable week. You always showed me around the city and explained the local customs with great patience, which made me gain not only help but also courage.",
+              "zh": "要是没有你的帮助，我绝不会有这样一段美好而难忘的经历。你总是带我参观这座城市，耐心讲解当地的风俗习惯，这让我不仅得到了帮助，更收获了勇气。"
+            },
+            {
+              "en": "Again, I would like to express my deepest thanks to you. I hope you will be healthy and happy every day. If there is anything I can do for you, please feel free to tell me.",
+              "zh": "再次向你致以最深切的感谢。愿你日日安康、事事顺意。如果有任何我能为你效劳的地方，欢迎随时告知我。"
+            },
+            {
+              "en": "Yours sincerely,",
+              "zh": "此致"
+            },
+            {
+              "en": "Li Hua",
+              "zh": "李华"
+            }
+          ]
+        }
+      ],
+      "phraseGroups": [
+        {
+          "title": "好词好句 · 感谢导游 Cathy",
+          "items": [
+            {
+              "en": "I am writing to express my sincere gratitude to you for your thoughtful service and help during the international exchange program in Singapore.",
+              "zh": "我写信是为了就你在新加坡国际交流活动期间的周到服务与帮助向你表达诚挚的谢意。"
+            },
+            {
+              "en": "Your kindness and support have brought me great warmth and help.",
+              "zh": "你的善意与支持给了我莫大的温暖和帮助。"
+            },
+            {
+              "en": "Without your help, I would not have enjoyed such a wonderful and memorable week.",
+              "zh": "要是没有你的帮助，我绝不会有这样一段美好而难忘的经历。"
+            },
+            {
+              "en": "You always showed me around the city and explained the local customs with great patience.",
+              "zh": "你总是带我参观这座城市，耐心讲解当地的风俗习惯。"
+            },
+            {
+              "en": "Again, I would like to express my deepest thanks to you.",
+              "zh": "再次向你致以最深切的感谢。"
+            },
+            {
+              "en": "If there is anything I can do for you, please feel free to tell me.",
+              "zh": "如果有任何我能为你效劳的地方，欢迎随时告知我。"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
